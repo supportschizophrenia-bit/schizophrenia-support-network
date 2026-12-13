@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support Us | Schizophrenia Support Network</title>
+  <meta name="claude:search" content="A Support Us web page for a volunteer peer-support community. Visitors read why the group asks for help, see a UPI ID and QR code to contribute from within India, learn where funds go, and find non-financial ways to help. Navy and cream page with site header, cards and footer.">
+  <meta name="description" content="Help keep the Schizophrenia Support Network's free support groups, reflections and podcast going. Contribute via UPI from within India, or help in other ways.">
+  <!--
+    NOTE: This page carries its own styles so it previews on its own.
+    If your site has a shared stylesheet, link it here and delete the
+    <style> block below (or keep only the .support-* rules).
+  -->
+  <style>
+    :root {
+      --navy: #263759;
+      --navy-soft: #3b4f7a;
+      --cream: #f8f6f1;
+      --card: #ffffff;
+      --text: #2b2b2b;
+      --muted: #5f6470;
+      --accent: #e8eef8;
+      --border: #dde3ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.65;
+    }
+    a { color: var(--navy); }
+    a:focus-visible, button:focus-visible { outline: 3px solid #f2b84b; outline-offset: 2px; }
+
+    /* Header / nav */
+    .site-header { background: var(--navy); color: #fff; }
+    .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+    .brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; padding: 1rem 0; }
+    .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+    .site-nav a { color: #e6ebf5; text-decoration: none; font-size: .95rem; padding: .25rem 0; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: #fff; border-bottom: 2px solid #fff; }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Hero */
+    .support-hero { padding: 3.5rem 0 2rem; text-align: center; }
+    .support-hero h1 { color: var(--navy); font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 .75rem; }
+    .support-hero p { max-width: 640px; margin: 0 auto; font-size: 1.1rem; color: var(--muted); }
+
+    section.support-block { padding: 1.75rem 0; }
+    .support-block h2 { color: var(--navy); font-size: 1.5rem; margin: 0 0 .75rem; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 10px rgba(38, 55, 89, .05);
+    }
+
+    /* Contribute card */
+    .contribute { display: grid; grid-template-columns: 1fr 240px; gap: 2rem; align-items: center; }
+    .upi-id {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+      background: var(--accent); border-radius: 10px; padding: .75rem 1rem; margin: 1rem 0;
+      font-size: 1.1rem;
+    }
+    .upi-id code { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; color: var(--navy); word-break: break-all; }
+    .btn {
+      display: inline-block; border: 0; cursor: pointer; text-decoration: none;
+      background: var(--navy); color: #fff; border-radius: 8px; padding: .6rem 1.1rem; font-size: .95rem;
+    }
+    .btn:hover { background: var(--navy-soft); }
+    .btn.secondary { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+    .qr { text-align: center; }
+    .qr img, .qr .qr-placeholder {
+      width: 220px; height: 220px; border-radius: 12px; border: 1px solid var(--border); background: #fff;
+    }
+    .qr .qr-placeholder {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      color: var(--muted); font-size: .9rem; padding: 1rem; border-style: dashed; margin: 0 auto;
+    }
+    .qr figcaption { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
+    .small { font-size: .9rem; color: var(--muted); }
+
+    /* Where it goes */
+    .uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .uses .card { padding: 1.25rem; }
+    .uses h3 { margin: 0 0 .35rem; font-size: 1.05rem; color: var(--navy); }
+    .uses p { margin: 0; font-size: .95rem; color: var(--muted); }
+
+    .honest { border-left: 4px solid var(--navy); }
+    .honest ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+    .honest li { margin-bottom: .4rem; }
+
+    .other-ways ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .75rem; }
+    .other-ways li { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; }
+    .other-ways strong { color: var(--navy); }
+
+    .thanks { text-align: center; padding: 2rem 0 3rem; }
+    .thanks p { max-width: 620px; margin: 0 auto; font-size: 1.05rem; }
+
+    /* Footer */
+    .site-footer { background: var(--navy); color: #d9e0ee; padding: 2rem 0 1.25rem; font-size: .92rem; }
+    .site-footer a { color: #fff; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+    .site-footer h3 { color: #fff; font-size: 1rem; margin: 0 0 .5rem; }
+    .site-footer ul { list-style: none; margin: 0; padding: 0; }
+    .site-footer li { margin-bottom: .3rem; }
+    .copyright { border-top: 1px solid rgba(255,255,255,.15); margin-top: 1.5rem; padding-top: 1rem; text-align: center; }
+
+    @media (max-width: 700px) {
+      .contribute { grid-template-columns: 1fr; }
+      .qr { order: -1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Schizophrenia Support Network</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="understanding.html">Understanding Schizophrenia</a></li>
+          <li><a href="practitioners.html">Practitioner Directory</a></li>
+          <li><a href="support-community.html">Community</a></li>
+          <li><a href="support-us.html" aria-current="page">Support Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <section class="support-hero">
+        <h1>Support Our Work</h1>
+        <p>Every Saturday, people living with schizophrenia and those who care for them gather online to listen, share and feel a little less alone. Our groups are free, and we want them to stay that way. If this space has meant something to you, here is how you can help keep it going.</p>
+      </section>
+
+      <section class="support-block" aria-labelledby="why">
+        <h2 id="why">Why we ask</h2>
+        <p>The Schizophrenia Support Network is a voluntary, community-run effort. There is no organisation or grant behind it, just people who believe nobody should face schizophrenia in silence. Our weekly support group, the Crisis Buddy programme, our meeting reflections and our podcast are all offered free of charge.</p>
+        <p>Running them still costs something, and so far most of it has come out of our own pockets. A contribution of any size, once or now and then, helps us keep showing up for each other.</p>
+      </section>
+
+      <section class="support-block" aria-labelledby="contribute">
+        <h2 id="contribute">Contribute via UPI</h2>
+        <div class="card contribute">
+          <div>
+            <p>You can send a contribution from any UPI app (Google Pay, PhonePe, Paytm, BHIM or your bank's app). Scan the QR code, or use our UPI ID:</p>
+            <div class="upi-id">
+              <span>UPI ID:</span>
+              <!-- REPLACE: your UPI ID, here and in the two places below -->
+              <code id="upi-value">YOUR-UPI-ID@BANK</code>
+              <button class="btn secondary" type="button" id="copy-upi">Copy</button>
+            </div>
+            <p>
+              <!-- REPLACE: pa= your UPI ID, pn= the account holder's name (URL-encoded, e.g. Firstname%20Lastname) -->
+              <a class="btn" href="upi://pay?pa=YOUR-UPI-ID@BANK&amp;pn=ACCOUNT%20HOLDER%20NAME&amp;cu=INR&amp;tn=Support%20SSN">Open in UPI app</a>
+              <span class="small">&nbsp;(works on phones)</span>
+            </p>
+            <p class="small">Any amount helps. There is no minimum and no expectation. If you would like us to know who you are, add your name in the payment note; if not, that is completely fine too.</p>
+            <p class="small"><strong>We can only accept contributions from within India</strong>, made in Indian rupees through UPI.</p>
+          </div>
+          <figure class="qr">
+            <!-- REPLACE: swap this placeholder for your QR image, e.g.
+                 <img src="images/upi-qr.png" alt="UPI QR code for contributing to the Schizophrenia Support Network"> -->
+            <div class="qr-placeholder">UPI QR code<br>goes here</div>
+            <figcaption>Scan with any UPI app</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="support-block" aria-labelledby="where">
+        <h2 id="where">Where your contribution goes</h2>
+        <p>Every rupee goes back into the community's work. Mostly, that means:</p>
+        <div class="uses">
+          <div class="card"><h3>Hosting &amp; meetings</h3><p>Our website, domain and the video-call subscription that hosts our weekly groups.</p></div>
+          <div class="card"><h3>Podcast tools</h3><p>Recording, editing and hosting so more voices and stories can be heard.</p></div>
+          <div class="card"><h3>Outreach</h3><p>Helping people who are struggling alone find out that this community exists.</p></div>
+          <div class="card"><h3>Facilitators</h3><p>Training and support for the facilitators and peers who hold our groups and Crisis Buddy conversations.</p></div>
+        </div>
+      </section>
+
+      <section class="support-block" aria-labelledby="honest">
+        <h2 id="honest">Being clear with you</h2>
+        <div class="card honest">
+          <ul>
+            <li>We are a voluntary community, <strong>not a registered charity or NGO</strong>. Contributions are personal gifts to support our work, and we can't issue tax receipts or exemption certificates for them.</li>
+            <!-- REPLACE: name the account holder -->
+            <li>Contributions are received in a personal UPI account held by <strong>[ACCOUNT HOLDER NAME]</strong>, who coordinates the network, and are used only for the community's running costs.</li>
+            <li>Our support groups stay free for everyone, whether or not you contribute. Contributing never changes anyone's place in the community.</li>
+            <li>Have a question about how funds are used? Write to us at <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a> and we'll gladly tell you.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="support-block other-ways" aria-labelledby="other">
+        <h2 id="other">Other ways to help</h2>
+        <p>Money is only one kind of support, and often not the most important one.</p>
+        <ul>
+          <!-- REPLACE: link to your podcast page -->
+          <li><strong>Listen to and share our podcast.</strong> Pass an episode to someone who might need to hear it. <a href="#">Listen to the podcast</a></li>
+          <li><strong>Tell someone about the support group.</strong> A friend, a family member, a therapist or a doctor. Word of mouth is how most people find us. <a href="support-community.html">See our community page</a></li>
+          <li><strong>Volunteer your time or skills.</strong> Help with outreach, design, writing, editing or becoming a Crisis Buddy. <a href="contact.html">Get in touch</a></li>
+          <li><strong>Follow and share us on social media.</strong> Every share helps fight the stigma around schizophrenia.</li>
+        </ul>
+      </section>
+
+      <section class="thanks">
+        <p>Thank you, whether you contribute, share, volunteer or simply show up on a Saturday evening. This community exists because of the people in it.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>Schizophrenia Support Network</h3>
+          <p>A voluntary community offering free peer support for people living with schizophrenia and those who care for them.</p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="understanding.html">Resources</a></li>
+            <li><a href="practitioners.html">Practitioners</a></li>
+            <li><a href="support-community.html">Community</a></li>
+            <li><a href="support-us.html">Support Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p><a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
+        </div>
+      </div>
+      <p class="copyright">&copy; 2026 Schizophrenia Support Network. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('copy-upi').addEventListener('click', function () {
+      var btn = this;
+      var text = document.getElementById('upi-value').textContent.trim();
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var r = document.createRange(); r.selectNodeContents(document.getElementById('upi-value'));
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      }
+    });
+  </script>
+</body>
+</html>
