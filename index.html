@@ -42,7 +42,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset
 .hero h1{font-size:clamp(36px,5vw,56px);color:var(--navy);font-weight:700}
 .hero p{font-size:19px;color:var(--soft);max-width:34em}
 .hero-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.hero svg{width:100%;height:auto;display:block}
+.hero-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;display:block}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
 .pills a{display:block;padding:10px 18px;border-radius:99px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600;color:var(--ink)}
 .pills a:hover{border-color:var(--navy)}
@@ -135,33 +135,8 @@ footer a{color:var(--ink)}
             </ul>
         </div>
         <!-- Illustration: sunrise over layered hills, people sitting together -->
-        <svg viewBox="0 0 600 460" role="img" aria-label="People sitting together on a hill at sunrise">
-            <defs>
-                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd3b6"/><stop offset="1" stop-color="#fff1e4"/></linearGradient>
-                <clipPath id="round"><rect width="600" height="460" rx="28"/></clipPath>
-            </defs>
-            <g clip-path="url(#round)">
-                <rect width="600" height="460" fill="url(#sky)"/>
-                <circle cx="330" cy="250" r="96" fill="#f7a47c"/>
-                <circle cx="330" cy="250" r="140" fill="#f7a47c" opacity=".18"/>
-                <path d="M0 270 C120 220 220 250 320 235 S520 200 600 230 V460 H0Z" fill="#b9c4dd"/>
-                <path d="M0 320 C140 280 260 310 380 295 S540 270 600 290 V460 H0Z" fill="#7d8fb8"/>
-                <path d="M0 360 C160 330 300 350 600 335 V460 H0Z" fill="#263759"/>
-                <!-- people: simple seated figures with long shadows -->
-                <g fill="#1b2742">
-                    <ellipse cx="200" cy="372" rx="34" ry="5" fill="#16203a"/>
-                    <circle cx="200" cy="318" r="11"/><path d="M186 332 q14-8 28 0 l4 38 h-36z"/>
-                    <circle cx="258" cy="314" r="11"/><path d="M244 328 q14-8 28 0 l4 40 h-36z"/>
-                    <circle cx="318" cy="320" r="10"/><path d="M305 333 q13-7 26 0 l4 36 h-34z"/>
-                    <circle cx="372" cy="316" r="11"/><path d="M358 330 q14-8 28 0 l4 38 h-36z"/>
-                </g>
-                <path d="M212 340 q22 6 34 -2" stroke="#1b2742" stroke-width="6" fill="none" stroke-linecap="round"/>
-                <path d="M330 342 q18 6 30 -2" stroke="#1b2742" stroke-width="6" fill="none" stroke-linecap="round"/>
-                <g fill="#fff" opacity=".7"><circle cx="90" cy="80" r="2"/><circle cx="510" cy="60" r="2"/><circle cx="470" cy="120" r="1.5"/></g>
-                <path d="M110 120 q10-8 20 0 q10-8 20 0" stroke="#263759" stroke-width="2.5" fill="none" opacity=".5"/>
-                <path d="M460 150 q8-6 16 0 q8-6 16 0" stroke="#263759" stroke-width="2.5" fill="none" opacity=".5"/>
-            </g>
-        </svg>
+         
+<img class="hero-img" src="images/cover.jpg" alt="we walk this path together">
     </div>
 </header>
 
