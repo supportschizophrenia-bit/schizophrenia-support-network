@@ -62,16 +62,14 @@ section{padding-block:clamp(48px,7vw,96px)}
 
 .learn-feature{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:20px}
 .photo{border-radius:20px;overflow:hidden;background:var(--navy);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.photo svg{width:100%;height:100%;display:block;min-height:220px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;min-height:220px}
 .photo div{padding:28px;display:flex;flex-direction:column;gap:8px}
 .photo a{color:#fff}
 .photo p{margin:0;opacity:.85}
 .photo .tag{color:#ffc7b3}
 .listen{border-radius:20px;background:var(--peach);padding:28px;display:flex;flex-direction:column;gap:10px}
 .listen p{margin:0}
-.video{aspect-ratio:16/9;border-radius:14px;background:var(--navy);display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:600;text-align:center;padding:12px}
-.video span{display:block;width:56px;height:56px;border-radius:50%;background:#fff;margin:0 auto 10px;position:relative}
-.video span::after{content:"";position:absolute;left:22px;top:17px;border-left:16px solid var(--navy);border-block:11px solid transparent}
+.yt{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:14px;background:var(--navy)}
 
 .share{background:var(--peach2)}
 .ref .date{font-size:14px;color:var(--soft)}
@@ -98,7 +96,7 @@ footer a{color:var(--ink)}
 .footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
 
 @media(max-width:860px){.hero .container,.learn-feature{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.photo{grid-template-columns:minmax(0,1fr)}.photo svg{min-height:160px;max-height:200px}}
+@media(max-width:560px){.photo{grid-template-columns:minmax(0,1fr)}.photo img{min-height:200px;max-height:280px}}
 </style>
 </head>
 
@@ -200,7 +198,7 @@ footer a{color:var(--ink)}
 
         <div class="learn-feature">
             <article class="photo">
-                 <img src="images/butterfly-chipped-wings-sonali-verma.jpeg" alt="..."> 
+                <img src="images/butterfly-chipped-wings-sonali-verma.jpeg" alt="Butterfly with clipped wings, from the photo essay" loading="lazy">
                 <div>
                     <span class="tag">Photo essay</span>
                     <h3>Butterfly with clipped wings</h3>
@@ -214,9 +212,8 @@ footer a{color:var(--ink)}
                 <span class="tag">Podcast</span>
                 <h3>Schizophrenia Support Conversations</h3>
                 <p>Conversations with people with lived experience, clinicians, and advocates.</p>
-                
-                  <iframe class="video" src="https://www.youtube.com/embed/w6vl7_TpFOA&t=2983s" title="What Happens When We Approach Psychosis with Curiosity Rather Than Fear?" allowfullscreen loading="lazy" style="border:0;width:100%"></iframe>
-                   <a class="more" href="physics-dreaming-extreme-states.html">Review: Physics, Dreaming and Extreme States →</a>
+                <iframe class="yt" src="https://www.youtube.com/embed/w6vl7_TpFOA?start=2983" title="What Happens When We Approach Psychosis with Curiosity Rather Than Fear?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                <a class="more" href="physics-dreaming-extreme-states.html">Review: Physics, Dreaming and Extreme States →</a>
             </article>
         </div>
 
