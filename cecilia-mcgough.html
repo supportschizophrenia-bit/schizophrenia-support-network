@@ -1,16 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cecilia McGough | Schizophrenia Support Network</title>
+<meta name="claude:search" content="Profile page for Cecilia McGough, Founder and Executive Director of Students With Psychosis, mental health activist and radio astronomer, in a peer-led support directory. Warm daybreak style with a round portrait, about, approach and qualifications sections, and a contact card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak (matches index.html and practitioners.html). Self-contained. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
 
-    <title>Cecilia McGough | Schizophrenia Support Network</title>
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px}
 
-    <link rel="stylesheet" href="styles.css">
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font-weight:600;padding:13px 22px;border-radius:99px;font-size:16px}
+.btn:hover{filter:brightness(1.1)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* Profile header */
+.crumb{display:inline-block;margin-bottom:24px;font-weight:600;text-decoration:none;font-size:15px}
+.crumb:hover{text-decoration:underline}
+.profile-header{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(28px,4vw,48px) clamp(32px,5vw,56px)}
+.profile-head{display:flex;flex-wrap:wrap;align-items:center;gap:24px 40px}
+.profile-main-photo,.initials{flex:none;width:clamp(140px,18vw,200px);aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--peach);box-shadow:0 0 0 8px var(--card),0 18px 40px -20px rgba(38,55,89,.5)}
+.initials{display:grid;place-items:center;color:var(--navy);font:700 clamp(40px,5vw,60px) Outfit,sans-serif}
+.profile-head > div{flex:1 1 320px}
+.kicker{display:inline-block;font:600 15px Outfit,sans-serif;color:var(--coral);margin-bottom:8px}
+.profile-head h1{font-size:clamp(36px,5vw,56px);color:var(--navy);font-weight:700}
+.profession{margin:0 0 14px;font-size:20px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--soft);padding:6px 14px;border-radius:99px}
+
+/* Body */
+.profile-body{padding-block:clamp(32px,5vw,64px) clamp(48px,7vw,96px)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:32px;align-items:start}
+.profile-section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,32px);margin-bottom:20px}
+.profile-section h2{font-size:clamp(24px,2.6vw,30px);color:var(--navy)}
+.profile-section p{margin:0 0 14px;max-width:68ch}
+.profile-section p:last-child{margin-bottom:0}
+.profile-section ul{margin:0;padding-left:1.2em}
+.contact-card{position:sticky;top:96px;background:var(--navy);color:var(--btnink);border-radius:20px;padding:28px}
+.contact-card h2{font-size:26px}
+.contact-card p{margin:0 0 18px;opacity:.9}
+.contact-card a{color:var(--btnink)}
+.contact-card .btn{background:var(--btnink);color:var(--navy);margin:0 8px 10px 0}
+.side-note{margin-top:16px;background:var(--peach2);border-radius:20px;padding:22px;font-size:15px;color:var(--soft)}
+.side-note p{margin:0 0 10px}
+.side-note a{font-weight:600;text-decoration:none}
+.back{display:inline-block;margin-top:12px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.contact-card{position:static}}
+</style>
 </head>
 
 <body>
-
 <!-- DRAFT: built from public sources only. Ask Cecilia McGough for consent before publishing.
 Sources:
   - https://www.mhanational.org/blog/peer-organization-spotlight-listen-students-psychosis
@@ -19,218 +91,136 @@ Sources:
   - https://www.jmu.edu/news/chbs/2019/05-02-cecilia-mcgough.shtml
 -->
 
-<!-- NAVIGATION -->
-   <!-- NAVBAR -->
+<!-- NAVBAR -->
 <nav class="navbar">
     <div class="container">
         <div class="logo">Schizophrenia Support Network</div>
-
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="understanding.html">Understanding Schizophrenia</a></li>
-            <li><a href="practitioners.html">Practitioner Directory</a></li>
+            <li><a href="practitioners.html" aria-current="page">Practitioner Directory</a></li>
             <li><a href="support-community.html">Community</a></li>
+            <li><a href="support-us.html">Support Us</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </div>
 </nav>
 
-<main class="practitioner-profile-page">
+<main>
 
-    <!-- PROFILE HEADER -->
-    <section class="practitioner-profile-header">
-        <div class="container">
-
-            <div class="profile-header-layout">
-
-                <img
-                    src="cecilia-mcgough.jpg"
-                    alt="Cecilia McGough"
-                    class="profile-main-photo"
-                >
-
-                <div class="profile-header-info">
-                    <p class="profile-eyebrow">Peer Profile</p>
-
-                    <h1>Cecilia McGough</h1>
-
-                    <p class="profile-profession">
-                        Founder and Executive Director of Students With Psychosis, mental health activist and radio astronomer
-                    </p>
-
-                    <p class="profile-location">
-                        Country: USA (New York City)
-                    </p>
-
-                    <p class="profile-languages">
-                        Languages: English
-                    </p>
-                </div>
-
+<!-- PROFILE HEADER -->
+<header class="profile-header">
+    <div class="container">
+        <a class="crumb" href="practitioners.html">← Practitioner Directory</a>
+        <div class="profile-head">
+            <img src="cecilia-mcgough.jpg" alt="Cecilia McGough" class="profile-main-photo">
+            <div>
+                <span class="kicker">Peer Profile</span>
+                <h1>Cecilia McGough</h1>
+                <p class="profession">Founder and Executive Director of Students With Psychosis, mental health activist and radio astronomer</p>
+                <ul class="chips"><li>Country: USA (New York City)</li><li>Languages: English</li></ul>
             </div>
+        </div>
+    </div>
+</header>
+
+<!-- PROFILE CONTENT -->
+<section class="profile-body">
+    <div class="container">
+        <div class="layout">
+
+            <div>
+                <section class="profile-section">
+                    <h2>About Me</h2>
+                    
+                        <p> Cecilia McGough is a New York City based mental health activist, nonprofit leader and radio astronomer who lives with schizophrenia and is autistic. At the age of 17 she co-discovered a pulsar, which led to a NASA scholarship. While studying at Penn State she spoke publicly about her schizophrenia for the first time in her TEDx talk, "I Am Not a Monster: Schizophrenia". In 2018 she started a student club at Penn State called Students With Schizophrenia, which grew into Students With Psychosis, a global nonprofit run by students and recent graduates. She is its founder and Executive Director, and has been a keynote speaker at international conferences, including the Schizophrenia International Research Society Congress in 2022. </p>
+                </section>
+
+                <section class="profile-section">
+                    <h2>My Approach</h2>
+                    
+                        <p> Cecilia believes in community, and in giving people with lived experience the power to lead. Students With Psychosis puts students in decision-making roles and offers more than 31 hours of free online peer programmes every week, along with daily live chats, monthly open mics and affinity groups for LGBTQIA+, BIPOC and people with more than one diagnosis. Having grown up afraid to talk about her own symptoms, she encourages others to speak up and seek help: "Don't let anyone, including yourself, get in the way of getting proper medical treatment." She works to replace fear with understanding, so that no one feels like a monster for what they live with. You may learn more about her journey in this <a href="https://radio.wpsu.org/2017-08-18/penn-state-student-with-schizophrenia-says-i-am-not-a-monster" target="_blank"> interview about her TEDx talk </a> </p>
+                </section>
+
+                <section class="profile-section">
+                    <h2>Qualifications</h2>
+                    
+                        <p> Founder and Executive Director — Students With Psychosis, a global nonprofit offering free online peer support for students and young people with psychosis. </p>
+                        <p> Radio Astronomer — Co-discoverer of the pulsar PSR J1930-1852 at age 17; NASA VASTS scholarship; studied at Penn State. </p>
+                        <p> Speaker and Advocate — TEDx speaker, keynote speaker at the SIRS 2022 Congress, and UNLEASH talent at the 2017 UN Sustainable Development Goals event. </p>
+                </section>
+            </div>
+
+            <aside>
+                <div class="contact-card">
+                    <h2>Contact Me</h2>
+                    
+                        <p> To join a peer group or get in touch about my work, please visit Students With Psychosis. </p> <a href="https://www.studentswithpsychosis.org/" class="btn" target="_blank" > Visit Students With Psychosis </a>
+                </div>
+                <div class="side-note">
+                    <p>Looking for others to talk to? Our free peer support group meets online every Saturday, 6:30–8:00 PM IST.</p>
+                    <a href="support-community.html">Join the community →</a>
+                </div>
+            </aside>
 
         </div>
-    </section>
-
-
-    <!-- PROFILE CONTENT -->
-    <section class="practitioner-profile-content">
-        <div class="container">
-
-            <div class="profile-content-layout">
-
-                <!-- MAIN COLUMN -->
-                <div class="profile-main-content">
-
-                    <section class="profile-section">
-                        <h2>About Me</h2>
-
-                        <p>
-Cecilia McGough is a New York City based mental health activist, nonprofit leader and radio astronomer who lives with schizophrenia and is autistic. At the age of 17 she co-discovered a pulsar, which led to a NASA scholarship. While studying at Penn State she spoke publicly about her schizophrenia for the first time in her TEDx talk, "I Am Not a Monster: Schizophrenia". In 2018 she started a student club at Penn State called Students With Schizophrenia, which grew into Students With Psychosis, a global nonprofit run by students and recent graduates. She is its founder and Executive Director, and has been a keynote speaker at international conferences, including the Schizophrenia International Research Society Congress in 2022.                        </p>
-                    </section>
-
-
-                    <section class="profile-section">
-                        <h2>My Approach</h2>
-
-                        <p>
-Cecilia believes in community, and in giving people with lived experience the power to lead. Students With Psychosis puts students in decision-making roles and offers more than 31 hours of free online peer programmes every week, along with daily live chats, monthly open mics and affinity groups for LGBTQIA+, BIPOC and people with more than one diagnosis. Having grown up afraid to talk about her own symptoms, she encourages others to speak up and seek help: "Don't let anyone, including yourself, get in the way of getting proper medical treatment." She works to replace fear with understanding, so that no one feels like a monster for what they live with. You may learn more about her journey in this
-                            <a href="https://radio.wpsu.org/2017-08-18/penn-state-student-with-schizophrenia-says-i-am-not-a-monster" target="_blank">
-                    interview about her TEDx talk
-                </a>
-  </p>
-                    </section>
-
-
-                    <section class="profile-section">
-                        <h2> Qualifications </h2>
-
- <p> Founder and Executive Director — Students With Psychosis, a global nonprofit offering free online peer support for students and young people with psychosis. </p>
- <p> Radio Astronomer — Co-discoverer of the pulsar PSR J1930-1852 at age 17; NASA VASTS scholarship; studied at Penn State. </p>
- <p> Speaker and Advocate — TEDx speaker, keynote speaker at the SIRS 2022 Congress, and UNLEASH talent at the 2017 UN Sustainable Development Goals event. </p>
-
-                    </section>
-
-                </div>
-
-
-                <!-- CONTACT SIDEBAR -->
-                <aside class="profile-sidebar">
-
-                    <div class="profile-contact-card">
-                        <h2>Contact Me</h2>
-
-                        <p>
-                            To join a peer group or get in touch about my work,
-                            please visit Students With Psychosis.
-                        </p>
-
-                        <a
-                            href="https://www.studentswithpsychosis.org/"
-                            class="btn profile-email-button"
-                            target="_blank"
-                        >
-                            Visit Students With Psychosis
-                        </a>
-
-                    </div>
-
-
-                </aside>
-
-            </div>
-
-            <div class="profile-back-link">
-                <a href="practitioners.html">
-                    ← Back to Practitioner Directory
-                </a>
-            </div>
-
-        </div>
-    </section>
+        <a class="back" href="practitioners.html">← Back to Practitioner Directory</a>
+    </div>
+</section>
 
 </main>
 
-
 <!-- FOOTER -->
 <footer>
-
 <div class="container">
-
-<div class="footer-col">
-
-    <h4>Schizophrenia Support Network</h4>
-
-    <p>
-        Supporting dignity, hope, and holistic understanding
-        for people navigating schizophrenia and related experiences.
-    </p>
-
-    <div class="social-links">
-
-        <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">
-            Instagram
-        </a>
-
-        <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">
-            Facebook
-        </a>
-
-        <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">
-            Reddit
-        </a>
-
+    <div class="footer-col">
+        <h4>Schizophrenia Support Network</h4>
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
+        </div>
     </div>
-
+    <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="understanding.html">Resources</a></li>
+            <li><a href="practitioners.html">Practitioners</a></li>
+            <li><a href="support-community.html">Community</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+    <div class="footer-col">
+        <h4>Contact</h4>
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
+    </div>
 </div>
-
-<div class="footer-col">
-
-    <h4>Quick Links</h4>
-
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="understanding.html">Resources</a></li>
-        <li><a href="practitioners.html">Practitioners</a></li>
-        <li><a href="support-community.html">Community</a></li>
-        <li><a href="contact.html">Contact</a></li>
-    </ul>
-
-</div>
-
-<div class="footer-col">
-
-    <h4>Contact</h4>
-
-    <p>
-        📧
-      <a href="mailto:support@schizophreniasupport.org.in">
-                support@schizophreniasupport.org.in
-            </a>
-    </p>
-
-</div>
-
-</div>
-
 <div class="visitor-counter">
-
-<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" />
-
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
 </div>
-
 <div class="footer-bottom">
-
-<p>
-    © 2026 Schizophrenia Support Network.
-    All rights reserved.
-</p>
-
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
 </div>
-
 </footer>
 
+<script>
+{
+  // If the photo is missing, show initials instead of a broken image
+  const img = document.querySelector('.profile-main-photo');
+  const swap = () => {
+    const d = document.createElement('div');
+    d.className = 'initials';
+    d.setAttribute('aria-hidden', 'true');
+    const w = img.alt.replace(/^Dr\.?\s+/i, '').split(/\s+/).filter(x => /^[A-Za-z]/.test(x));
+    d.textContent = (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase();
+    img.replaceWith(d);
+  };
+  if (img) { if (img.complete && img.naturalWidth === 0) swap(); else img.addEventListener('error', swap); }
+}
+</script>
 </body>
 </html>
