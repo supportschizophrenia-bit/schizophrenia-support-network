@@ -1,25 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
-     
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Practitioners - Schizophrenia Support Network</title>
-    <link rel="stylesheet" href="styles.css">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practitioners - Schizophrenia Support Network</title>
+<meta name="claude:search" content="Practitioner and supporter directory for a peer-led support community, in a warm daybreak style. Visitors search by name or place and filter by region or approach to find clinicians, peer supporters and advocates, each shown on a rounded profile card. Very light warm white and navy with soft peach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak (matches index.html). Self-contained; replaces styles.css on this page only. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px}
+
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font-weight:600;padding:13px 22px;border-radius:99px;font-size:16px}
+.btn:hover{filter:brightness(1.1)}
+.more{font-weight:600;text-decoration:none}
+.more:hover{text-decoration:underline}
+a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* Page header */
+.page-header{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(40px,6vw,80px) clamp(28px,4vw,48px)}
+.page-header .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 56px;align-items:start}
+.page-header h1{font-size:clamp(36px,5vw,56px);color:var(--navy);font-weight:700}
+.kicker{display:inline-block;font:600 15px Outfit,sans-serif;color:var(--coral);margin-bottom:8px}
+.intro p{margin:0 0 14px;color:var(--soft)}
+.intro p:first-child{color:var(--ink);font-size:19px}
+
+/* Join banner */
+.join{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--navy);color:var(--btnink);border-radius:20px;padding:24px 28px;margin-bottom:28px}
+.join p{margin:0;font-size:18px;max-width:46em}
+.join .btn{background:var(--btnink);color:var(--navy)}
+
+/* Filters */
+.search-section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin-bottom:12px}
+.search-controls{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.search-control label{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.search-control input,.search-control select{width:100%;min-height:48px;font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.status{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:0 4px 20px;color:var(--soft);font-size:15px}
+.status button{font:600 15px Figtree,sans-serif;color:var(--navy);background:none;border:0;padding:10px 4px;cursor:pointer;text-decoration:underline}
+
+/* Directory */
+section.content{padding-bottom:clamp(48px,7vw,96px)}
+.practitioner-directory{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.practitioner-listing{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.practitioner-listing[hidden]{display:none}
+.practitioner-profile{display:flex;gap:16px;align-items:center}
+.practitioner-photo,.initials{flex:none;width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--peach)}
+.initials{display:grid;place-items:center;color:var(--navy);font:700 26px Outfit,sans-serif}
+.practitioner-basic h3{font-size:21px;margin:0 0 4px;color:var(--navy)}
+.practitioner-title{margin:0;font-size:15px;color:var(--ink)}
+.practitioner-location{margin:6px 0 0;font-size:14px;color:var(--coral);font-weight:600}
+.practitioner-description{display:flex;flex-direction:column;gap:10px;flex:1}
+.practitioner-description p{margin:0;color:var(--soft);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;font-weight:600;background:var(--peach);color:var(--navy);padding:3px 10px;border-radius:99px}
+.practitioner-read-more{margin-top:auto;font-weight:600;text-decoration:none}
+.practitioner-read-more:hover{text-decoration:underline}
+.empty{background:var(--peach2);border-radius:20px;padding:32px;text-align:center;color:var(--soft)}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+
+@media(max-width:860px){.page-header .container,.search-controls{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 
-    
 <body>
+
 <!-- NAVBAR -->
 <nav class="navbar">
     <div class="container">
         <div class="logo">Schizophrenia Support Network</div>
-
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="understanding.html">Understanding Schizophrenia</a></li>
-            <li><a href="practitioners.html">Practitioner Directory</a></li>
+            <li><a href="practitioners.html" aria-current="page">Practitioner Directory</a></li>
             <li><a href="support-community.html">Community</a></li>
             <li><a href="support-us.html">Support Us</a></li>
             <li><a href="contact.html">Contact</a></li>
@@ -27,553 +109,292 @@
     </div>
 </nav>
 
-    <main>
-        <section class="page-header">
-            <div class="container">
-                <h1>Find practitioners & supporters</h1>
-                <p>Living with schizophrenia, psychosis, voice hearing, unusual experiences, emotional distress, or recovery after a mental health crisis can be challenging and often confusing. Many people discover that there is no single approach that works for everyone. What is helpful during one stage of recovery may not be what is needed at another stage. Some people benefit from medication. Others find support through therapy, peer support, meaningful work, physical health practices, spiritual exploration, community connection, creative expression, or a combination of different approaches. This directory has been created to help you explore a wide range of support options and connect with practitioners who may be relevant to your current needs. Think of this platform as a guide or navigator. Rather than telling you what path to follow, we aim to help you discover the different forms of support that are available and make informed choices about your own recovery journey.</p>
-            </div>
-        </section>
+<main>
 
-        <section class="content">
-            <div class="container">
-                <div class="info-box">
-                    <p> Do you offer holistic, phenomenological, or peer-based support? Join our directory to connect with those seeking compassionate care.</p>
-                    <div class="register-button-container">
-                        <a href="https://forms.gle/Z5Rkup6K4Bow6amH6" class="btn btn-sm" target="_blank">Register here ↗</a>
+<section class="page-header">
+    <div class="container">
+        <div>
+            <span class="kicker">Practitioner directory</span>
+            <h1>Find practitioners &amp; supporters</h1>
+        </div>
+        <div class="intro">
+            <p>Living with schizophrenia, psychosis, voice hearing, unusual experiences, emotional distress, or recovery after a mental health crisis can be challenging and often confusing. Many people discover that there is no single approach that works for everyone. What is helpful during one stage of recovery may not be what is needed at another stage.</p>
+            <p>Some people benefit from medication. Others find support through therapy, peer support, meaningful work, physical health practices, spiritual exploration, community connection, creative expression, or a combination of different approaches. This directory has been created to help you explore a wide range of support options and connect with practitioners who may be relevant to your current needs.</p>
+            <p>Think of this platform as a guide or navigator. Rather than telling you what path to follow, we aim to help you discover the different forms of support that are available and make informed choices about your own recovery journey.</p>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container">
+
+        <div class="join">
+            <p>Do you offer holistic, phenomenological, or peer-based support? Join our directory to connect with those seeking compassionate care.</p>
+            <a href="https://forms.gle/Z5Rkup6K4Bow6amH6" class="btn" target="_blank" rel="noopener">Register here ↗</a>
+        </div>
+
+        <div class="search-section">
+            <div class="search-controls">
+                <div class="search-control">
+                    <label for="search">Search by name or location</label>
+                    <input type="search" id="search" placeholder="Name or city...">
+                </div>
+                <div class="search-control">
+                    <label for="region">Filter by region</label>
+                    <select id="region">
+                        <option value="all">All countries</option>
+                        <option value="India">India</option>
+                        <option value="USA">United States</option>
+                        <option value="Canada">Canada</option>
+                        <option value="UK">United Kingdom</option>
+                    </select>
+                </div>
+                <div class="search-control">
+                    <label for="focus">Area of focus</label>
+                    <select id="focus">
+                        <option value="all">All approaches</option>
+                        <option value="Psychodynamic">Psychodynamic</option>
+                        <option value="Psychiatry">Psychiatry</option>
+                        <option value="Clinical Psychology">Clinical Psychology</option>
+                        <option value="Life Coaching">Life Coaching</option>
+                        <option value="Trauma">Trauma</option>
+                        <option value="Homeopathy">Homeopathy</option>
+                        <option value="Peer Support">Peer Support</option>
+                        <option value="Ayurveda">Ayurveda</option>
+                        <option value="Embodied Relational Therapist">Embodied Relational Therapist</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="status">
+            <span id="count" aria-live="polite">Showing all 12 practitioners</span>
+            <button type="button" id="reset">Clear filters</button>
+        </div>
+
+        <!--
+          TO ADD A PRACTITIONER: copy one <article> below and change the details.
+          data-country = one of the region values above (India, USA, Canada, UK, ...)
+          data-focus   = one or more focus values above, separated by commas
+        -->
+        <div class="practitioner-directory" id="directory">
+
+            <article class="practitioner-listing" data-country="India" data-focus="Ayurveda">
+                <div class="practitioner-profile">
+                    <img src="dr-aravind-bagade.jpg" alt="Dr. Aravind Bagade" class="practitioner-photo" loading="lazy">
+                    <div class="practitioner-basic">
+                        <h3>Dr. Aravind Bagade</h3>
+                        <p class="practitioner-title">Ayurvedic physician and Functional Medicine practitioner</p>
+                        <p class="practitioner-location">Mysore, India · In person and online sessions</p>
                     </div>
                 </div>
+                <div class="practitioner-description">
+                    <p>Dr. Aravind Bagade is one of the founders of Hashtag Ayur Health and Wellness. He is a Mysore based Functional Medicine and Ayurveda practitioner with over 10 years’ experience. He is the Director of Health and Nutrition at Doman International Institute in Philadelphia and the Chief of Health at Hashtag Ayur in Mysore.</p>
+                    <ul class="tags"><li>Ayurveda</li></ul>
+                    <a href="dr-aravind-bagade.html" class="practitioner-read-more">Read more →</a>
+                </div>
+            </article>
 
-                <div class="search-section">
-                    <div class="search-controls">
-                        <div class="search-control">
-                            <label for="search">Search by name or location</label>
-                            <input type="text" id="search" placeholder="Name or city..." />
-                        </div>
-                        <div class="search-control">
-                            <label for="region">Filter by region</label>
-                          <select id="region">
-
-<option value="all">All Countries</option>
-
-<option value="USA">United States</option>
-
-<option value="South Africa">South Africa</option>
-
-<option value="Spain">Spain</option>
-
-</select>
-                        </div>
-                        <div class="search-control">
-                            
-<label for="focus">Area of focus</label>
-
-<select id="focus">
-
-<option value="all">All Approaches</option>
-
-<option value="Psychodynamic">Psychodynamic</option>
-
-<option value="Psychiatry">Psychiatry</option>
-
-<option value="Clinical Psychology">Clinical Psychology</option>
-
-<option value="Life Coaching">Life Coaching</option>
-
-<option value="Trauma">Trauma</option>
-
-<option value="Homeopathy">Homeopathy</option>
-
-<option value="Peer Support">Peer Support</option>
-
-<option value="Ayurveda">Ayurveda</option>
-
-<option value="Embodied Relational Therapist">
-Embodied Relational Therapist
-</option>
-
-</select>
-
-
-
-
-
-
-
-
-                            </select>
-                        </div>
+            <article class="practitioner-listing" data-country="USA" data-focus="Peer Support">
+                <div class="practitioner-profile">
+                    <img src="cecilia-mcgough.jpg" alt="Cecilia McGough" class="practitioner-photo" loading="lazy">
+                    <div class="practitioner-basic">
+                        <h3>Cecilia McGough</h3>
+                        <p class="practitioner-title">Founder, Students With Psychosis</p>
+                        <p class="practitioner-location">USA · Online peer groups</p>
                     </div>
                 </div>
+                <div class="practitioner-description">
+                    <p>Cecilia McGough is a mental health activist and radio astronomer who lives with schizophrenia. She founded Students With Psychosis, a global nonprofit led by students that offers free online peer support, and is known for her TEDx talk, "I Am Not a Monster: Schizophrenia".</p>
+                    <ul class="tags"><li>Peer Support</li></ul>
+                    <a href="cecilia-mcgough.html" class="practitioner-read-more">Read more →</a>
+                </div>
+            </article>
 
-<div class="practitioner-directory">
+            <article class="practitioner-listing" data-country="India" data-focus="Peer Support">
+                <div class="practitioner-profile">
+                    <img src="prateeksha-sharma.jpg" alt="Dr. Prateeksha Sharma" class="practitioner-photo" loading="lazy">
+                    <div class="practitioner-basic">
+                        <h3>Dr. Prateeksha Sharma</h3>
+                        <p class="practitioner-title">Researcher, counsellor, writer and musician</p>
+                        <p class="practitioner-location">Hyderabad, India</p>
+                    </div>
+                </div>
+                <div class="practitioner-description">
+                    <p>Prateeksha Sharma, PhD is the founder of the Bright Side Family Counseling Center and an invited research fellow at the Center for Disability Studies, at the Nalsar University of Law, Hyderabad, India. She is the author of Barriers to Recovery From Psychosis: A Peer Investigation of Psychiatric Subjectivation (2023) and editor of Many Ways to Heal: Therapeutic Possibilities in Mental Health (2025). She teaches classical music to a few students, trains peers for psychotherapy, advocates among teachers in diverse settings, learns with her octogenarian guru in the Kirana gharana tradition and lives with dogs and birds, tending to life in different forms.</p>
+                    <ul class="tags"><li>Peer Support</li></ul>
+                    <a href="prateeksha-sharma.html" class="practitioner-read-more">Read more →</a>
+                </div>
+            </article>
 
+            <article class="practitioner-listing" data-country="Canada" data-focus="Peer Support">
+                <div class="practitioner-profile">
+                    <img src="lauren-kennedy-west.jpg" alt="Lauren Kennedy West" class="practitioner-photo" loading="lazy">
+                    <div class="practitioner-basic">
+                        <h3>Lauren Kennedy West</h3>
+                        <p class="practitioner-title">Social worker, advocate and YouTube creator</p>
+                        <p class="practitioner-location">Canada · Online community</p>
+                    </div>
+                </div>
+                <div class="practitioner-description">
+                    <p>Lauren Kennedy West is a social worker and mental health advocate who lives with schizoaffective disorder, bipolar type. Through her YouTube channel, Living Well After Schizophrenia, viewed more than 20 million times, she shares honest stories of life with psychosis and has built a large online peer community.</p>
+                    <ul class="tags"><li>Peer Support</li></ul>
+                    <a href="lauren-kennedy-west.html" class="practitioner-read-more">Read more →</a>
+                </div>
+            </article>
 
-        <article class="practitioner-listing">
+            <article class="practitioner-listing" data-country="India" data-focus="Peer Support">
+                <div class="practitioner-profile">
+                    <img src="ashish-kejriwal.jpg" alt="Ashish Kejriwal" class="practitioner-photo" loading="lazy">
+                    <div class="practitioner-basic">
+                        <h3>Ashish Kejriwal</h3>
+                        <p class="practitioner-title">Program Lead, Let's Walk Together</p>
+                        <p class="practitioner-location">India</p>
+                    </div>
+                </div>
+                <div class="practitioner-description">
+                    <p>Ashish Kejriwal is a systems thinker and musician who speaks openly about living with schizophrenia. As Program Lead at Let's Walk Together, the livelihood initiative of the Mental Health Support Foundation, he helps people living with mental health conditions find meaningful work.</p>
+                    <ul class="tags"><li>Peer Support</li></ul>
+                    <a href="ashish-kejriwal.html" class="practitioner-read-more">Read more →</a>
+                </div>
+            </article>
 
-        <div class="practitioner-profile">
-            <img
-                src="dr-aravind-bagade.jpg"
-                alt="Practitioner Name"
-                class="practitioner-photo"
-                loading="lazy"
-            >
+            <article class="practitioner-listing" data-country="India" data-focus="Peer Support">
+                <div class="practitioner-profile">
+                    <img src="reshma-valliappan.jpg" alt="Reshma Valliappan" class="practitioner-photo" loading="lazy">
+                    <div class="practitioner-basic">
+                        <h3>Reshma Valliappan</h3>
+                        <p class="practitioner-title">Artist, writer and mental health activist</p>
+                        <p class="practitioner-location">Online and in-person peer spaces</p>
+                    </div>
+                </div>
+                <div class="practitioner-description">
+                    <p>Reshma Valliappan is an artist, writer and mental health activist who speaks openly about her own experience of schizophrenia, which she was diagnosed with at the age of 22. Her life and work are the subject of the National Award-winning documentary A Drop of Sunshine. She is the founder of The Red Door, a peer support and awareness initiative, and an Ashoka Fellow.</p>
+                    <ul class="tags"><li>Peer Support</li></ul>
+                    <a href="reshma-valliappan.html" class="practitioner-read-more">Read more →</a>
+                </div>
+            </article>
 
-            <div class="practitioner-basic">
-                <h3>Dr. Aravind Bagade </h3>
-                <p class="practitioner-title">
-Ayurvedic physician and Functional Medicine practitioner                </p>
-                
-                </p>
-                <p class="practitioner-location">
-                    In person and Online sessions 
-                </p>
-            </div>
+            <article class="practitioner-listing" data-country="USA" data-focus="Peer Support">
+                <div class="practitioner-profile">
+                    <img src="rebecca-chamaa.jpg" alt="Rebecca Chamaa" class="practitioner-photo" loading="lazy">
+                    <div class="practitioner-basic">
+                        <h3>Rebecca Chamaa</h3>
+                        <p class="practitioner-title">Writer, artist and Certified Peer Support Specialist</p>
+                        <p class="practitioner-location">California, USA · Workshops and speaking</p>
+                    </div>
+                </div>
+                <div class="practitioner-description">
+                    <p>Rebecca Chamaa is a writer, artist and Certified Peer Support Specialist who lives with schizophrenia. After keeping her diagnosis secret for almost 20 years, she now writes openly for publications such as HuffPost and Teen Vogue, leads narrative medicine workshops, and serves on the Schizophrenia &amp; Psychosis Action Alliance advisory council.</p>
+                    <ul class="tags"><li>Peer Support</li></ul>
+                    <a href="rebecca-chamaa.html" class="practitioner-read-more">Read more →</a>
+                </div>
+            </article>
+
+            <article class="practitioner-listing" data-country="India" data-focus="Peer Support">
+                <div class="practitioner-profile">
+                    <img src="ganesh-n-rajan.jpg" alt="Ganesh N. Rajan" class="practitioner-photo" loading="lazy">
+                    <div class="practitioner-basic">
+                        <h3>Ganesh N. Rajan</h3>
+                        <p class="practitioner-title">Author and peer support group facilitator</p>
+                        <p class="practitioner-location">Tamil Nadu, India · Online self-help group</p>
+                    </div>
+                </div>
+                <div class="practitioner-description">
+                    <p>Ganesh N. Rajan is an author who speaks openly about his own experience of schizophrenia. He is a member of SCARF's Lived Experience Advisory Board, the India lead for the INTREPID III lived experience board, and he moderates an online self-help group with the Eklavya Foundation. He wrote Being Here Now and God Flipped Me Off.</p>
+                    <ul class="tags"><li>Peer Support</li></ul>
+                    <a href="ganesh-n-rajan.html" class="practitioner-read-more">Read more →</a>
+                </div>
+            </article>
+
+            <article class="practitioner-listing" data-country="UK" data-focus="Trauma, Peer Support">
+                <div class="practitioner-profile">
+                    <img src="eleanor-longden.jpg" alt="Dr. Eleanor Longden" class="practitioner-photo" loading="lazy">
+                    <div class="practitioner-basic">
+                        <h3>Dr. Eleanor Longden</h3>
+                        <p class="practitioner-title">Researcher and speaker on psychosis and voice hearing</p>
+                        <p class="practitioner-location">UK</p>
+                    </div>
+                </div>
+                <div class="practitioner-description">
+                    <p>Dr. Eleanor Longden draws on her own recovery from psychosis and hearing voices. A researcher at the Psychosis Research Unit in the UK, she studies trauma, dissociation and voice hearing, works with the Hearing Voices Movement, and is known for her TED talk, "The Voices in My Head".</p>
+                    <ul class="tags"><li>Trauma</li><li>Peer Support</li></ul>
+                    <a href="eleanor-longden.html" class="practitioner-read-more">Read more →</a>
+                </div>
+            </article>
+
+            <article class="practitioner-listing" data-country="Canada" data-focus="Clinical Psychology">
+                <div class="practitioner-profile">
+                    <img src="dr-faye-doell.jpg" alt="Dr. Faye Doell" class="practitioner-photo" loading="lazy">
+                    <div class="practitioner-basic">
+                        <h3>Dr. Faye Doell</h3>
+                        <p class="practitioner-title">Clinical Psychologist</p>
+                        <p class="practitioner-location">Canada · In person and online sessions</p>
+                    </div>
+                </div>
+                <div class="practitioner-description">
+                    <p>Dr. Faye Doell, Ph.D. is a registered psychologist who received her doctoral degree in Clinical Psychology from York University in Toronto, Canada. Dr. Doell served as the Clinical Lead of the Cognitive Behaviour Therapy for Psychosis (CBTp) Service at the Centre for Addiction and Mental Health (CAMH), Canada’s largest mental health and addiction-focused hospital, for over a decade, and is currently the Clinical and Training Director at Laksman Doell Psychology.</p>
+                    <ul class="tags"><li>Clinical Psychology</li></ul>
+                    <a href="dr-faye-doell.html" class="practitioner-read-more">Read more →</a>
+                </div>
+            </article>
+
+            <article class="practitioner-listing" data-country="India" data-focus="Peer Support">
+                <div class="practitioner-profile">
+                    <img src="lavanya-seshasayee.jpg" alt="Dr. Lavanya Seshasayee" class="practitioner-photo" loading="lazy">
+                    <div class="practitioner-basic">
+                        <h3>Dr. Lavanya Seshasayee</h3>
+                        <p class="practitioner-title">Recovery advocate and researcher</p>
+                        <p class="practitioner-location">India · Online programmes</p>
+                    </div>
+                </div>
+                <div class="practitioner-description">
+                    <p>Dr. Lavanya Seshasayee is a recovery advocate who speaks openly about her own recovery from chronic schizophrenia. She holds a PhD in Women's Mental Health, has long been part of India's user-survivor and self-advocacy movements, and leads the Global FIGHT for Recovery, a rights-based, lived-experience-led movement.</p>
+                    <ul class="tags"><li>Peer Support</li></ul>
+                    <a href="lavanya-seshasayee.html" class="practitioner-read-more">Read more →</a>
+                </div>
+            </article>
+
+            <article class="practitioner-listing" data-country="USA" data-focus="Clinical Psychology, Peer Support">
+                <div class="practitioner-profile">
+                    <img src="pat-deegan.jpg" alt="Dr. Pat Deegan" class="practitioner-photo" loading="lazy">
+                    <div class="practitioner-basic">
+                        <h3>Dr. Pat Deegan</h3>
+                        <p class="practitioner-title">Psychologist and recovery pioneer</p>
+                        <p class="practitioner-location">USA · Online training and resources</p>
+                    </div>
+                </div>
+                <div class="practitioner-description">
+                    <p>Dr. Pat Deegan was diagnosed with schizophrenia as a teenager and went on to earn a PhD in clinical psychology. One of the pioneers of the recovery movement, she founded Pat Deegan &amp; Associates, which supports people in recovery, peer supporters and clinicians through training, coaching and her Personal Medicine approach.</p>
+                    <ul class="tags"><li>Clinical Psychology</li><li>Peer Support</li></ul>
+                    <a href="pat-deegan.html" class="practitioner-read-more">Read more →</a>
+                </div>
+            </article>
+
         </div>
 
-        <div class="practitioner-description">
-            <p>
-                Dr. Aravind Bagade is one of the founders of Hashtag Ayur Health and Wellness. He is a Mysore based Functional Medicine and Ayurveda practitioner with over 10 years’ experience. He is the Director of Health and Nutrition at Doman International Institute in Philadelphia and the Chief of Health at Hashtag Ayur in Mysore. </p>
-
-            <a href="dr-aravind-bagade.html"
-               class="practitioner-read-more">
-                Read More →
-            </a>
-        </div>
-
-    </article>
-
-<article class="practitioner-listing">
-
-        <div class="practitioner-profile">
-
-            <img
-                src="cecilia-mcgough.jpg"
-                alt="Cecilia McGough"
-                class="practitioner-photo"
-                loading="lazy"
-            >
-            <div class="practitioner-basic">
-                <h3>Cecilia McGough</h3>
-                <p class="practitioner-title">
-                    Founder, Students With Psychosis
-                </p>
-                <p class="practitioner-location">
-                    USA · Online peer groups
-                </p>
-            </div>
-        </div>
-
-        <div class="practitioner-description">
-            <p>
-                Cecilia McGough is a mental health activist and radio astronomer who lives with schizophrenia. She founded Students With Psychosis, a global nonprofit led by students that offers free online peer support, and is known for her TEDx talk, "I Am Not a Monster: Schizophrenia".
-            </p>
-
-            <a href="cecilia-mcgough.html"
-               class="practitioner-read-more">
-                Read More →
-            </a>
-        </div>
-
-    </article>
-
-     
-             <article class="practitioner-listing">
-
-        <div class="practitioner-profile">
-
-             <img
-                src="prateeksha-sharma.jpg"
-                alt="Dr. Prateeksha Sharma"
-                 class="practitioner-photo"
-                loading="lazy"
-            >
-              
-            <div class="practitioner-basic">
-                <h3>Dr. Prateeksha Sharma</h3>
-                <p class="practitioner-title">
-                    Researcher, counsellor, writer and musician
-                </p>
-                <p class="practitioner-location">
-                    Hyderabad, India
-                </p>
-            </div>
-        </div>
-
-        <div class="practitioner-description">
-            <p>
-Prateeksha Sharma, PhD is the founder of the Bright Side Family Counseling Center and an invited research fellow at the Center for Disability Studies, at the Nalsar University of Law, Hyderabad, India. She is the author of Barriers to Recovery From Psychosis: A Peer Investigation of Psychiatric Subjectivation (2023) and editor of Many Ways to Heal: Therapeutic Possibilities in Mental Health (2025). She teaches classical music to a few students, trains peers for psychotherapy, advocates among teachers in diverse settings, learns with her octogenarian guru in the Kirana gharana tradition and lives with dogs and birds, tending to life in different forms.            </p>
-
-            <a href="prateeksha-sharma.html"
-               class="practitioner-read-more">
-                Read More →
-            </a>
-        </div>
-
-    </article>
-     
-     <article class="practitioner-listing">
-
-     <div class="practitioner-profile">
-
-             <img
-                src="lauren-kennedy-west.jpg"
-                alt="Lauren Kennedy West"
-                 class="practitioner-photo"
-                loading="lazy"
-            >
-
-            <div class="practitioner-basic">
-                <h3>Lauren Kennedy West</h3>
-                <p class="practitioner-title">
-                    Social worker, advocate and YouTube creator
-                </p>
-                <p class="practitioner-location">
-                    Canada · Online community
-                </p>
-            </div>
-        </div>
-
-        <div class="practitioner-description">
-            <p>
-                Lauren Kennedy West is a social worker and mental health advocate who lives with schizoaffective disorder, bipolar type. Through her YouTube channel, Living Well After Schizophrenia, viewed more than 20 million times, she shares honest stories of life with psychosis and has built a large online peer community.
-            </p>
-
-            <a href="lauren-kennedy-west.html"
-               class="practitioner-read-more">
-                Read More →
-            </a>
-        </div>
-
-    </article>
-     <article class="practitioner-listing">
-
-        <div class="practitioner-profile">
-
-             <img
-                src="ashish-kejriwal.jpg"
-                alt="Ashish Kejriwal"
-                 class="practitioner-photo"
-                loading="lazy"
-            >
-        
-        
-            <div class="practitioner-basic">
-                <h3>Ashish Kejriwal</h3>
-                <p class="practitioner-title">
-                    Program Lead, Let's Walk Together
-                </p>
-                <p class="practitioner-location">
-                    India
-                </p>
-            </div>
-        </div>
-
-        <div class="practitioner-description">
-            <p>
-                Ashish Kejriwal is a systems thinker and musician who speaks openly about living with schizophrenia. As Program Lead at Let's Walk Together, the livelihood initiative of the Mental Health Support Foundation, he helps people living with mental health conditions find meaningful work.
-            </p>
-
-            <a href="ashish-kejriwal.html"
-               class="practitioner-read-more">
-                Read More →
-            </a>
-        </div>
-
-    </article>
-     
-    <article class="practitioner-listing">
-
-        <div class="practitioner-profile">
-<img
-                 src="reshma-valliappan.jpg"
-                alt="Reshma Valliappan"
-                class="practitioner-photo"
-                loading="lazy"
-            >
-
-
-            <div class="practitioner-basic">
-                <h3>Reshma Valliappan</h3>
-                <p class="practitioner-title">
-                    Artist, writer and mental health activist
-                </p>
-                <p class="practitioner-location">
-                    Online and in-person peer spaces
-                </p>
-            </div>
-        </div>
-
-        <div class="practitioner-description">
-            <p>
-                Reshma Valliappan is an artist, writer and mental health activist who speaks openly about her own experience of schizophrenia, which she was diagnosed with at the age of 22. Her life and work are the subject of the National Award-winning documentary A Drop of Sunshine. She is the founder of The Red Door, a peer support and awareness initiative, and an Ashoka Fellow.
-            </p>
-
-            <a href="reshma-valliappan.html"
-               class="practitioner-read-more">
-                Read More →
-            </a>
-        </div>
-
-    </article>
-
-     
-    <article class="practitioner-listing">
-
-     <div class="practitioner-profile">
-
-<img
-                src="rebecca-chamaa.jpg"
-                alt="Rebecca Chamaa"
-                     class="practitioner-photo"
-                loading="lazy"
-
->
-            <div class="practitioner-basic">
-                <h3>Rebecca Chamaa</h3>
-                <p class="practitioner-title">
-                    Writer, artist and Certified Peer Support Specialist
-                </p>
-                <p class="practitioner-location">
-                    California, USA · Workshops and speaking
-                </p>
-            </div>
-        </div>
-
-        <div class="practitioner-description">
-            <p>
-                Rebecca Chamaa is a writer, artist and Certified Peer Support Specialist who lives with schizophrenia. After keeping her diagnosis secret for almost 20 years, she now writes openly for publications such as HuffPost and Teen Vogue, leads narrative medicine workshops, and serves on the Schizophrenia &amp; Psychosis Action Alliance advisory council.
-            </p>
-
-            <a href="rebecca-chamaa.html"
-               class="practitioner-read-more">
-                Read More →
-            </a>
-        </div>
-
-    </article>
-
-    <article class="practitioner-listing">
-
-        <div class="practitioner-profile">
-
-            <img
-    src="ganesh-n-rajan.jpg"
-                alt="Ganesh N. Rajan"
-                class="practitioner-photo"
-                loading="lazy"
-            >
-
-            <div class="practitioner-basic">
-                <h3>Ganesh N. Rajan</h3>
-                <p class="practitioner-title">
-                    Author and peer support group facilitator
-                </p>
-                <p class="practitioner-location">
-                    Tamil Nadu, India · Online self-help group
-                </p>
-            </div>
-        </div>
-
-        <div class="practitioner-description">
-            <p>
-                Ganesh N. Rajan is an author who speaks openly about his own experience of schizophrenia. He is a member of SCARF's Lived Experience Advisory Board, the India lead for the INTREPID III lived experience board, and he moderates an online self-help group with the Eklavya Foundation. He wrote Being Here Now and God Flipped Me Off.
-            </p>
-
-            <a href="ganesh-n-rajan.html"
-               class="practitioner-read-more">
-                Read More →
-            </a>
-        </div>
-
-    </article>
-
-     <article class="practitioner-listing">
-
-        <div class="practitioner-profile">
-
-<img
-                src="eleanor-longden.jpg"
-                alt="Dr. Eleanor Longden"
-                class="practitioner-photo"
-                loading="lazy"
-            >
-
-            <div class="practitioner-basic">
-                <h3>Dr. Eleanor Longden</h3>
-                <p class="practitioner-title">
-                    Researcher and speaker on psychosis and voice hearing
-                </p>
-                <p class="practitioner-location">
-                    UK
-                </p>
-            </div>
-        </div>
-
-        <div class="practitioner-description">
-            <p>
-                Dr. Eleanor Longden draws on her own recovery from psychosis and hearing voices. A researcher at the Psychosis Research Unit in the UK, she studies trauma, dissociation and voice hearing, works with the Hearing Voices Movement, and is known for her TED talk, "The Voices in My Head".
-            </p>
-
-            <a href="eleanor-longden.html"
-               class="practitioner-read-more">
-                Read More →
-            </a>
-        </div>
-
-    </article>
-
-    
-    <article class="practitioner-listing">
-
-        <div class="practitioner-profile">
-            <img
-                src="dr-faye-doell.jpg"
-                alt="Practitioner Name"
-                class="practitioner-photo"
-                loading="lazy"
-            >
-
-            <div class="practitioner-basic">
-                <h3>Dr. Faye Doell </h3>
-                <p class="practitioner-title">
-                    Clinical Psychologist
-                </p>
-                
-                </p>
-                <p class="practitioner-location">
-                    In person and Online sessions 
-                </p>
-            </div>
-        </div>
-
-        <div class="practitioner-description">
-            <p>
-                Dr. Faye Doell, Ph.D. is a registered psychologist who received her doctoral degree in Clinical Psychology from York University in Toronto, Canada. Dr. Doell served as the Clinical Lead of the Cognitive Behaviour Therapy for Psychosis (CBTp) Service at the Centre for Addiction and Mental Health (CAMH), Canada’s largest mental health and addition-focused hospital, for over a decade, and is currently the Clinical and Training Director at Laksman Doell Psychology.
-            </p>
-
-            <a href="dr-faye-doell.html"
-               class="practitioner-read-more">
-                Read More →
-            </a>
-        </div>
-
-    </article>
-
-     <article class="practitioner-listing">
-
-        <div class="practitioner-profile">
-
-<img
-                src="lavanya-seshasayee.jpg"
-                alt="Dr. Lavanya Seshasayee"
-                class="practitioner-photo"
-                loading="lazy"
-            >
-
-
-            <div class="practitioner-basic">
-                <h3>Dr. Lavanya Seshasayee</h3>
-                <p class="practitioner-title">
-                    Recovery advocate and researcher
-                </p>
-                <p class="practitioner-location">
-                    India · Online programmes
-                </p>
-            </div>
-        </div>
-
-        <div class="practitioner-description">
-            <p>
-                Dr. Lavanya Seshasayee is a recovery advocate who speaks openly about her own recovery from chronic schizophrenia. She holds a PhD in Women's Mental Health, has long been part of India's user-survivor and self-advocacy movements, and leads the Global FIGHT for Recovery, a rights-based, lived-experience-led movement.
-            </p>
-
-            <a href="lavanya-seshasayee.html"
-               class="practitioner-read-more">
-                Read More →
-            </a>
-        </div>
-
-    </article>
-
-    <article class="practitioner-listing">
-
-        <div class="practitioner-profile">
-
-<img
-                src="pat-deegan.jpg"
-                alt="Dr. Pat Deegan"
-                class="practitioner-photo"
-                loading="lazy"
-            >
-
-            <div class="practitioner-basic">
-                <h3>Dr. Pat Deegan</h3>
-                <p class="practitioner-title">
-                    Psychologist and recovery pioneer
-                </p>
-                <p class="practitioner-location">
-                    USA · Online training and resources
-                </p>
-            </div>
-        </div>
-
-        <div class="practitioner-description">
-            <p>
-                Dr. Pat Deegan was diagnosed with schizophrenia as a teenager and went on to earn a PhD in clinical psychology. One of the pioneers of the recovery movement, she founded Pat Deegan &amp; Associates, which supports people in recovery, peer supporters and clinicians through training, coaching and her Personal Medicine approach.
-            </p>
-
-            <a href="pat-deegan.html"
-               class="practitioner-read-more">
-                Read More →
-            </a>
-        </div>
-
-    </article>
-     
-</div>
-                
-                
-                
-               
-        </section>
-    </main>
-<footer>
-
-
-<div class="container">
-
-    <div class="footer-col">
-
-        <h4>Schizophrenia Support Network</h4>
-
-        <p>
-            Supporting dignity, hope, and holistic understanding
-            for people navigating schizophrenia and related experiences.
-        </p>
-
-        <div class="social-links">
-
-            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">
-                Instagram
-            </a>
-
-            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">
-                Facebook
-            </a>
-
-            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">
-                Reddit
-            </a>
-
+        <div class="empty" id="empty" hidden>
+            <p>No one in the directory matches these filters yet. Try another region or approach, or <a href="contact.html">contact us</a> and we will help you look.</p>
         </div>
 
     </div>
+</section>
 
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
     <div class="footer-col">
-
+        <h4>Schizophrenia Support Network</h4>
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
+        </div>
+    </div>
+    <div class="footer-col">
         <h4>Quick Links</h4>
-
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -582,85 +403,69 @@ Prateeksha Sharma, PhD is the founder of the Bright Side Family Counseling Cente
             <li><a href="support-community.html">Community</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Contact</h4>
-
-        <p>
-            📧
-         <a href="mailto:support@schizophreniasupport.org.in">
-                support@schizophreniasupport.org.in
-            </a>
-        </p>
-
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
     </div>
-
 </div>
 <div class="visitor-counter">
-<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" /></div>
-<div class="footer-bottom">
-
-    <p>
-        © 2026 Schizophrenia Support Network.
-        All rights reserved.
-    </p>
-
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
 </div>
-
+<div class="footer-bottom">
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
+</div>
 </footer>
 
 <script>
+{
+  const search = document.getElementById('search');
+  const region = document.getElementById('region');
+  const focus = document.getElementById('focus');
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
+  const cards = [...document.querySelectorAll('.practitioner-listing')];
 
-const search=document.getElementById("search");
-const region=document.getElementById("region");
-const focus=document.getElementById("focus");
+  // If a photo is missing, show the person's initials instead of a broken image
+  const toInitials = img => {
+    const name = img.alt.replace(/^Dr\.?\s+/i, '');
+    const div = document.createElement('div');
+    div.className = 'initials';
+    div.setAttribute('aria-hidden', 'true');
+    div.textContent = name.split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).map(w => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join('').toUpperCase();
+    img.replaceWith(div);
+  };
+  document.querySelectorAll('.practitioner-photo').forEach(img => {
+    if (img.complete && img.naturalWidth === 0) toInitials(img);
+    else img.addEventListener('error', () => toInitials(img));
+  });
 
-const cards=document.querySelectorAll(".practitioner-card");
+  function filterPractitioners() {
+    const q = search.value.trim().toLowerCase();
+    const r = region.value.toLowerCase();
+    const f = focus.value.toLowerCase();
+    let shown = 0;
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      const country = (card.dataset.country || '').toLowerCase();
+      const approaches = (card.dataset.focus || '').toLowerCase().split(',').map(s => s.trim());
+      const ok = (!q || text.includes(q)) && (r === 'all' || country === r) && (f === 'all' || approaches.includes(f));
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    const filtered = q || r !== 'all' || f !== 'all';
+    count.textContent = filtered ? `Showing ${shown} of ${cards.length} practitioners` : `Showing all ${cards.length} practitioners`;
+    empty.hidden = shown > 0;
+  }
 
-function filterPractitioners(){
-
-const searchText=search.value.toLowerCase();
-const selectedRegion=region.value.toLowerCase();
-const selectedFocus=focus.value.toLowerCase();
-cards.forEach(card=>{
-
-const text=card.innerText.toLowerCase();
-
-const country=card.dataset.country.toLowerCase();
-const approaches=card.dataset.focus.toLowerCase();
-const matchesSearch=text.includes(searchText);
-
-const matchesRegion=
-selectedRegion==="all" ||
-country===selectedRegion;
-
-const matchesFocus=
-selectedFocus==="all" ||
-approaches.includes(selectedFocus);
-
-card.style.display=
-(matchesSearch &&
-matchesRegion &&
-matchesFocus)
-?
-"flex"
-:
-"none";
-
-});
-
+  search.addEventListener('input', filterPractitioners);
+  region.addEventListener('change', filterPractitioners);
+  focus.addEventListener('change', filterPractitioners);
+  document.getElementById('reset').addEventListener('click', () => {
+    search.value = ''; region.value = 'all'; focus.value = 'all'; filterPractitioners();
+  });
+  filterPractitioners();
 }
-
-search.addEventListener("input",filterPractitioners);
-
-region.addEventListener("change",filterPractitioners);
-
-focus.addEventListener("change",filterPractitioners);
-
 </script>
-    
 </body>
 </html>
