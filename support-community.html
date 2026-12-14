@@ -1,985 +1,576 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Community - Schizophrenia Support Network</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community - Schizophrenia Support Network</title>
+<meta name="claude:search" content="Community page for a weekly online peer support group, in a warm daybreak style. Shows the next Saturday meeting in the visitor's own time with a register button, who can join and what to expect, a searchable archive of meeting reflections grouped by month, a crisis buddy programme and community values.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak (matches index.html). Self-contained; replaces styles.css on this page only. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.narrow{max-width:760px}
+
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px}
+
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font-weight:600;padding:13px 22px;border-radius:99px;font-size:16px;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn-secondary{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.more{font-weight:600;text-decoration:none}
+.more:hover{text-decoration:underline}
+a:focus-visible,.btn:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.kicker{display:inline-block;font:600 15px Outfit,sans-serif;color:var(--coral);margin-bottom:8px}
+section{padding-block:clamp(48px,7vw,96px)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:28px}
+.head h2{font-size:clamp(30px,4vw,44px);color:var(--navy);margin:0}
+.head p{margin:0;color:var(--soft);max-width:36em}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(36px,6vw,80px)}
+.hero .container{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.hero h1{font-size:clamp(36px,5vw,56px);color:var(--navy);font-weight:700}
+.hero p{font-size:19px;color:var(--soft);max-width:34em;margin:0 0 14px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.next{background:var(--navy);color:var(--btnink);border-radius:28px;padding:clamp(24px,3vw,36px);position:relative;overflow:hidden}
+.next::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:#f7a47c;opacity:.35}
+.next > *{position:relative}
+.next .label{font:600 15px Outfit,sans-serif;color:#ffc7b3}
+.next .when{font:700 clamp(28px,3.4vw,38px)/1.1 Outfit,sans-serif;margin:8px 0 6px}
+.next p{margin:0 0 6px;opacity:.9}
+.next .local{font-size:15px;opacity:.8}
+.next .soon{display:inline-block;margin:14px 0 20px;background:rgba(255,255,255,.14);padding:6px 14px;border-radius:99px;font-weight:600;font-size:15px}
+.next .btn{background:var(--btnink);color:var(--navy)}
+.stat{margin-top:18px;font-size:15px;color:var(--soft)}
+.stat b{color:var(--navy);font:700 22px Outfit,sans-serif}
+
+/* Info cards */
+.info{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:22px;margin:0;color:var(--navy)}
+.card p{margin:0;color:var(--soft)}
+.card .btn{align-self:flex-start;margin-top:auto}
+.icon{width:48px;height:48px;border-radius:14px;background:var(--peach);display:grid;place-items:center}
+.icon svg{width:26px;height:26px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Reflections */
+.reflections{background:var(--peach2)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px}
+.tools input{flex:1 1 260px;min-height:48px;font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 20px}
+.months{display:flex;gap:8px;overflow-x:auto;padding:2px}
+.months a{flex:none;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:9px 16px;border-radius:99px}
+.months a:hover{border-color:var(--navy)}
+.month{margin-bottom:36px}
+.month h3.mh{font-size:22px;color:var(--navy);display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.month h3.mh::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.reflection-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.reflection-card[hidden],.month[hidden]{display:none}
+.reflection-date{font-size:14px;color:var(--coral);font-weight:600}
+.reflection-card h4{font-size:21px;color:var(--navy);margin:0}
+.reflection-card .text{color:var(--soft);font-size:16px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.reflection-card .text p{margin:0 0 8px}
+.reflection-card .more{margin-top:auto;padding-top:6px}
+.none{text-align:center;color:var(--soft);padding:24px}
+
+/* Crisis buddy */
+.buddy{background:var(--navy);color:var(--btnink)}
+.buddy .container{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.buddy .kicker{color:#ffc7b3}
+.buddy h2{font-size:clamp(32px,4vw,46px)}
+.buddy h3{font:500 clamp(20px,2.2vw,24px)/1.35 Outfit,sans-serif;opacity:.95}
+.buddy p{opacity:.88;max-width:38em}
+.buddy .btn{background:var(--btnink);color:var(--navy);margin-top:10px}
+.buddy svg{width:100%;height:auto;display:block}
+
+/* Values */
+.values{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.value{background:var(--peach);border-radius:20px;padding:26px}
+.value h3{font-size:24px;color:var(--navy)}
+.value p{margin:0;color:var(--ink)}
+
+/* Closing */
+.closing{background:var(--peach2);text-align:center}
+.closing blockquote{margin:0 0 24px;font:500 clamp(24px,3vw,34px)/1.3 Outfit,sans-serif;color:var(--navy)}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+
+@media(max-width:860px){.hero .container,.buddy .container{grid-template-columns:minmax(0,1fr)}.buddy svg{max-width:360px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
 </head>
 
-    
 <body>
-   <!-- NAVBAR -->
+
+<!-- NAVBAR -->
 <nav class="navbar">
     <div class="container">
         <div class="logo">Schizophrenia Support Network</div>
-
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="understanding.html">Understanding Schizophrenia</a></li>
             <li><a href="practitioners.html">Practitioner Directory</a></li>
-            <li><a href="support-community.html">Community</a></li>
+            <li><a href="support-community.html" aria-current="page">Community</a></li>
             <li><a href="support-us.html">Support Us</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </div>
 </nav>
-    <main>
-        <section class="page-header">
-            <div class="container">
-                <h1>Join our weekly Support Group</h1>
-                <p>Every Saturday we gather online to create a space where people living with schizophrenia and related psychotic experiences can speak openly without judgement. Whether you're newly diagnosed or have lived with schizophrenia for many years, you'll be welcomed with respect, curiosity, and compassion.
-Connection is a profound source of healing. Find solidarity, share your unique narrative, and build relationships with peers who honor your truth.</p>
-            </div>
-        </section>
 
-        <div class="container">
+<main>
 
-
-<div class="community-channels">
-
-    <div class="channel">
-        <h3>Who Can Join?</h3>
-
-        <p>
-            This group is open to people living with schizophrenia/schizoaffective or related
-            psychotic experiences. Whether you have recently been diagnosed or
-            have lived with schizophrenia for many years, you are welcome. It is recommended that you are parallelly in therapy to appreciate the listening and sharing support of the community.   
-        </p>
-
-    </div>
-
-
-    <div class="channel">
-        <h3> Practical Information</h3>
-
-        <ul class="meeting-info">
-            <p>We meet every Saturday from 6:30 – 8:00 PM IST (indian time) online via Zoom. It is free to attend and particpate in these sessions which are confidential and respectful spaces. They are facilitated by Pankaj Suneja. </p>
-
-        <a href="https://forms.gle/Do6TVFCaHCETLRui8"
-           class="btn"
-           target="_blank"
-           rel="noopener noreferrer">
-           Register for the next meeting →
-        </a>
-
-    </div>
-
-
-    <div class="channel">
-        <h3> What to Expect</h3>
-
-        <p>
-            These meetings are not therapy or lectures, but they are therapeutic in nature.
-            They are conversations where people come together to share experiences, listen with care,
-            and explore recovery, relationships, identity, voices, grief, hope,
-            and everyday life—without judgement or pressure to speak. We try to avoid overly positive frameworks and create space for vulnerability and breakddowns. 
-                    </p>
-
-    </div>
-
-</div>
-
-
-            
-<h2>Reflections from our support group meetings</h2>
-
-<div class="reflection-grid">
-
-
-<div class="reflection-card">
-
-    <span class="reflection-date">
-        12 December 2026 • 28th Meeting
-    </span>
-
-    <h3>
-Making Room for Our Tears
-    </h3> 
-
-    <p class="reflection-subtitle">
-Reflection from the 28th Schizophrenia Support Group Meeting
-    </p>
-
-    <p> Four of us gathered for a small and deeply attuned session. We spoke about the anxiety that new places bring, sleepless nights spent supporting family, and moving home and leaving a painful past behind. A member who joined partway through brought tears and honesty into the room: weeks of crying over old abuse, anger at life, and the question of what schizophrenia may have taken. We cried with him, and the group opened up. We reflected on why a support group needs room for pain and not only positivity, and on the hurtful narrative that people with schizophrenia are "weak". One member shared that she feels strongest when she lets herself cry. We also talked about care that turns transactional and leaves us feeling like a burden. We closed with a deep sense of companionship, and gratitude for a space where vulnerability brings us closer. </p>
-
-        <a href="making-room-for-our-tears.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-    
-    <div class="reflection-card">
-        
-    <span class="reflection-date">
-        5 December 2026 • 27th Meeting
-    </span>
-
-    <h3>
-Listening to the Body, Befriending the Tension
-    </h3> 
-
-    <p class="reflection-subtitle">
-Reflection from the 27th Schizophrenia Support Group Meeting
-    </p>
-
-    <p> Seven of us gathered with guest facilitator Stephen Tame for a session on listening to the body. Stephen guided us through our feet, legs, belly, chest and head, and spoke about how nature can calm the nervous system. We learned that the tightness we feel can be the body's way of having survived stress, something to be noticed and even honoured rather than fought. Some members felt grounded and calm, one felt relief in letting a heavy head rest, and others named, honestly, that safety in their body still feels far away. In a practice of choosing and deepening tension, we discovered that healing is trial and error, and that noticing "nothing changed" is also a kind of awareness. We closed with gratitude, a sense of belonging, and a reminder that schizophrenia often carries years of trauma held in the body, which deserves care beyond managing symptoms. </p>
-
-        <a href="listening-to-the-body.html">
-        Read Reflection →
-    </a>
-
-</div>
-    
-<div class="reflection-card">
-
-    <span class="reflection-date">
-        28 November 2026 • 26th Meeting
-    </span>
-
-    <h3>
-Holding Space, Holding Boundaries
-    </h3> 
-
-    <p class="reflection-subtitle">
-Reflection from the 26th Schizophrenia Support Group Meeting
-    </p>
-
-    <p> Ten of us gathered for a deep and tender session. Members spoke openly about suicide, grief for lost friends, childhood abuse, and the voices that tell them they are unloved or unworthy. We heard how hard demanding jobs can be, and how lonely it gets to live with psychosis with little family support. We also heard small wins: books from a fair, walks, language classes, a caregiver who brings company, and five steady years in one job. Someone found strength in repeating "I love myself" when the voices get loud, and others found healing in reconnecting with their roots. We also talked about boundaries, about listening to one another fully and staying present together in one space, and several members said this made them feel protected. We ended feeling grateful for a rare place in India where people living with schizophrenia can be real, be heard and care for each other. </p>
-
-        <a href="holding-space-holding-boundaries.html">
-        Read Reflection →
-    </a>
-
-</div>
-    
- 
-
-    
-
-    <div class="reflection-card">
-
-    <span class="reflection-date">
-        21st November 2026 • 25th Meeting
-    </span>
-
-    <h3>
-Improvising Together
-  </h3> 
-
-    <p class="reflection-subtitle">
-Reflection from the 25th Schizophrenia Support Group Meeting
-    </p>
-
-    <p> We spoke about music, art and improvisation, and how each of us finds our own way of expressing ourselves. In Dhrupad or jazz, musicians may begin with a raga, a composition, a set of notes or a shared musical structure. And yet, within that structure, there is room to improvise, to listen, to respond, to pause and to create something together.
-
-Perhaps our support group is a little like that. We come with our own experiences, stories and rhythms. Sometimes we speak, sometimes we remain silent, and sometimes we find ourselves responding to what another person brings into the space. We do not always know where the conversation will take us.
-
-Perhaps belonging is also an improvisation: finding our own notes while learning to listen and create harmony with one another.
-
-        <a href="improvising-together.html">
-        Read Reflection →
-    </a>
-
-</div>
-    
- 
-
- <div class="reflection-card">
-
-    <span class="reflection-date">
-        14th November 2026 • 24th Meeting
-    </span>
-
-    <h3>
-Between Care and Exhaustion
-
-  </h3> 
-
-    <p class="reflection-subtitle">
-Reflection from the 24th Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-We came together carrying different experiences of loneliness, trauma, uncertainty, caregiving and the struggle to find our place in the world. We spoke about the challenges of living independently, finding meaningful work, setting boundaries, caring for ourselves and navigating relationships that can sometimes leave us exhausted. We also shared our fears, vulnerabilities and the longing to be understood and accepted.
-
-There were conversations about the possibility of building a life beyond survival, finding meaningful support and learning to care for one another. We recognised that we do not always have to be strong, and that receiving care can be as important as offering it.
-
-Perhaps we can learn to care for others without losing ourselves in the process, and discover that we, too, deserve the care we so freely offer.    
-        <a href="between-care-and-exhaustion.html">
-        Read Reflection →
-    </a>
-
-</div>
-    
-
-    
-
-
- <div class="reflection-card">
-
-    <span class="reflection-date">
-        7th November 2026 • 23rd Meeting
-    </span>
-
-    <h3>
-We Carry Pain, and We Carry Music
-
-  </h3> 
-
-    <p class="reflection-subtitle">
-Reflection from the 23rd Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-We came together carrying different struggles: anxiety, loneliness, the uncertainty of finding work, the pain of not being accepted, and the longing to live freely as ourselves. We spoke about difficult relationships, identity, the possibility of returning to work, and the many ways we try to find our place in the world. Some of us were holding on to painful feelings, while others were taking small steps towards change.
-
-But there was also music, laughter, encouragement, and affection. We listened to one another, celebrated small achievements, and made room for each other's differences. As the handpan played towards the end of our meeting, something settled within us.    
-    <a href="we-carry-pain-and-we-carry-music.html">
-        Read Reflection →
-    </a>
-
-</div>
-    
-
- <div class="reflection-card">
-
-    <span class="reflection-date">
-        31st October 2026 • 22nd Meeting
-    </span>
-
-    <h3>
-A Place Where We Can Belong    </h3> 
-
-    <p class="reflection-subtitle">
-Reflection from the 22nd Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-We came together after a short break, and it felt like coming home. We spoke about childhood trauma, guilt, emotional numbness, the fear of growing old alone, and the uncertainty of what the future might hold. Some experiences were difficult to name, while others were frightening precisely because we could not understand them.
-
-And yet, there was also freedom, laughter, the beauty of nature, and the growing comfort of being ourselves with one another. We did not have answers to everything, but we could listen, share, and remain present with what was difficult.</p>
-     
-    <a href="a-place-where-we-can-belong.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-
- 
- <div class="reflection-card">
-
-    <span class="reflection-date">
-        17th October 2026 • 21st Meeting
-    </span>
-
-    <h3>
-Do We Have the Right to Live?    </h3> 
-
-    <p class="reflection-subtitle">
-Reflection from the 21st Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-We spoke about guilt, painful family relationships, the fear of becoming unwell, and the uncertainty of what lies ahead. Some of us wondered whether we deserved to live, while others struggled to imagine a future beyond the experiences that have shaped us. We carried anger, grief, fear, and contradictory feelings that are not always easy to share.
-
-And yet, as we listened to one another, something began to shift. The heaviness softened, people felt supported, and there was a growing sense of authenticity and belonging. </p>
-     
-    <a href="do-we-have-the-right-to-live.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-   
-
- <div class="reflection-card">
-
-    <span class="reflection-date">
-        10th October 2026 • 20th Meeting
-    </span>
-
-    <h3>
-Between Creativity and Stability    </h3> 
-
-    <p class="reflection-subtitle">
-Reflection from the 20th Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-We spoke about creativity, work, loneliness, and the struggle to build a life that feels meaningful. Some of us wondered whether stability comes at the cost of feeling deeply, creating freely, or accessing parts of ourselves that once found expression in difficult times. Others spoke about the longing to do something with their lives, to feel productive, and to find a place in the world.
-
-Perhaps we do not have to choose between being stable and being alive, between caring for ourselves and wanting something more from life. We can acknowledge the difficulties, the contradictions, and the things we have lost, while remaining open to new ways of creating, connecting, and living. </p>       
-        <a href="between-creativity-and-stability.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-
-
-
-
- <div class="reflection-card">
-
-    <span class="reflection-date">
-        3 October 2026 • 19th Meeting
-    </span>
-
-    <h3>
-Can We Imagine Living Together?
-    </h3>
-
-    <p class="reflection-subtitle">
-Reflection from the 19th Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-We began with loneliness—the fear of being alone, of being unwanted, of having nobody when we are struggling. And somehow, the conversation slowly moved towards imagining something different: a community where people living with schizophrenia and related experiences could have their own homes, their own privacy, but also have people around them, peer support, shared spaces, gardens, food and connection.
-
-We imagined living with dignity, freedom, choice and autonomy. We imagined small communities growing across cities, where people could meet, support one another and slowly build something together. What began as an imagined home started to feel like a real possibility.
-
-Perhaps community begins exactly this way: with a few people sitting together, speaking about loneliness, fear and the longing to belong—and asking, can we imagine living together? </p>        
-        
-        <a href="can-we-imagine-living-together.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-
-
-
- <div class="reflection-card">
-     
-    <span class="reflection-date">
-        26 September 2026 • 18th Meeting
-    </span>
-
-    <h3>
-From being lost to alive together
-    </h3>
-
-    <p class="reflection-subtitle">
-Reflection from the 18th Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-A session about loneliness, sadness, voices, hallucinations, and the many ways we learn to survive when our inner world becomes overwhelming. We spoke about distraction and finding calm, but also about the importance of having a space where we do not have to immediately fix or escape what we are feeling.
-
-Sometimes we need to sit with grief, terror, loneliness and rage, and allow ourselves to be held by another person. In the group, we began to experience what it means to speak not only about what happened in the past, but about what is alive in us right now. </p>        
-        
-        <a href="from-being-lost-to-alive-together.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-
-    
-        <div class="reflection-card">
-
-    <span class="reflection-date">
-        19 September 2026 • 17th Meeting
-    </span>
-
-    <h3>
-When we stay with each other
-    </h3>
-
-    <p class="reflection-subtitle">
-Reflection from the 17th Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-There was something very powerful about today’s meeting. The session moved through childhood, trauma, voices, fear, anger, loneliness and suicidality, but what stayed with me most strongly was how the group slowly came together around one person’s suffering. It felt like a difficult session, because there was so much pain in the room, and yet there was also something deeply human about how everyone tried to remain present with each other. We were not trying to fix one another or make the pain disappear. We were trying to listen, to understand, and to stay close enough to another person’s suffering without immediately running away from it. For me, this is becoming one of the most meaningful aspects of the support group: that people who have themselves experienced intense psychological suffering can slowly learn to become a source of care for someone else.
-        <a href="when-we-stay-with-each-other.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-
-
-        <div class="reflection-card">
-
-    <span class="reflection-date">
-        12 September 2026 • Sixteenth Meeting
-    </span>
-
-    <h3>
-Learning to feel safe  again
-    </h3>
-
-    <p class="reflection-subtitle">
-Reflection from the 16th Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-A meeting about trauma, creativity, psychosis, anger, loneliness and the difficult journey of feeling safe again. We spoke about experiences that can make the world—and even our own bodies—feel frightening, and about how difficult it can be to trust others after having experienced deep violation or fear.
-
-We also heard about the ways people slowly begin to reclaim their lives: through art and creativity, returning to a train after years away, gradually stepping back into public spaces, or simply finding a place where we can speak honestly without having to maintain appearances.
-
-Perhaps healing is not about forgetting what has happened, but slowly discovering that it may be possible to feel safe, connected and alive again.
-        <a href=" learning-to-feel-safe-again.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-    
-
-        <div class="reflection-card">
-
-    <span class="reflection-date">
-        5 September 2026 • 15th Meeting
-    </span>
-
-    <h3>
-Together in the Darkness
-    </h3>
-
-    <p class="reflection-subtitle">
-Reflection from the 15th Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-A meeting filled with a different kind of energy—joy, openness, patience and a growing sense that we could support, care for and hold one another. We spoke about years of loneliness, feeling unlovable, the longing to be cared for, and the many ways people make sense of psychosis through medication, therapy, spirituality and relationships. We also explored the fear of being watched, the feeling that there is nowhere private or safe to retreat to, and the struggle to find ourselves beneath layers of fear, perfection and pretence. Alongside this came conversations about depression, anhedonia and those moments when life can feel like a dark tunnel with no visible way out.
-
-        <a href=" together-in-the-darkness.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-    
-
-        <div class="reflection-card">
-
-    <span class="reflection-date">
-        29 August 2026 • 14th Meeting
-    </span>
-
-    <h3>
-When Fear fills the room
-    </h3>
-
-    <p class="reflection-subtitle">
-Reflection from the 14th Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-A meeting filled with fear, voices, paranoia, uncertainty and the struggle to feel safe in our own bodies. We spoke about the terror of being watched or attacked, the difficulty of knowing what is real, and the complicated relationship we can have with medication and recovery.
-
-We also explored something quieter: the difference between truly being present in our bodies and simply becoming numb. Even in the midst of overwhelming experiences, the group became a place where fear could be spoken about openly and held together.
-
-Perhaps healing is not when the fear disappears, but when we slowly discover that we do not have to face it alone.
-
-        <a href="when-fear-fills-the-room.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-
-
-
-
-    
-        <div class="reflection-card">
-
-    <span class="reflection-date">
-        22 August 2026 • 13th Meeting
-    </span>
-
-    <h3>
-When Reality Becomes Uncertain
-    </h3>
-
-    <p class="reflection-subtitle">
-Reflection from the 13th Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-A conversation about psychosis, reality, fear, voices, films, stigma and identity. We explored what happens when we can no longer trust what we see, hear or feel—and how frightening it can be to face these experiences alone.</p>
-
-
-        <a href="when-reality-becomes-uncertain.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-
-
-
-    
-
-        <div class="reflection-card">
-
-    <span class="reflection-date">
-        15 August 2026 • Twelfth Meeting
-    </span>
-
-    <h3>
-When Grief enters the room
-    </h3>
-
-    <p class="reflection-subtitle">
-Reflection from the twelfth Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-A meeting shaped by vulnerability, anger, friendship and grief. We explored what happens when feelings that have been pushed away for years finally begin to emerge—especially anger, hurt and the longing to be seen by those we love. Through a role play, we practised saying what is often left unspoken in relationships:     
-        <a href="When-Grief-enters-the-room.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-
-
-    
-
-        <div class="reflection-card">
-
-    <span class="reflection-date">
-        8 August 2026 • Eleventh Meeting
-    </span>
-
-    <h3>
-Born in a Riot
-    </h3>
-
-    <p class="reflection-subtitle">
-Reflection from the eleventh Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-A reflection on childhood memories of violence, trauma, survival, and the experience of feeling thrown into a chaotic world without enough holding. Together, we explored whether community can become the place where we finally feel safe, understood, and at home.   
-        <a href="born-in-a-riot.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-
-
-
-    <div class="reflection-card">
-
-    <span class="reflection-date">
-        1 August 2026 • Tenth Meeting
-    </span>
-
-    <h3>
-Finding a Place to Call Home
-    </h3>
-
-    <p class="reflection-subtitle">
-Reflection from the Tenth Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-Many of us spoke about wanting to disappear, either through metaphor of rowing the boat or wish to move to mountains, to run away, or to find somewhere we truly belonged. By the end of the meeting, we began to wonder whether healing might start when we create that place together—a home where every part of our experience is welcome.
-    <a href="finding-a-place-to-call-home.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-
-    
-    <div class="reflection-card">
-
-    <span class="reflection-date">
-        25th July 2026 • Nineth Meeting
-    </span>
-
-    <h3>
-Finding Our Way in the World
-    </h3>
-
-    <p class="reflection-subtitle">
-Reflection from the Ninth Schizophrenia Support Network Meeting
-    </p>
-
-    <p>
-        How do we stay connected to the world without becoming overwhelmed by it? This reflection explores sensitivity, stigma, everyday courage, and the quiet ways we gradually find our place in the world again.</p>
-
-    <a href="finding-our-way-in-the-world.html">
-        Read Reflection →
-    </a>
-
-</div>
-
-
-
-    
-<div class="reflection-card">
-
-    <span class="reflection-date">
-        18 July 2026 • Eighth Meeting
-    </span>
-
-    <h3>
-        Returning to Ourselves
-    </h3>
-
-    <p class="reflection-subtitle">
-        Reflection from the Eighth Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-        Together we reflected on identity, loneliness, nature, trauma, and the
-        quiet search for belonging. Sometimes healing is not about becoming
-        someone new, but about gently finding our way back to the person we have
-        always been beneath fear, expectation, and survival.
-    </p>
-
-    <a href="returning-to-ourselves.html">
-        Read Reflection →
-    </a>
-
-</div>
-    
-<div class="reflection-card">
-
-    <span class="reflection-date">
-        11 July 2026 • Seventh Meeting
-    </span>
-
-    <h3>
-        Finding Hope in Despair
-    </h3>
-
-    <p class="reflection-subtitle">
-        Reflection from the Seventh Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-        Together we reflected on loss, loneliness, work, creativity, and the
-        quiet weight of despair. Sometimes hope does not arrive through easy
-        answers, but through the simple experience of someone staying beside us
-        until we no longer have to carry our darkness alone.
-    </p>
-
-    <a href="finding-hope-in-despair.html">
-        Read Reflection →
-    </a>
-
-</div>
-    <div class="reflection-card">
-
-    <span class="reflection-date">
-        4 July 2026 • Sixth Meeting
-    </span>
-
-    <h3>
-        Staying with the Voices
-    </h3>
-
-    <p class="reflection-subtitle">
-        Reflection from the Sixth Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-        Together we explored grief, relationships, hearing voices, and the
-        challenge of living alongside frightening experiences. Sometimes healing
-        begins not when the voices disappear, but when we discover we no longer
-        have to face them alone.
-    </p>
-
-    <a href="staying-with-the-voices.html">
-        Read Reflection →
-    </a>
-
-</div>
-<div class="reflection-card">
-
-    <span class="reflection-date">
-        27 June 2026 • Fifth Meeting
-    </span>
-
-    <h3>
-        What Does It Mean to Be Sane?
-    </h3>
-
-    <p class="reflection-subtitle">
-        Reflection from the Fifth Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-        Together we reflected on recovery, self-trust, compassion, and the
-        meaning of sanity after psychosis. Along the way, another question
-        quietly emerged: perhaps healing begins when we find a place where we
-        no longer have to explain ourselves before we are accepted.
-    </p>
-
-    <a href="what-does-it-mean-to-be-sane.html">
-        Read Reflection →
-    </a>
-
-</div>    
-<div class="reflection-card">
-
-    <span class="reflection-date">
-        20 June 2026 • Fourth Meeting
-    </span>
-
-    <h3>
-        Feeling Unlovable
-    </h3>
-
-    <p class="reflection-subtitle">
-        Reflection from the Fourth Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-        Our conversation explored the experience of hearing voices, living with
-        stigma, and longing to be accepted without judgement. Sometimes healing
-        begins not by silencing our inner voices, but by hearing another human
-        voice remind us that we are worthy of love.
-    </p>
-
-    <a href="feeling-unlovable.html">
-        Read Reflection →
-    </a>
-
-</div>    
-
-<div class="reflection-card">
-
-    <span class="reflection-date">
-        13 June 2026 • Third Meeting
-    </span>
-
-    <h3>
-        Giving Pain a Place to Speak
-    </h3>
-
-    <p class="reflection-subtitle">
-        Reflection from the Third Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-        Together we explored recovery, hidden stories, and the courage to speak
-        about experiences that have long remained unspoken. Sometimes healing
-        begins when our pain is finally heard with compassion, without shame,
-        and without the need to explain it away.
-    </p>
-
-    <a href="giving-pain-a-place-to-speak.html">
-        Read Reflection →
-    </a>
-
-</div>    
-<div class="reflection-card">
-
-<span class="reflection-date">
-        6 June 2026 • Second Meeting
-    </span>
-
-    <h3>
-        Learning to Step Back into Life
-    </h3>
-
-    <p class="reflection-subtitle">
-        Reflection from the Second Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-        Our conversation explored the quiet courage of rebuilding life after
-        psychosis—returning to work, facing loneliness, caring for loved ones,
-        and finding hope in small everyday moments. Sometimes recovery begins
-        not with dramatic change, but with taking one gentle step forward.
-    </p>
-
-    <a href="learning-to-step-back-into-life.html">
-        Read Reflection →
-    </a>
-
-</div>
-    
-<div class="reflection-card">
-
-    <span class="reflection-date">
-        30 May 2026 • First Meeting
-    </span>
-
-    <h3>
-        Looking for a Place to Belong
-    </h3>
-
-    <p class="reflection-subtitle">
-        Reflection from the First Schizophrenia Support Group Meeting
-    </p>
-
-    <p>
-        Three strangers came together to speak openly about schizophrenia,
-        family, loneliness, and the longing to be understood. As the conversation
-        unfolded, one quiet truth emerged: perhaps healing begins when we discover
-        we no longer have to carry our experiences alone.
-    </p>
-
-    <a href="looking-for-a-place-to-belong.html">
-        Read Reflection →
-    </a>
-
-</div>
-</div>   <!-- CLOSE reflection-grid -->
-
-
-
-      
-<!-- CRISIS BUDDY PROGRAM -->
-
-<section class="crisis-buddy-intro">
-
+<!-- HERO -->
+<header class="hero">
     <div class="container">
-
-        <div class="crisis-buddy-card">
-
-            <div class="crisis-buddy-content">
-
-                <span class="section-label">
-                    Peer Support
-                </span>
-
-                <h2>Crisis Buddy Program</h2>
-
-                <h3>
-                    No one should have to face a difficult moment alone.
-                </h3>
-
-                <p>
-                    The Crisis Buddy Program is a peer-support initiative
-                    of the Schizophrenia Support Network that connects
-                    people with trained peers who can offer companionship,
-                    listening, and practical support during difficult
-                    moments, emotional distress, or the early signs of a crisis.
-                </p>
-
-                <p>
-                    A Crisis Buddy are peers who chooses to walk alongside another
-                    person with empathy, patience, respect, and hope.
-                </p>
-
-                <a href="crisis-buddy.html" class="btn">
-                    Explore the Crisis Buddy Program →
-                </a>
-
+        <div>
+            <span class="kicker">Weekly peer support group</span>
+            <h1>Join our weekly Support Group</h1>
+            <p>Every Saturday we gather online to create a space where people living with schizophrenia and related psychotic experiences can speak openly without judgement. Whether you're newly diagnosed or have lived with schizophrenia for many years, you'll be welcomed with respect, curiosity, and compassion.</p>
+            <p>Connection is a profound source of healing. Find solidarity, share your unique narrative, and build relationships with peers who honor your truth.</p>
+            <div class="hero-buttons">
+                <a href="https://forms.gle/Do6TVFCaHCETLRui8" class="btn" target="_blank" rel="noopener noreferrer">Register for the support group →</a>
+                <a href="#reflections" class="btn btn-secondary">Read our reflections</a>
             </div>
-
+            <p class="stat"><b id="meetCount">28</b> meetings held since 30 May 2026</p>
         </div>
 
+        <!-- NEXT MEETING: the date and the visitor's local time are filled in automatically -->
+        <aside class="next" aria-label="Next meeting">
+            <span class="label">Next meeting</span>
+            <div class="when" id="nextDate">Every Saturday</div>
+            <p id="nextIST">6:30 – 8:00 PM IST (Indian time)</p>
+            <p class="local" id="nextLocal" hidden></p>
+            <span class="soon" id="nextSoon">Online via Zoom · free</span>
+            <div><a href="https://forms.gle/Do6TVFCaHCETLRui8" class="btn" target="_blank" rel="noopener noreferrer">Register →</a></div>
+        </aside>
     </div>
+</header>
 
+<!-- ABOUT THE GROUP -->
+<section>
+    <div class="container">
+        <div class="info">
+            <div class="card">
+                <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.3c.8-.4 1.6-.6 2.5-.6 2.5 0 4.5 2 4.5 4.5"/></svg></div>
+                <h3>Who Can Join?</h3>
+                <p>This group is open to people living with schizophrenia/schizoaffective or related psychotic experiences. Whether you have recently been diagnosed or have lived with schizophrenia for many years, you are welcome. It is recommended that you are parallelly in therapy to appreciate the listening and sharing support of the community.</p>
+            </div>
+            <div class="card">
+                <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+                <h3>Practical Information</h3>
+                <p>We meet every Saturday from 6:30 – 8:00 PM IST (Indian time) online via Zoom. It is free to attend and participate in these sessions which are confidential and respectful spaces. They are facilitated by Pankaj Suneja.</p>
+                <a href="https://forms.gle/Do6TVFCaHCETLRui8" class="btn" target="_blank" rel="noopener noreferrer">Register for the support group →</a>
+            </div>
+            <div class="card">
+                <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+                <h3>What to Expect</h3>
+                <p>These meetings are not therapy or lectures, but they are therapeutic in nature. They are conversations where people come together to share experiences, listen with care, and explore recovery, relationships, identity, voices, grief, hope, and everyday life—without judgement or pressure to speak. We try to avoid overly positive frameworks and create space for vulnerability and breakdowns.</p>
+            </div>
+        </div>
+    </div>
 </section>
 
-
-          
-    <h2>Community Values</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>Respect</h3>
-
-<p>
-Every person's experience deserves to be heard without judgement or ridicule.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Curiosity</h3>
-
-<p>
-We seek to understand before we attempt to explain, diagnose, or correct.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Confidentiality</h3>
-
-<p>
-Stories shared within the group remain within the group.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Hope</h3>
-
-<p>
-Recovery is not only about reducing symptoms but also about rebuilding meaning,
-connection, and dignity.
-</p>
-
-</div>
-
-
-</div>
-          </div> <!-- .container -->
-    </main>
-<footer>
-
-
-<div class="container">
-
-    <div class="footer-col">
-
-        <h4>Schizophrenia Support Network</h4>
-
-        <p>
-            Supporting dignity, hope, and holistic understanding
-            for people navigating schizophrenia and related experiences.
-        </p>
-
-        <div class="social-links">
-
-            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">
-                Instagram
-            </a>
-
-            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">
-                Facebook
-            </a>
-
-            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">
-                Reddit
-            </a>
-
+<!-- REFLECTIONS -->
+<section id="reflections" class="reflections">
+    <div class="container">
+        <div class="head">
+            <div><span class="kicker">Share</span><h2>Reflections from our support group meetings</h2></div>
+            <p>After each meeting we write down what we shared, with care for everyone's privacy.</p>
         </div>
 
+        <div class="tools">
+            <input type="search" id="q" placeholder="Search reflections, e.g. voices, grief, music" aria-label="Search reflections">
+            <nav class="months" aria-label="Jump to month"><a href="#december">December</a><a href="#november">November</a><a href="#october">October</a><a href="#september">September</a><a href="#august">August</a><a href="#july">July</a><a href="#june">June</a><a href="#may">May</a></nav>
+        </div>
+
+        <!--
+          TO ADD A NEW REFLECTION: copy a card and paste it at the top of the current month.
+          When a new month starts, copy a whole month block, change its id and heading,
+          and add a button for it in the month list above.
+        -->
+        <div class="month" id="december">
+            <h3 class="mh">December 2026</h3>
+            <div class="grid">
+                <article class="reflection-card">
+                    <span class="reflection-date">12 December 2026 · 28th meeting</span>
+                    <h4>Making Room for Our Tears</h4>
+                    <div class="text">
+                        <p>Four of us gathered for a small and deeply attuned session. We spoke about the anxiety that new places bring, sleepless nights spent supporting family, and moving home and leaving a painful past behind. A member who joined partway through brought tears and honesty into the room: weeks of crying over old abuse, anger at life, and the question of what schizophrenia may have taken. We cried with him, and the group opened up. We reflected on why a support group needs room for pain and not only positivity, and on the hurtful narrative that people with schizophrenia are "weak". One member shared that she feels strongest when she lets herself cry. We also talked about care that turns transactional and leaves us feeling like a burden. We closed with a deep sense of companionship, and gratitude for a space where vulnerability brings us closer.</p>
+                    </div>
+                    <a class="more" href="making-room-for-our-tears.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">5 December 2026 · 27th meeting</span>
+                    <h4>Listening to the Body, Befriending the Tension</h4>
+                    <div class="text">
+                        <p>Seven of us gathered with guest facilitator Stephen Tame for a session on listening to the body. Stephen guided us through our feet, legs, belly, chest and head, and spoke about how nature can calm the nervous system. We learned that the tightness we feel can be the body's way of having survived stress, something to be noticed and even honoured rather than fought. Some members felt grounded and calm, one felt relief in letting a heavy head rest, and others named, honestly, that safety in their body still feels far away. In a practice of choosing and deepening tension, we discovered that healing is trial and error, and that noticing "nothing changed" is also a kind of awareness. We closed with gratitude, a sense of belonging, and a reminder that schizophrenia often carries years of trauma held in the body, which deserves care beyond managing symptoms.</p>
+                    </div>
+                    <a class="more" href="listening-to-the-body.html">Read reflection →</a>
+                </article>
+            </div>
+        </div>
+
+        <div class="month" id="november">
+            <h3 class="mh">November 2026</h3>
+            <div class="grid">
+                <article class="reflection-card">
+                    <span class="reflection-date">28 November 2026 · 26th meeting</span>
+                    <h4>Holding Space, Holding Boundaries</h4>
+                    <div class="text">
+                        <p>Ten of us gathered for a deep and tender session. Members spoke openly about suicide, grief for lost friends, childhood abuse, and the voices that tell them they are unloved or unworthy. We heard how hard demanding jobs can be, and how lonely it gets to live with psychosis with little family support. We also heard small wins: books from a fair, walks, language classes, a caregiver who brings company, and five steady years in one job. Someone found strength in repeating "I love myself" when the voices get loud, and others found healing in reconnecting with their roots. We also talked about boundaries, about listening to one another fully and staying present together in one space, and several members said this made them feel protected. We ended feeling grateful for a rare place in India where people living with schizophrenia can be real, be heard and care for each other.</p>
+                    </div>
+                    <a class="more" href="holding-space-holding-boundaries.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">21 November 2026 · 25th meeting</span>
+                    <h4>Improvising Together</h4>
+                    <div class="text">
+                        <p>We spoke about music, art and improvisation, and how each of us finds our own way of expressing ourselves. In Dhrupad or jazz, musicians may begin with a raga, a composition, a set of notes or a shared musical structure. And yet, within that structure, there is room to improvise, to listen, to respond, to pause and to create something together.</p>
+                        <p>Perhaps our support group is a little like that. We come with our own experiences, stories and rhythms. Sometimes we speak, sometimes we remain silent, and sometimes we find ourselves responding to what another person brings into the space. We do not always know where the conversation will take us.</p>
+                        <p>Perhaps belonging is also an improvisation: finding our own notes while learning to listen and create harmony with one another.</p>
+                    </div>
+                    <a class="more" href="improvising-together.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">14 November 2026 · 24th meeting</span>
+                    <h4>Between Care and Exhaustion</h4>
+                    <div class="text">
+                        <p>We came together carrying different experiences of loneliness, trauma, uncertainty, caregiving and the struggle to find our place in the world. We spoke about the challenges of living independently, finding meaningful work, setting boundaries, caring for ourselves and navigating relationships that can sometimes leave us exhausted. We also shared our fears, vulnerabilities and the longing to be understood and accepted.</p>
+                        <p>There were conversations about the possibility of building a life beyond survival, finding meaningful support and learning to care for one another. We recognised that we do not always have to be strong, and that receiving care can be as important as offering it.</p>
+                        <p>Perhaps we can learn to care for others without losing ourselves in the process, and discover that we, too, deserve the care we so freely offer.</p>
+                    </div>
+                    <a class="more" href="between-care-and-exhaustion.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">7 November 2026 · 23rd meeting</span>
+                    <h4>We Carry Pain, and We Carry Music</h4>
+                    <div class="text">
+                        <p>We came together carrying different struggles: anxiety, loneliness, the uncertainty of finding work, the pain of not being accepted, and the longing to live freely as ourselves. We spoke about difficult relationships, identity, the possibility of returning to work, and the many ways we try to find our place in the world. Some of us were holding on to painful feelings, while others were taking small steps towards change.</p>
+                        <p>But there was also music, laughter, encouragement, and affection. We listened to one another, celebrated small achievements, and made room for each other's differences. As the handpan played towards the end of our meeting, something settled within us.</p>
+                    </div>
+                    <a class="more" href="we-carry-pain-and-we-carry-music.html">Read reflection →</a>
+                </article>
+            </div>
+        </div>
+
+        <div class="month" id="october">
+            <h3 class="mh">October 2026</h3>
+            <div class="grid">
+                <article class="reflection-card">
+                    <span class="reflection-date">31 October 2026 · 22nd meeting</span>
+                    <h4>A Place Where We Can Belong</h4>
+                    <div class="text">
+                        <p>We came together after a short break, and it felt like coming home. We spoke about childhood trauma, guilt, emotional numbness, the fear of growing old alone, and the uncertainty of what the future might hold. Some experiences were difficult to name, while others were frightening precisely because we could not understand them.</p>
+                        <p>And yet, there was also freedom, laughter, the beauty of nature, and the growing comfort of being ourselves with one another. We did not have answers to everything, but we could listen, share, and remain present with what was difficult.</p>
+                    </div>
+                    <a class="more" href="a-place-where-we-can-belong.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">17 October 2026 · 21st meeting</span>
+                    <h4>Do We Have the Right to Live?</h4>
+                    <div class="text">
+                        <p>We spoke about guilt, painful family relationships, the fear of becoming unwell, and the uncertainty of what lies ahead. Some of us wondered whether we deserved to live, while others struggled to imagine a future beyond the experiences that have shaped us. We carried anger, grief, fear, and contradictory feelings that are not always easy to share.</p>
+                        <p>And yet, as we listened to one another, something began to shift. The heaviness softened, people felt supported, and there was a growing sense of authenticity and belonging.</p>
+                    </div>
+                    <a class="more" href="do-we-have-the-right-to-live.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">10 October 2026 · 20th meeting</span>
+                    <h4>Between Creativity and Stability</h4>
+                    <div class="text">
+                        <p>We spoke about creativity, work, loneliness, and the struggle to build a life that feels meaningful. Some of us wondered whether stability comes at the cost of feeling deeply, creating freely, or accessing parts of ourselves that once found expression in difficult times. Others spoke about the longing to do something with their lives, to feel productive, and to find a place in the world.</p>
+                        <p>Perhaps we do not have to choose between being stable and being alive, between caring for ourselves and wanting something more from life. We can acknowledge the difficulties, the contradictions, and the things we have lost, while remaining open to new ways of creating, connecting, and living.</p>
+                    </div>
+                    <a class="more" href="between-creativity-and-stability.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">3 October 2026 · 19th meeting</span>
+                    <h4>Can We Imagine Living Together?</h4>
+                    <div class="text">
+                        <p>We began with loneliness—the fear of being alone, of being unwanted, of having nobody when we are struggling. And somehow, the conversation slowly moved towards imagining something different: a community where people living with schizophrenia and related experiences could have their own homes, their own privacy, but also have people around them, peer support, shared spaces, gardens, food and connection.</p>
+                        <p>We imagined living with dignity, freedom, choice and autonomy. We imagined small communities growing across cities, where people could meet, support one another and slowly build something together. What began as an imagined home started to feel like a real possibility.</p>
+                        <p>Perhaps community begins exactly this way: with a few people sitting together, speaking about loneliness, fear and the longing to belong—and asking, can we imagine living together?</p>
+                    </div>
+                    <a class="more" href="can-we-imagine-living-together.html">Read reflection →</a>
+                </article>
+            </div>
+        </div>
+
+        <div class="month" id="september">
+            <h3 class="mh">September 2026</h3>
+            <div class="grid">
+                <article class="reflection-card">
+                    <span class="reflection-date">26 September 2026 · 18th meeting</span>
+                    <h4>From being lost to alive together</h4>
+                    <div class="text">
+                        <p>A session about loneliness, sadness, voices, hallucinations, and the many ways we learn to survive when our inner world becomes overwhelming. We spoke about distraction and finding calm, but also about the importance of having a space where we do not have to immediately fix or escape what we are feeling.</p>
+                        <p>Sometimes we need to sit with grief, terror, loneliness and rage, and allow ourselves to be held by another person. In the group, we began to experience what it means to speak not only about what happened in the past, but about what is alive in us right now.</p>
+                    </div>
+                    <a class="more" href="from-being-lost-to-alive-together.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">19 September 2026 · 17th meeting</span>
+                    <h4>When we stay with each other</h4>
+                    <div class="text">
+                        <p>There was something very powerful about today’s meeting. The session moved through childhood, trauma, voices, fear, anger, loneliness and suicidality, but what stayed with me most strongly was how the group slowly came together around one person’s suffering. It felt like a difficult session, because there was so much pain in the room, and yet there was also something deeply human about how everyone tried to remain present with each other. We were not trying to fix one another or make the pain disappear. We were trying to listen, to understand, and to stay close enough to another person’s suffering without immediately running away from it. For me, this is becoming one of the most meaningful aspects of the support group: that people who have themselves experienced intense psychological suffering can slowly learn to become a source of care for someone else.</p>
+                    </div>
+                    <a class="more" href="when-we-stay-with-each-other.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">12 September 2026 · 16th meeting</span>
+                    <h4>Learning to feel safe again</h4>
+                    <div class="text">
+                        <p>A meeting about trauma, creativity, psychosis, anger, loneliness and the difficult journey of feeling safe again. We spoke about experiences that can make the world—and even our own bodies—feel frightening, and about how difficult it can be to trust others after having experienced deep violation or fear.</p>
+                        <p>We also heard about the ways people slowly begin to reclaim their lives: through art and creativity, returning to a train after years away, gradually stepping back into public spaces, or simply finding a place where we can speak honestly without having to maintain appearances.</p>
+                        <p>Perhaps healing is not about forgetting what has happened, but slowly discovering that it may be possible to feel safe, connected and alive again.</p>
+                    </div>
+                    <a class="more" href="learning-to-feel-safe-again.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">5 September 2026 · 15th meeting</span>
+                    <h4>Together in the Darkness</h4>
+                    <div class="text">
+                        <p>A meeting filled with a different kind of energy—joy, openness, patience and a growing sense that we could support, care for and hold one another. We spoke about years of loneliness, feeling unlovable, the longing to be cared for, and the many ways people make sense of psychosis through medication, therapy, spirituality and relationships. We also explored the fear of being watched, the feeling that there is nowhere private or safe to retreat to, and the struggle to find ourselves beneath layers of fear, perfection and pretence. Alongside this came conversations about depression, anhedonia and those moments when life can feel like a dark tunnel with no visible way out.</p>
+                    </div>
+                    <a class="more" href="together-in-the-darkness.html">Read reflection →</a>
+                </article>
+            </div>
+        </div>
+
+        <div class="month" id="august">
+            <h3 class="mh">August 2026</h3>
+            <div class="grid">
+                <article class="reflection-card">
+                    <span class="reflection-date">29 August 2026 · 14th meeting</span>
+                    <h4>When Fear fills the room</h4>
+                    <div class="text">
+                        <p>A meeting filled with fear, voices, paranoia, uncertainty and the struggle to feel safe in our own bodies. We spoke about the terror of being watched or attacked, the difficulty of knowing what is real, and the complicated relationship we can have with medication and recovery.</p>
+                        <p>We also explored something quieter: the difference between truly being present in our bodies and simply becoming numb. Even in the midst of overwhelming experiences, the group became a place where fear could be spoken about openly and held together.</p>
+                        <p>Perhaps healing is not when the fear disappears, but when we slowly discover that we do not have to face it alone.</p>
+                    </div>
+                    <a class="more" href="when-fear-fills-the-room.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">22 August 2026 · 13th meeting</span>
+                    <h4>When Reality Becomes Uncertain</h4>
+                    <div class="text">
+                        <p>A conversation about psychosis, reality, fear, voices, films, stigma and identity. We explored what happens when we can no longer trust what we see, hear or feel—and how frightening it can be to face these experiences alone.</p>
+                    </div>
+                    <a class="more" href="when-reality-becomes-uncertain.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">15 August 2026 · 12th meeting</span>
+                    <h4>When Grief enters the room</h4>
+                    <div class="text">
+                        <p>A meeting shaped by vulnerability, anger, friendship and grief. We explored what happens when feelings that have been pushed away for years finally begin to emerge—especially anger, hurt and the longing to be seen by those we love. Through a role play, we practised saying what is often left unspoken in relationships…</p>
+                    </div>
+                    <a class="more" href="When-Grief-enters-the-room.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">8 August 2026 · 11th meeting</span>
+                    <h4>Born in a Riot</h4>
+                    <div class="text">
+                        <p>A reflection on childhood memories of violence, trauma, survival, and the experience of feeling thrown into a chaotic world without enough holding. Together, we explored whether community can become the place where we finally feel safe, understood, and at home.</p>
+                    </div>
+                    <a class="more" href="born-in-a-riot.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">1 August 2026 · 10th meeting</span>
+                    <h4>Finding a Place to Call Home</h4>
+                    <div class="text">
+                        <p>Many of us spoke about wanting to disappear, either through metaphor of rowing the boat or wish to move to mountains, to run away, or to find somewhere we truly belonged. By the end of the meeting, we began to wonder whether healing might start when we create that place together—a home where every part of our experience is welcome.</p>
+                    </div>
+                    <a class="more" href="finding-a-place-to-call-home.html">Read reflection →</a>
+                </article>
+            </div>
+        </div>
+
+        <div class="month" id="july">
+            <h3 class="mh">July 2026</h3>
+            <div class="grid">
+                <article class="reflection-card">
+                    <span class="reflection-date">25 July 2026 · 9th meeting</span>
+                    <h4>Finding Our Way in the World</h4>
+                    <div class="text">
+                        <p>How do we stay connected to the world without becoming overwhelmed by it? This reflection explores sensitivity, stigma, everyday courage, and the quiet ways we gradually find our place in the world again.</p>
+                    </div>
+                    <a class="more" href="finding-our-way-in-the-world.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">18 July 2026 · 8th meeting</span>
+                    <h4>Returning to Ourselves</h4>
+                    <div class="text">
+                        <p>Together we reflected on identity, loneliness, nature, trauma, and the quiet search for belonging. Sometimes healing is not about becoming someone new, but about gently finding our way back to the person we have always been beneath fear, expectation, and survival.</p>
+                    </div>
+                    <a class="more" href="returning-to-ourselves.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">11 July 2026 · 7th meeting</span>
+                    <h4>Finding Hope in Despair</h4>
+                    <div class="text">
+                        <p>Together we reflected on loss, loneliness, work, creativity, and the quiet weight of despair. Sometimes hope does not arrive through easy answers, but through the simple experience of someone staying beside us until we no longer have to carry our darkness alone.</p>
+                    </div>
+                    <a class="more" href="finding-hope-in-despair.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">4 July 2026 · 6th meeting</span>
+                    <h4>Staying with the Voices</h4>
+                    <div class="text">
+                        <p>Together we explored grief, relationships, hearing voices, and the challenge of living alongside frightening experiences. Sometimes healing begins not when the voices disappear, but when we discover we no longer have to face them alone.</p>
+                    </div>
+                    <a class="more" href="staying-with-the-voices.html">Read reflection →</a>
+                </article>
+            </div>
+        </div>
+
+        <div class="month" id="june">
+            <h3 class="mh">June 2026</h3>
+            <div class="grid">
+                <article class="reflection-card">
+                    <span class="reflection-date">27 June 2026 · 5th meeting</span>
+                    <h4>What Does It Mean to Be Sane?</h4>
+                    <div class="text">
+                        <p>Together we reflected on recovery, self-trust, compassion, and the meaning of sanity after psychosis. Along the way, another question quietly emerged: perhaps healing begins when we find a place where we no longer have to explain ourselves before we are accepted.</p>
+                    </div>
+                    <a class="more" href="what-does-it-mean-to-be-sane.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">20 June 2026 · 4th meeting</span>
+                    <h4>Feeling Unlovable</h4>
+                    <div class="text">
+                        <p>Our conversation explored the experience of hearing voices, living with stigma, and longing to be accepted without judgement. Sometimes healing begins not by silencing our inner voices, but by hearing another human voice remind us that we are worthy of love.</p>
+                    </div>
+                    <a class="more" href="feeling-unlovable.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">13 June 2026 · 3rd meeting</span>
+                    <h4>Giving Pain a Place to Speak</h4>
+                    <div class="text">
+                        <p>Together we explored recovery, hidden stories, and the courage to speak about experiences that have long remained unspoken. Sometimes healing begins when our pain is finally heard with compassion, without shame, and without the need to explain it away.</p>
+                    </div>
+                    <a class="more" href="giving-pain-a-place-to-speak.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">6 June 2026 · 2nd meeting</span>
+                    <h4>Learning to Step Back into Life</h4>
+                    <div class="text">
+                        <p>Our conversation explored the quiet courage of rebuilding life after psychosis—returning to work, facing loneliness, caring for loved ones, and finding hope in small everyday moments. Sometimes recovery begins not with dramatic change, but with taking one gentle step forward.</p>
+                    </div>
+                    <a class="more" href="learning-to-step-back-into-life.html">Read reflection →</a>
+                </article>
+            </div>
+        </div>
+
+        <div class="month" id="may">
+            <h3 class="mh">May 2026</h3>
+            <div class="grid">
+                <article class="reflection-card">
+                    <span class="reflection-date">30 May 2026 · 1st meeting</span>
+                    <h4>Looking for a Place to Belong</h4>
+                    <div class="text">
+                        <p>Three strangers came together to speak openly about schizophrenia, family, loneliness, and the longing to be understood. As the conversation unfolded, one quiet truth emerged: perhaps healing begins when we discover we no longer have to carry our experiences alone.</p>
+                    </div>
+                    <a class="more" href="looking-for-a-place-to-belong.html">Read reflection →</a>
+                </article>
+            </div>
+        </div>
+        <p class="none" id="none" hidden>No reflections match that search yet.</p>
     </div>
+</section>
 
+<!-- CRISIS BUDDY PROGRAM -->
+<section class="buddy">
+    <div class="container">
+        <div>
+            <span class="kicker">Peer Support</span>
+            <h2>Crisis Buddy Program</h2>
+            <h3>No one should have to face a difficult moment alone.</h3>
+            <p>The Crisis Buddy Program is a peer-support initiative of the Schizophrenia Support Network that connects people with trained peers who can offer companionship, listening, and practical support during difficult moments, emotional distress, or the early signs of a crisis.</p>
+            <p>Crisis Buddies are peers who choose to walk alongside another person with empathy, patience, respect, and hope.</p>
+            <a href="crisis-buddy.html" class="btn">Explore the Crisis Buddy Program →</a>
+        </div>
+        <!-- Illustration: two people walking side by side under a warm light -->
+        <svg viewBox="0 0 400 320" role="img" aria-label="Two people walking side by side">
+            <circle cx="290" cy="90" r="70" fill="#f7a47c" opacity=".35"/>
+            <circle cx="290" cy="90" r="38" fill="#f7a47c"/>
+            <path d="M0 250 C100 225 220 240 400 222 V320 H0Z" fill="#33497a"/>
+            <path d="M0 280 C120 262 260 275 400 262 V320 H0Z" fill="#1b2742"/>
+            <ellipse cx="190" cy="268" rx="90" ry="7" fill="#16203a"/>
+            <g fill="#fbe9dc">
+                <circle cx="160" cy="140" r="16"/>
+                <path d="M144 160 q16-8 32 0 l6 52 h-12 l-4 50 h-10 l-2-44 l-6 44 h-10 l2-56 h-6z"/>
+                <circle cx="222" cy="134" r="16"/>
+                <path d="M206 154 q16-8 32 0 l6 58 h-12 l-2 50 h-10 l-2-44 l-6 44 h-10 l2-56 h-6z"/>
+            </g>
+            <path d="M176 176 q14 10 30 0" stroke="#fbe9dc" stroke-width="8" fill="none" stroke-linecap="round"/>
+        </svg>
+    </div>
+</section>
+
+<!-- VALUES -->
+<section>
+    <div class="container">
+        <div class="head"><div><span class="kicker">How we hold the space</span><h2>Community Values</h2></div></div>
+        <div class="values">
+            <div class="value"><h3>Respect</h3><p>Every person's experience deserves to be heard without judgement or ridicule.</p></div>
+            <div class="value"><h3>Curiosity</h3><p>We seek to understand before we attempt to explain, diagnose, or correct.</p></div>
+            <div class="value"><h3>Confidentiality</h3><p>Stories shared within the group remain within the group.</p></div>
+            <div class="value"><h3>Hope</h3><p>Recovery is not only about reducing symptoms but also about rebuilding meaning, connection, and dignity.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="closing">
+    <div class="container narrow">
+        <blockquote>Our experiences deserve to be heard with curiosity, compassion, and dignity.</blockquote>
+        <a href="https://forms.gle/Do6TVFCaHCETLRui8" class="btn" target="_blank" rel="noopener noreferrer">Join us this Saturday →</a>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
     <div class="footer-col">
-
+        <h4>Schizophrenia Support Network</h4>
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
+        </div>
+    </div>
+    <div class="footer-col">
         <h4>Quick Links</h4>
-
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -988,37 +579,59 @@ connection, and dignity.
             <li><a href="support-community.html">Community</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Contact</h4>
-
-        <p>
-            
-          <a href="mailto:support@schizophreniasupport.org.in">
-                support@schizophreniasupport.org.in
-            </a>
-        </p>
-
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
     </div>
-
 </div>
-    <div class="visitor-counter">
-<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" />
-        </div>
+<div class="visitor-counter">
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
+</div>
 <div class="footer-bottom">
-
-    <p>
-        © 2026 Schizophrenia Support Network.
-        All rights reserved.
-    </p>
-
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
 </div>
-
 </footer>
 
-    
+<script>
+{
+  // ---- Next meeting: every Saturday 6:30–8:00 PM IST (13:00–14:30 UTC) ----
+  const now = new Date();
+  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 13, 0));
+  start.setUTCDate(start.getUTCDate() + ((6 - start.getUTCDay() + 7) % 7));
+  if (start.getTime() + 90 * 60000 <= now.getTime()) start.setUTCDate(start.getUTCDate() + 7);
+  const live = now >= start;
+  const ist = { timeZone: 'Asia/Kolkata' };
+  document.getElementById('nextDate').textContent =
+    start.toLocaleDateString('en-IN', { ...ist, weekday: 'long', day: 'numeric', month: 'long' });
+  const localTZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (localTZ !== 'Asia/Kolkata' && localTZ !== 'Asia/Calcutta') {
+    const end = new Date(start.getTime() + 90 * 60000);
+    const t = d => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    const day = start.toLocaleDateString([], { weekday: 'long' });
+    const el = document.getElementById('nextLocal');
+    el.textContent = `That's ${day}, ${t(start)} – ${t(end)} where you are.`;
+    el.hidden = false;
+  }
+  const ms = start - now, days = Math.floor(ms / 864e5), hrs = Math.floor(ms / 36e5) % 24;
+  document.getElementById('nextSoon').textContent = live ? 'Happening now · online via Zoom'
+    : days >= 1 ? `In ${days} day${days > 1 ? 's' : ''} · online via Zoom · free`
+    : `In ${Math.max(1, Math.floor(ms / 36e5)) } hour${Math.floor(ms / 36e5) > 1 ? 's' : ''} · online via Zoom · free`;
+
+  // ---- Meeting count from the reflections on this page ----
+  const cards = [...document.querySelectorAll('.reflection-card')];
+  document.getElementById('meetCount').textContent = cards.length;
+
+  // ---- Search reflections ----
+  const q = document.getElementById('q'), none = document.getElementById('none');
+  q.addEventListener('input', () => {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(c => { const ok = !term || c.textContent.toLowerCase().includes(term); c.hidden = !ok; if (ok) shown++; });
+    document.querySelectorAll('.month').forEach(m => { m.hidden = !m.querySelector('.reflection-card:not([hidden])'); });
+    none.hidden = shown > 0;
+  });
+}
+</script>
 </body>
 </html>
