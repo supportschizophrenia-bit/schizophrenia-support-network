@@ -1,21 +1,108 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Understanding Schizophrenia - Schizophrenia Support Network</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding Schizophrenia - Schizophrenia Support Network</title>
+<meta name="claude:search" content="Library page for a peer-led support community, in a warm daybreak style. All articles, photo essays, book and film reviews and podcast conversations sit on one page, with filter buttons and a search box to find a piece and links straight to each one. Light warm white, navy and soft peach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak (matches index.html). Self-contained; replaces styles.css on this page only. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.more{font-weight:600;text-decoration:none}
+.more:hover{text-decoration:underline}
+
+/* Header + tools */
+.page-header{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(40px,6vw,80px) 24px}
+.page-header h1{font-size:clamp(36px,5vw,56px);color:var(--navy);font-weight:700}
+.page-header p{font-size:19px;color:var(--soft);max-width:38em;margin:0 0 28px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 15px Figtree,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:10px 18px;border-radius:99px;cursor:pointer;min-height:44px}
+.chips button:hover{border-color:var(--navy)}
+.chips button[aria-pressed=true]{background:var(--navy);color:var(--btnink);border-color:var(--navy)}
+.tools input{flex:1 1 240px;min-height:48px;font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 20px}
+
+/* Sections */
+.group{padding-block:clamp(32px,4vw,56px)}
+.group[hidden],.item[hidden]{display:none}
+.group h2{font-size:clamp(26px,3vw,34px);color:var(--navy);display:flex;align-items:center;gap:16px}
+.group h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.group > .container > p{color:var(--soft);margin:-4px 0 22px;max-width:40em}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.item h3{font-size:21px;margin:0;color:var(--navy)}
+.item p{margin:0;color:var(--soft);font-size:16px}
+.item .more{margin-top:auto;padding-top:8px}
+.tag{font-size:13px;font-weight:600;color:var(--coral)}
+
+/* Photo essays */
+.photos{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.photo{padding:0;overflow:hidden;background:var(--navy);border:0;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.photo .pic{background:#33497a;min-height:220px}
+.photo .pic img,.photo .pic svg{width:100%;height:100%;object-fit:cover;display:block}
+.photo > div:last-child{padding:24px;display:flex;flex-direction:column;gap:8px}
+.photo h3,.photo a{color:#fff}
+.photo p{color:#d8def0}
+.photo .tag{color:#ffc7b3}
+
+/* Podcast */
+.podcast{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--peach);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.podcast iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:14px;background:var(--navy)}
+.podcast h3{font-size:24px;color:var(--navy)}
+.podcast p{margin:0 0 14px}
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font-weight:600;padding:13px 22px;border-radius:99px;font-size:16px}
+.btn:hover{filter:brightness(1.1)}
+.none{text-align:center;color:var(--soft);padding:32px 16px}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px;margin-top:clamp(32px,4vw,56px)}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+
+@media(max-width:860px){.podcast{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.photo{grid-template-columns:minmax(0,1fr)}.photo .pic{min-height:180px;max-height:220px}}
+</style>
 </head>
+
 <body>
-    <!-- NAVBAR -->
+
+<!-- NAVBAR -->
 <nav class="navbar">
     <div class="container">
         <div class="logo">Schizophrenia Support Network</div>
-
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="understanding.html">Understanding Schizophrenia</a></li>
+            <li><a href="understanding.html" aria-current="page">Understanding Schizophrenia</a></li>
             <li><a href="practitioners.html">Practitioner Directory</a></li>
             <li><a href="support-community.html">Community</a></li>
             <li><a href="support-us.html">Support Us</a></li>
@@ -24,132 +111,156 @@
     </div>
 </nav>
 
-    <main>
-        <section class="page-header">
-            <div class="container">
-                <h1>Understanding Schizophrenia</h1>
-                <p>Learning Resources: Explore essays, articles, reviews and conversations that deepen our understanding
-    of schizophrenia, psychosis, recovery, and the human experience through lived experience, phenomenology, and holistic perspectives. If you like to submit your creative work, <a href="https://forms.gle/bB8bRfShC98NUdVJ9" class="btn">
-        Submit here →
-    </a><p>
-                
-            </div>
-        </section>
+<main>
 
-<section class="resources-section">
-
+<header class="page-header">
     <div class="container">
-
-        <div class="resources-grid">
-
-
-<div class="resource-card">
-
-   
-    <h3>Articles</h3>
-
-    <p>
-        Essays, reflections, research summaries, and educational resources
-        exploring lived experience, phenomenology, trauma, recovery,
-        and alternative perspectives on schizophrenia and related severe psychological suffering.
-    </p>
-
-    <a href="articles.html" class="btn">
-        Read articles →
-    </a>
-
-</div>
-
-<div class="resource-card">
-
-    
-    <h3>Book, Film & Reviews</h3>
-
-    <p>
-        Reviews and reflections on books, films, documentaries, podcasts, and other forms of media that invite us to think differently about schizophrenia, psychosis, recovery, relationships, and human experience.
-    </p>
-
-    <a href="reviews.html" class="btn">
-        Explore reviews →
-    </a>
-
-</div>
-
-<div class="resource-card">
-
-    
-    <h3>Podcast conversations</h3>
-
-    <p>
-        Conversations with people with lived experience, therapists,
-        researchers, family members, and advocates exploring alternative
-        understandings of schizophrenia and psychosis.
-    </p>
-
-    <a href="https://www.youtube.com/@schizophreniasupport" class="btn">
-        Explore conversations →
-    </a>
-
-</div>
-
-<div class="resource-card">
-
-    
-    <h3>Photo essays</h3>
-
-    <p>
-        Photographs can sometimes express experiences that words cannot.
-Explore visual stories and photo essays that offer thoughtful
-reflections on schizophrenia, psychosis, recovery, and the
-inner landscapes of human experience.   </p>
-
-    <a href="photo-essays.html" class="btn">
-        Explore images →
-    </a>
-
-</div>
-
-</div>
-
-            
+        <h1>Understanding Schizophrenia</h1>
+        <p>Explore articles, book and film reviews, photographs, and conversations that deepen our understanding of schizophrenia, psychosis, recovery, and the human experience.</p>
+        <div class="tools">
+            <div class="chips" role="group" aria-label="Show">
+                <button type="button" data-show="all" aria-pressed="true">All</button>
+                <button type="button" data-show="articles" aria-pressed="false">Articles</button>
+                <button type="button" data-show="photo-essays" aria-pressed="false">Photo essays</button>
+                <button type="button" data-show="reviews" aria-pressed="false">Reviews</button>
+                <button type="button" data-show="podcast" aria-pressed="false">Podcast</button>
             </div>
-        </section>
-    </main><footer>
-
-
-<div class="container">
-
-    <div class="footer-col">
-
-        <h4>Schizophrenia Support Network</h4>
-
-        <p>
-            Supporting dignity, hope, and holistic understanding
-            for people navigating schizophrenia and related experiences.
-        </p>
-
-        <div class="social-links">
-
-            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">
-                Instagram
-            </a>
-
-            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">
-                Facebook
-            </a>
-
-            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">
-                Reddit
-            </a>
-
+            <input type="search" id="q" placeholder="Search, e.g. shame, recovery, voices" aria-label="Search all content">
         </div>
-
     </div>
+</header>
 
+<!-- ARTICLES: to add one, copy an <article class="item"> and change the details -->
+<section class="group" id="articles">
+    <div class="container">
+        <h2>Articles</h2>
+        <p>Essays and resources on lived experience, trauma, and recovery.</p>
+        <div class="grid">
+            <article class="item">
+                <span class="tag">Phenomenology</span>
+                <h3>Can We Stay With Our Vulnerability?</h3>
+                <p>On disability, vulnerability, spirituality, and recovery.</p>
+                <a class="more" href="can-we-stay-with-our-vulnerability.html">Read article →</a>
+            </article>
+            <article class="item">
+                <span class="tag">Lived experience</span>
+                <h3>The Words I Couldn't Say Before</h3>
+                <p>A personal letter about psychosis, isolation, finding support, and the possibility of recovery.</p>
+                <a class="more" href="the-words-i-couldnt-say-before.html">Read article →</a>
+            </article>
+            <article class="item">
+                <span class="tag">Lived experience</span>
+                <h3>The Road Back to Myself</h3>
+                <p>A personal account of living with schizophrenia, managing medication, learning about the gut-brain connection, and rebuilding a meaningful life.</p>
+                <a class="more" href="the-road-back-to-myself.html">Read article →</a>
+            </article>
+            <article class="item">
+                <span class="tag">Lived experience</span>
+                <h3>Matters of the Heart</h3>
+                <p>A personal reflection on love, grief, psychosis, and healing.</p>
+                <a class="more" href="matters-of-the-heart.html">Read article →</a>
+            </article>
+            <article class="item">
+                <span class="tag">Phenomenology</span>
+                <h3>Understanding Delusion: A Human Perspective</h3>
+                <p>Delusions as meaningful attempts to make sense of overwhelming emotional and existential experiences, not only as irrational beliefs.</p>
+                <a class="more" href="delusion.html">Read article →</a>
+            </article>
+            <article class="item">
+                <span class="tag">Phenomenology</span>
+                <h3>The Opposite of Shame Is Respect</h3>
+                <p>Reflections on schizophrenia, dignity, shame, and belonging.</p>
+                <a class="more" href="opposite-of-shame-is-respect.html">Read article →</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- PHOTO ESSAYS -->
+<section class="group" id="photo-essays">
+    <div class="container">
+        <h2>Photo essays</h2>
+        <p>Visual stories on schizophrenia and psychosis.</p>
+        <div class="photos">
+            <article class="item photo">
+                <div class="pic"><img src="butterfly-chipped-wings-sonali-verma.jpeg" alt="Butterfly with clipped wings, from the photo essay" loading="lazy"></div>
+                <div>
+                    <span class="tag">Photo essay</span>
+                    <h3>Butterfly with clipped wings</h3>
+                    <p>A photographic reflection on acceptance, brokenness, neurodivergence, and being different.</p>
+                    <a class="more" href="Butterfly-with-clipped-wings.html">View photo essay →</a>
+                </div>
+            </article>
+            <article class="item photo">
+                <!-- To add a cover photo, replace the drawing below with: <img src="your-photo.jpg" alt="..."> -->
+                <div class="pic"><svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="260" fill="#33497a"/><circle cx="230" cy="60" r="60" fill="#f7a47c" opacity=".3"/><g fill="none" stroke="#fbe9dc" stroke-width="3"><path d="M150 70 l35 20 v40 l-35 20 l-35 -20 v-40z"/><path d="M185 130 l35 20 v40"/><path d="M115 130 l-35 20 v40"/></g><circle cx="150" cy="70" r="7" fill="#f7a47c"/><circle cx="220" cy="190" r="7" fill="#f7a47c"/><circle cx="80" cy="190" r="7" fill="#fbe9dc"/></svg></div>
+                <div>
+                    <span class="tag">Photo essay</span>
+                    <h3>Chemicals in my Brain</h3>
+                    <p>A photographic exploration of how brain chemistry, psychosis, and schizophrenia relate.</p>
+                    <a class="more" href="chemicals-in-my-brain.html">View photo essay →</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="group" id="reviews">
+    <div class="container">
+        <h2>Book, film &amp; podcast reviews</h2>
+        <p>Reviews of books, films, documentaries, and podcasts.</p>
+        <div class="grid">
+            <article class="item">
+                <span class="tag">Film review</span>
+                <h3>Crazywise: Is There Wisdom in Madness?</h3>
+                <p>A reflection on psychosis, trauma, spirituality, healing, disability, and the search for dignity and hope.</p>
+                <a class="more" href="crazywise.html">Read review →</a>
+            </article>
+            <article class="item">
+                <span class="tag">Podcast review</span>
+                <h3>Physics, Dreaming and Extreme States: Arnold Mindell</h3>
+                <p>Arnold Mindell's conversation with Will Hall on Process Work, and approaching extreme states with curiosity rather than quickly reducing them to diagnosis.</p>
+                <a class="more" href="physics-dreaming-extreme-states.html">Read review →</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- PODCAST -->
+<section class="group" id="podcast">
+    <div class="container">
+        <h2>Podcast conversations</h2>
+        <div class="podcast item">
+            <iframe src="https://www.youtube.com/embed/w6vl7_TpFOA?start=2983" title="What Happens When We Approach Psychosis with Curiosity Rather Than Fear?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            <div>
+                <span class="tag">Schizophrenia Support Conversations</span>
+                <h3>What Happens When We Approach Psychosis with Curiosity Rather Than Fear?</h3>
+                <p>Conversations with people with lived experience, clinicians, and advocates.</p>
+                <a class="btn" href="https://www.youtube.com/@schizophreniasupport" target="_blank" rel="noopener">All episodes on YouTube →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container"><p class="none" id="none" hidden>Nothing matches that search yet. Try another word.</p></div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
     <div class="footer-col">
-
+        <h4>Schizophrenia Support Network</h4>
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
+        </div>
+    </div>
+    <div class="footer-col">
         <h4>Quick Links</h4>
-
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -158,36 +269,55 @@ inner landscapes of human experience.   </p>
             <li><a href="support-community.html">Community</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Contact</h4>
-
-        <p>
-            
-          <a href="mailto:support@schizophreniasupport.org.in">
-                support@schizophreniasupport.org.in
-            </a>
-        </p>
-
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
     </div>
-
 </div>
 <div class="visitor-counter">
-
-<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" />
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
 </div>
 <div class="footer-bottom">
-
-    <p>
-        © 2026 Schizophrenia Support Network.
-        All rights reserved.
-    </p>
-
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
 </div>
-
 </footer>
 
-    
+<script>
+{
+  const groups = [...document.querySelectorAll('.group')];
+  const items = [...document.querySelectorAll('.item')];
+  const chips = [...document.querySelectorAll('.chips button')];
+  const q = document.getElementById('q');
+  const none = document.getElementById('none');
+  let show = 'all';
+
+  // A photo that fails to load falls back to a soft navy block
+  document.querySelectorAll('.pic img').forEach(img => img.addEventListener('error', () => img.remove()));
+
+  function update() {
+    const term = q.value.trim().toLowerCase();
+    let any = false;
+    items.forEach(it => { it.hidden = term && !it.textContent.toLowerCase().includes(term); });
+    groups.forEach(g => {
+      const visible = (show === 'all' || g.id === show) && g.querySelector('.item:not([hidden])');
+      g.hidden = !visible;
+      if (visible) any = true;
+    });
+    none.hidden = any;
+  }
+  chips.forEach(b => b.addEventListener('click', () => {
+    show = b.dataset.show;
+    chips.forEach(c => c.setAttribute('aria-pressed', c === b));
+    update();
+  }));
+  q.addEventListener('input', update);
+
+  // Links like understanding.html#reviews open with that section selected
+  const start = location.hash.slice(1);
+  const chip = chips.find(c => c.dataset.show === start);
+  if (chip) chip.click();
+}
+</script>
+</body>
+</html>
