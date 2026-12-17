@@ -1,269 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>The Road Back to Myself | Schizophrenia Support Network</title>
+<meta name="claude:search" content="Article page from a peer-led support community, in a calm minimal reading layout. A lived experience story of psychosis, medication, the gut-brain axis and finding hope, set in a narrow, comfortable column with an author note at the end. Light warm white with navy headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak article (matches index.html). Self-contained; replaces styles.css on this page only. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.12;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.read{max-width:680px;margin:0 auto;padding:0 max(5vw,16px)}
 
-<link rel="stylesheet" href="styles.css">
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px;line-height:1.6}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 
+/* Article header */
+.article-header{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,40px)}
+.crumb{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:28px}
+.crumb:hover{text-decoration:underline}
+.article-tag{display:inline-block;font:600 14px Figtree,sans-serif;color:var(--coral);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.article-header h1{font-size:clamp(34px,5vw,52px);color:var(--navy);font-weight:700}
+.article-subtitle{font-size:clamp(19px,2.2vw,22px);line-height:1.45;color:var(--soft);margin:0 0 22px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--soft);margin:0}
+.byline b{color:var(--ink);font-weight:600}
+
+/* Body */
+.article-content{padding-block:clamp(20px,3vw,32px) clamp(40px,6vw,72px)}
+.article-content p{margin:0 0 1.2em}
+.article-content p.ask{font:500 clamp(21px,2.4vw,24px)/1.45 Outfit,sans-serif;color:var(--navy);margin:1.6em 0}
+.stanza{margin:1.8em 0;padding:24px 28px;border-radius:20px;background:var(--peach2);font:500 19px/1.7 Outfit,sans-serif;color:var(--navy)}
+.stanza p{margin:0}
+.article-content p:last-child{margin-bottom:0}
+.intro{font-size:17px;color:var(--soft);font-style:italic;margin-bottom:1.6em!important}
+.article-content h2{font-size:clamp(23px,2.6vw,28px);color:var(--navy);margin:1.8em 0 .6em}
+.cover{margin:0 0 1.6em}
+.cover img{width:100%;border-radius:20px;display:block}
+.cover figcaption{font-size:14px;color:var(--soft);margin-top:8px;text-align:center}
+.end{display:block;width:40px;height:4px;border-radius:4px;background:var(--coral);margin:40px auto 0}
+
+/* Author + next */
+.author{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:28px}
+.author img,.author .initials{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--peach)}
+.author .initials{display:grid;place-items:center;color:var(--navy);font:700 28px Outfit,sans-serif}
+.author div{flex:1 1 260px}
+.author span{font-size:14px;font-weight:600;color:var(--coral)}
+.author h3{font-size:22px;color:var(--navy);margin:2px 0 6px}
+.author p{margin:0;font-size:16px;line-height:1.6;color:var(--soft)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-bottom:clamp(48px,7vw,88px)}
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font:600 16px Figtree,sans-serif;padding:13px 22px;border-radius:99px}
+.btn:hover{filter:brightness(1.1)}
+.btn-secondary{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px;line-height:1.6}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+</style>
 </head>
 
 <body>
 
 <!-- NAVBAR -->
-
 <nav class="navbar">
-
-<div class="container">
-
-<div class="logo">Schizophrenia Support Network</div>
-
-<ul class="nav-links">
-
-<li><a href="index.html">Home</a></li>
-<li><a href="about.html">About</a></li>
-<li><a href="understanding.html">Understanding Schizophrenia</a></li>
-<li><a href="practitioners.html">Practitioner Directory</a></li>
-<li><a href="support-community.html">Community</a></li>
-<li><a href="contact.html">Contact</a></li>
-
-</ul>
-
-</div>
-
+    <div class="container">
+        <div class="logo">Schizophrenia Support Network</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="understanding.html" aria-current="page">Understanding Schizophrenia</a></li>
+            <li><a href="practitioners.html">Practitioner Directory</a></li>
+            <li><a href="support-community.html">Community</a></li>
+            <li><a href="support-us.html">Support Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
 </nav>
-
-<!-- HEADER -->
-
-<header class="page-header">
-
-<div class="container narrow">
-
-<h1>The Road Back to Myself</h1>
-
-<p class="subtitle">
-A lived experience story of psychosis, healing, and finding hope.
-</p>
-
-<p class="author-line">
-
-By <strong>Asim Shaikh</strong><br>
-
-Published on
-<time datetime="2026-08-04">
-4 August 2026
-</time>
-
-</p>
-
-</div>
-
-</header>
 
 <main>
 
-<section class="article-content">
+<!-- ARTICLE HEADER -->
+<header class="article-header">
+    <div class="read">
+        <a class="crumb" href="understanding.html#articles">← All articles</a><br>
+        <span class="article-tag">Lived Experience</span>
+        <h1>The Road Back to Myself</h1>
+        <p class="article-subtitle">A lived experience story of psychosis, healing, and finding hope.</p>
+        <p class="byline"><span>By <b>Asim Shaikh</b></span><span>·</span><span>Published <time datetime="2026-08-04">4 August 2026</time></span><span>·</span><span id="mins"></span></p>
+    </div>
+</header>
 
-<div class="container narrow">
+<!-- ARTICLE TEXT -->
+<article class="read article-content" id="text">
 
-<!-- FEATURED IMAGE -->
-
-<figure class="article-image">
-
-<img src="road-back-cover.jpg"
-alt="The Road Back to Myself">
-
-<figcaption>
-
-Cover illustration provided by the author.
-
-</figcaption>
-
+<figure class="cover" id="cover">
+    <img src="road-back-cover.jpg" alt="The Road Back to Myself">
+    <figcaption>Cover illustration provided by the author.</figcaption>
 </figure>
 
-<!-- ARTICLE TYPE -->
-
-<div class="article-meta">
-
-<strong>Lived Experience</strong>
-
-<p>
-
-A personal journey through psychosis, medication, recovery,
-the gut-brain axis, and rebuilding hope.
-
-</p>
-
-</div>
-
-<article>
+<p class="intro">A personal journey through psychosis, medication, recovery, the gut-brain axis, and rebuilding hope.</p>
 
 <h2>The Fog That Was Never Mine</h2>
 
-<p>
-For as long as I can remember, I carried a weight I couldn't name. It was in my chest, in my stomach, in the way I saw the world. I couldn't trust my own mind, couldn't silence the voices, couldn't even trust the people who were supposed to love me. My family tried, they really did, but they couldn't understand what was happening inside me. And their attempts to help often ended in chaos, leaving all of us more broken than before. I was diagnosed with schizophrenia. The label felt like a life sentence. I was put on medication after medication, each one promising relief, but each one leaving me more disconnected, more numb, more lost. The world felt like a trap, and my mind felt like the worst prison of all.<!-- Paste this section from the PDF -->
-</p>
+<p>For as long as I can remember, I carried a weight I couldn't name. It was in my chest, in my stomach, in the way I saw the world. I couldn't trust my own mind, couldn't silence the voices, couldn't even trust the people who were supposed to love me. My family tried, they really did, but they couldn't understand what was happening inside me. And their attempts to help often ended in chaos, leaving all of us more broken than before.</p>
+
+<p>I was diagnosed with schizophrenia. The label felt like a life sentence. I was put on medication after medication, each one promising relief, but each one leaving me more disconnected, more numb, more lost. The world felt like a trap, and my mind felt like the worst prison of all.</p>
 
 <h2>The Medications: A Temporary Silence</h2>
 
-<p>
-Over the years, I was on a mix of psychiatric drugs, mirtazapine, sertraline, fluoxetine, olanzapine. 
-They were prescribed with good intentions, but they didn't heal me. They silenced me. They numbed the pain without addressing the root. I was still struggling, still anxious, still hearing 
-voices, but now I was also exhausted, bloated, and emotionally flattened. 
-The withdrawal was brutal. Anxiety, brain fog, gut chaos, emotional instability that felt like it would never end. There were days I genuinely believed I was permanently damaged. I thought I'd never feel like myself again, whoever that even was anymore. 
-<!-- Paste this section -->
-</p>
+<p>Over the years, I was on a mix of psychiatric drugs, mirtazapine, sertraline, fluoxetine, olanzapine. They were prescribed with good intentions, but they didn't heal me. They silenced me. They numbed the pain without addressing the root. I was still struggling, still anxious, still hearing voices, but now I was also exhausted, bloated, and emotionally flattened.</p>
+
+<p>The withdrawal was brutal. Anxiety, brain fog, gut chaos, emotional instability that felt like it would never end. There were days I genuinely believed I was permanently damaged. I thought I'd never feel like myself again, whoever that even was anymore.</p>
 
 <h2>The Turning Point: A New Understanding</h2>
 
-<p>
-Then something happened. I came across the concept of the gut-brain axis, the scientific understanding that our digestive system and our brain are in constant communication through nerves, hormones, and immune signals. When your gut is inflamed, your brain feels it. When your brain is stressed, your gut suffers. It's a loop. 
-But here's what I learned: you can flip the loop. 
-I realised I couldn't control my environment. I couldn't change the people around me or escape the triggers. But I could control what I put into my body. I could start small, not because I was brave, but because I was desperate and sick of being a passenger in my own body. 
-<!-- Paste this section -->
-</p>
+<p>Then something happened. I came across the concept of the gut-brain axis, the scientific understanding that our digestive system and our brain are in constant communication through nerves, hormones, and immune signals. When your gut is inflamed, your brain feels it. When your brain is stressed, your gut suffers. It's a loop.</p>
+
+<p class="ask">But here's what I learned: you can flip the loop.</p>
+
+<p>I realised I couldn't control my environment. I couldn't change the people around me or escape the triggers. But I could control what I put into my body. I could start small, not because I was brave, but because I was desperate and sick of being a passenger in my own body.</p>
 
 <h2>The Work: Healing the Gut, Calming the Mind</h2>
 
-<p>
-I started with real, nourishing food. Bone broth to soothe the lining of my gut. Ginger and peppermint to ease bloating and sluggish digestion. Chamomile to calm inflammation. Probiotics to rebuild my microbiome. Apple cider vinegar to support stomach acid. Frankincense gum to 
-bring down systemic inflammation. 
-These weren't dramatic changes. They were small, steady acts of care. And slowly, my body started to respond. 
-I also started paying attention to the things modern life had pushed aside, morning sunlight to 
-reset my body clock, deep breathing to calm my nervous system, gentle walks without rushing 
-anywhere. I began to understand that healing wasn't about finding the right pill. It was about 
-creating the conditions for my body to heal itself. 
-<!-- Paste this section -->
-</p>
+<p>I started with real, nourishing food. Bone broth to soothe the lining of my gut. Ginger and peppermint to ease bloating and sluggish digestion. Chamomile to calm inflammation. Probiotics to rebuild my microbiome. Apple cider vinegar to support stomach acid. Frankincense gum to bring down systemic inflammation.</p>
+
+<p>These weren't dramatic changes. They were small, steady acts of care. And slowly, my body started to respond.</p>
+
+<p>I also started paying attention to the things modern life had pushed aside, morning sunlight to reset my body clock, deep breathing to calm my nervous system, gentle walks without rushing anywhere. I began to understand that healing wasn't about finding the right pill. It was about creating the conditions for my body to heal itself.</p>
 
 <h2>The Weapons: Contentment, Hope, and Letting Go</h2>
 
-<p>
-One of the most important lessons I learned was to make peace with where I was. Not giving 
-up, just accepting. When I stopped fighting my reality and started trusting that I was exactly 
-where I needed to be, something shifted. I learned to be content with what was, to hope for the 
-best, and to never despair. 
-Hope became the ground beneath my feet. Not a rope I clung to, but a steady foundation I could 
-stand on. And that shift changed everything. 
-<!-- Paste this section -->
-</p>
+<p>One of the most important lessons I learned was to make peace with where I was. Not giving up, just accepting. When I stopped fighting my reality and started trusting that I was exactly where I needed to be, something shifted. I learned to be content with what was, to hope for the best, and to never despair.</p>
+
+<p>Hope became the ground beneath my feet. Not a rope I clung to, but a steady foundation I could stand on. And that shift changed everything.</p>
 
 <h2>The Results: Where I Am Now</h2>
 
-<p>
-Today, I'm in a place I never thought possible. My mind is calmer, my body is stronger, and I 
-have more peace than I ever did on those medications. The voices didn't disappear, but they lost 
-their grip. The paranoia didn't vanish, but I can finally see through it. I learned to talk back to the 
-voices, not to fight them, but to understand them. 
-I still have to take care of myself every day. If I let things slide, my gut, my rest, my mindset, things can start to go downhill. But now I know what that looks like, and I know how to bring myself back. 
-It took time. It took patience. And I had to do it alone, because no one around me really understood. But I'm here now, and I'm grateful for the journey, because it taught me things no 
-medication ever could. 
-<!-- Paste this section -->
-</p>
+<p>Today, I'm in a place I never thought possible. My mind is calmer, my body is stronger, and I have more peace than I ever did on those medications. The voices didn't disappear, but they lost their grip. The paranoia didn't vanish, but I can finally see through it. I learned to talk back to the voices, not to fight them, but to understand them.</p>
+
+<p>I still have to take care of myself every day. If I let things slide, my gut, my rest, my mindset, things can start to go downhill. But now I know what that looks like, and I know how to bring myself back.</p>
+
+<p>It took time. It took patience. And I had to do it alone, because no one around me really understood. But I'm here now, and I'm grateful for the journey, because it taught me things no medication ever could.</p>
 
 <h2>The Work I Do Now: Sharing What I've Learned</h2>
 
-<p>
-I now have continued with my career and I help others who are walking the same road I walked. 
-Friends, family, and people who reach out through my posts on Facebook groups. I share what 
-worked for me and what didn't. Not as a professional, but as someone who's been through the 
-fire and come out the other side. 
-I write. I share. I hold space for people who feel like no one understands. And through it all, I 
-remind them of what I had to learn the hard way: healing is possible. 
-<!-- Paste this section -->
-</p>
+<p>I now have continued with my career and I help others who are walking the same road I walked. Friends, family, and people who reach out through my posts on Facebook groups. I share what worked for me and what didn't. Not as a professional, but as someone who's been through the fire and come out the other side.</p>
+
+<p>I write. I share. I hold space for people who feel like no one understands. And through it all, I remind them of what I had to learn the hard way: healing is possible.</p>
 
 <h2>A Message to Anyone Reading This</h2>
 
-<p>
-If you're still in the thick of it, still tired, still scared, still waiting for something to change, I want you to know: you're not broken. You're not damaged. You're just waking up from a fog that was 
-never yours to carry. 
-Healing won't happen overnight. It won't be a straight line. But with patience, with care, and 
-with a willingness to listen to your body, it will come. 
-<!-- Paste this section -->
-</p>
+<p>If you're still in the thick of it, still tired, still scared, still waiting for something to change, I want you to know: you're not broken. You're not damaged. You're just waking up from a fog that was never yours to carry.</p>
 
+<p>Healing won't happen overnight. It won't be a straight line. But with patience, with care, and with a willingness to listen to your body, it will come.</p>
+
+<span class="end" aria-hidden="true"></span>
 </article>
 
-<!-- AUTHOR -->
-
-<section class="author-box">
-
-<div class="author-photo">
-
-<img src="asim-shaikh.jpg"
-alt="Asim Shaikh">
-
-</div>
-
-<div>
-
-<h3>About the Author</h3>
-
-<p>
-
-My name is <strong> Asim Shaikh.</strong> I was diagnosed with schizophrenia and spent years on psychiatric medications before finding a different path, through healing my gut, calming my nervous system, and learning to carry my past differently. I'm not a doctor or a professional. I'm just someone who's been through the fire and came out with a deeper understanding of what healing actually requires. I now share what I've learned to help others who are walking the same road. I can be reached at mohammadasimshaikh1@gmail.com
-
-</p>
-
-</div>
-
-</section>
-<p style="text-align:center; margin-top:40px;">
-
-                <a href="articles.html" class="btn">
-
-                    ← Back to articles
-
-                </a>
-
-            </p>
-</div>
-
+<!-- ABOUT THE AUTHOR -->
+<section class="read">
+    <div class="author">
+        <img src="asim-shaikh.jpg" alt="Asim Shaikh">
+        <div>
+            <span>About the Author</span>
+            <h3>Asim Shaikh</h3>
+            <p>My name is Asim Shaikh. I was diagnosed with schizophrenia and spent years on psychiatric medications before finding a different path, through healing my gut, calming my nervous system, and learning to carry my past differently. I'm not a doctor or a professional. I'm just someone who's been through the fire and came out with a deeper understanding of what healing actually requires. I now share what I've learned to help others who are walking the same road. I can be reached at <a href="mailto:mohammadasimshaikh1@gmail.com">mohammadasimshaikh1@gmail.com</a></p>
+        </div>
+    </div>
+    <div class="next">
+        <a href="understanding.html#articles" class="btn btn-secondary">← Back to articles</a>
+        <a href="support-community.html" class="btn">Join our weekly support group →</a>
+    </div>
 </section>
 
 </main>
 
 <!-- FOOTER -->
-
 <footer>
 <div class="container">
-
     <div class="footer-col">
-
         <h4>Schizophrenia Support Network</h4>
-
-        <p>
-            Supporting dignity, hope, and holistic understanding
-            for people navigating schizophrenia and related experiences.
-        </p>
-
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
         <div class="social-links">
-
-            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">
-                Instagram
-            </a>
-
-            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">
-                Facebook
-            </a>
-
-            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">
-                Reddit
-            </a>
-
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
         </div>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Quick Links</h4>
-
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -272,37 +220,36 @@ My name is <strong> Asim Shaikh.</strong> I was diagnosed with schizophrenia and
             <li><a href="support-community.html">Community</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Contact</h4>
-
-        <p>
-            📧<a href="mailto:support@schizophreniasupport.org.in">
-                support@schizophreniasupport.org.in
-            </a>
-        </p>
-
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
     </div>
-
 </div>
 <div class="visitor-counter">
-
-    <img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" />
-
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
 </div>
 <div class="footer-bottom">
-
-    <p>
-        © 2026 Schizophrenia Support Network.
-        All rights reserved.
-    </p>
-
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
 </div>
-</footer><!-- Paste your existing footer here -->
+</footer>
 
+<script>
+{
+  // Reading time, worked out from the article text
+  const words = document.getElementById('text').textContent.trim().split(/\s+/).length;
+  document.getElementById('mins').textContent = Math.max(1, Math.round(words / 200)) + ' min read';
+
+  // If the cover image is missing, hide its box
+  const cov = document.querySelector('#cover img');
+  const hideCov = () => document.getElementById('cover').remove();
+  if (cov.complete && cov.naturalWidth === 0) hideCov(); else cov.addEventListener('error', hideCov);
+
+  // If the author photo is missing, show initials instead
+  const img = document.querySelector('.author img');
+  const swap = () => { const d = document.createElement('div'); d.className = 'initials'; d.setAttribute('aria-hidden', 'true'); d.textContent = 'AS'; img.replaceWith(d); };
+  if (img.complete && img.naturalWidth === 0) swap(); else img.addEventListener('error', swap);
+}
+</script>
 </body>
-
 </html>
