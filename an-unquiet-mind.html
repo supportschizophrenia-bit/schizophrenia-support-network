@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An Unquiet Mind: A Memoir of Moods and Madness | Schizophrenia Support Network</title>
+<meta name="claude:search" content="Review page from a peer-led support community, in a calm minimal reading layout. A reflective review of a memoir on manic-depressive illness, acceptance and healing, with a small book info card at the top and a note at the end. Light warm white with navy headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak article (matches index.html). Self-contained; replaces styles.css on this page only. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.12;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.read{max-width:680px;margin:0 auto;padding:0 max(5vw,16px)}
+
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px;line-height:1.6}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* Article header */
+.article-header{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,40px)}
+.crumb{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:28px}
+.crumb:hover{text-decoration:underline}
+.article-tag{display:inline-block;font:600 14px Figtree,sans-serif;color:var(--coral);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.article-header h1{font-size:clamp(34px,5vw,52px);color:var(--navy);font-weight:700}
+.article-subtitle{font-size:clamp(19px,2.2vw,22px);line-height:1.45;color:var(--soft);margin:0 0 22px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--soft);margin:0}
+.byline b{color:var(--ink);font-weight:600}
+
+/* Body */
+.article-content{padding-block:clamp(20px,3vw,32px) clamp(40px,6vw,72px)}
+.article-content p{margin:0 0 1.2em}
+.article-content p.ask{font:500 clamp(21px,2.4vw,24px)/1.45 Outfit,sans-serif;color:var(--navy);margin:1.6em 0}
+.work-note{margin-top:2.4em;padding:24px 28px;border-radius:20px;background:var(--peach2)}
+.work-note span{display:block;font-size:14px;font-weight:600;color:var(--coral);margin-bottom:6px}
+.work-note p{margin:0;font-size:17px}
+.review-info{margin:0 0 2.2em;padding:22px 26px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.review-info span{display:block;font-size:14px;font-weight:600;color:var(--coral);margin-bottom:4px}
+.review-info h2{font-size:22px!important;margin:0 0 8px!important;color:var(--navy)}
+.review-info p{margin:0 0 12px!important;font-size:17px!important;color:var(--soft)}
+.review-info a{font-weight:600;color:var(--navy)}
+.stanza{margin:1.8em 0;padding:24px 28px;border-radius:20px;background:var(--peach2);font:500 19px/1.7 Outfit,sans-serif;color:var(--navy)}
+.stanza p{margin:0}
+.article-content p:last-child{margin-bottom:0}
+.end{display:block;width:40px;height:4px;border-radius:4px;background:var(--coral);margin:40px auto 0}
+
+/* Author + next */
+.author{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:28px}
+.author img,.author .initials{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--peach)}
+.author .initials{display:grid;place-items:center;color:var(--navy);font:700 28px Outfit,sans-serif}
+.author div{flex:1 1 260px}
+.author span{font-size:14px;font-weight:600;color:var(--coral)}
+.author h3{font-size:22px;color:var(--navy);margin:2px 0 6px}
+.author p{margin:0;font-size:16px;line-height:1.6;color:var(--soft)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-bottom:clamp(48px,7vw,88px)}
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font:600 16px Figtree,sans-serif;padding:13px 22px;border-radius:99px}
+.btn:hover{filter:brightness(1.1)}
+.btn-secondary{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px;line-height:1.6}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">Schizophrenia Support Network</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="understanding.html" aria-current="page">Understanding Schizophrenia</a></li>
+            <li><a href="practitioners.html">Practitioner Directory</a></li>
+            <li><a href="support-community.html">Community</a></li>
+            <li><a href="support-us.html">Support Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+
+<!-- ARTICLE HEADER -->
+<header class="article-header">
+    <div class="read">
+        <a class="crumb" href="understanding.html#reviews">← All reviews</a><br>
+        <span class="article-tag">Book Review</span>
+        <h1>An Unquiet Mind: A Memoir of Moods and Madness</h1>
+        <p class="article-subtitle">Kay Redfield Jamison's memoir of living with manic-depressive illness, and the questions of acceptance and healing it raises.</p>
+        <p class="byline"><span>By <b>Pankaj Suneja</b></span><span>·</span><span>Published <time datetime="2026-12-17">17 December 2026</time></span><span>·</span><span id="mins"></span></p>
+    </div>
+</header>
+
+<!-- ARTICLE TEXT -->
+<article class="read article-content" id="text">
+
+<aside class="review-info">
+    <span>Book Review</span>
+    <h2>An Unquiet Mind: A Memoir of Moods and Madness by Kay Redfield Jamison</h2>
+    <a href="https://www.penguinrandomhouse.com/books/86625/an-unquiet-mind-by-kay-redfield-jamison/" target="_blank" rel="noopener">Find the book here →</a>
+</aside>
+
+<p><em>An Unquiet Mind</em> is the story of a mental health professional who also lives with bipolar disorder. Kay Redfield Jamison is a clinical psychologist and a researcher of the very illness she writes about, and the book is an honest and fascinating account of her long tryst with it. What makes it remarkable is that she writes from both sides at once: as someone who studies manic-depressive illness, and as someone who has been overtaken by it.</p>
+
+<p>I appreciate her vivid descriptions. She captures the complexities of manic-depressive illness in a way few clinical texts can: the brightness and speed of mania, the sense of limitless energy and possibility, and then the fall into a depression so heavy that it brings her to the edge of suicide. She does not romanticise either state, but she does not flatten them either. Reading her, one begins to understand why a person might miss the highs even while fearing what follows.</p>
+
+<p>My heart went out to her as she tried, again and again, to come off lithium and live without psychiatric medication. Each time she was not able to, and she found herself back in manic or depressive, suicidal episodes. These passages are painful to read, but they are also the heart of the book. They show a slow, hard-won coming to terms with her illness.</p>
+
+<p>Perhaps it can be said that manic-depressive illness, like many other psychological struggles, is a chronic disability that a person learns to live with. What I see in her journey is acceptance: accepting a psychological disability and moving through denial, which I feel many people with such a diagnosis struggle to do. It is remarkable how much time and energy she gave to understanding her illness, both in her own life and in her work.</p>
+
+<p>If I look at the book critically, I feel it does not explore whether healing from manic-depressive illness is possible. By healing, I do not mean becoming "normal" or living up to an ableist idea of what a life should be. I mean finding one's own pace and way of life, one that suits one's temperament and respects one's wounds and one's journey through grief.</p>
+
+<p>She was able to lower her lithium and gained a better quality of life, but coming off it entirely was not possible for her. Perhaps we also learn from this that living with manic-depressive illness is collective work. Medication plays a part, but so do psychotherapy, relationships and other ways of healing.</p>
+
+<p>Throughout the book, she shares that she had shut down her terror and was afraid of it. I wonder whether there could have been a way to approach that terror slowly and live through it. Somatic work, for example, looks at how feelings such as terror become held in the body and how they can gradually be released. Processing these feelings little by little might allow a deeper engagement with both the manic and the depressive states, rather than only containing them. Perhaps she explores such healing approaches in her later book, <em>Fires in the Dark: Healing the Unquiet Mind</em>. The question that stays with me is this:</p>
+
+<p class="ask">Can there be a relationship with suffering, rather than a shutting down of it?</p>
+
+<p>Even so, the book brings hope to every person living with a severe mental health struggle, whether manic-depressive illness or schizophrenia. It shows that a person can live a good quality of life, with a sense of achievement and a sense of purpose and meaning, without having to deny what they live with.</p>
+
+<aside class="work-note">
+    <span>About this review</span>
+    <p>This is a personal reflection on a book. It reflects what stood out to the author while reading it and how it connected with questions about schizophrenia, psychosis, extreme states, and human experience.</p>
+</aside>
+
+<span class="end" aria-hidden="true"></span>
+</article>
+
+<!-- NEXT -->
+<section class="read">
+    <div class="next">
+        <a href="understanding.html#reviews" class="btn btn-secondary">← Back to Reviews</a>
+        <a href="support-community.html" class="btn">Join our weekly support group →</a>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+    <div class="footer-col">
+        <h4>Schizophrenia Support Network</h4>
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
+        </div>
+    </div>
+    <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="understanding.html">Resources</a></li>
+            <li><a href="practitioners.html">Practitioners</a></li>
+            <li><a href="support-community.html">Community</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+    <div class="footer-col">
+        <h4>Contact</h4>
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
+    </div>
+</div>
+<div class="visitor-counter">
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
+</div>
+<div class="footer-bottom">
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+{
+  // Reading time, worked out from the article text
+  const words = document.getElementById('text').textContent.trim().split(/\s+/).length;
+  document.getElementById('mins').textContent = Math.max(1, Math.round(words / 200)) + ' min read';
+
+}
+</script>
+</body>
+</html>
