@@ -1,20 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us </title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Schizophrenia Support Network</title>
+<meta name="claude:search" content="About page for a peer-led schizophrenia support community, in a warm, minimal daybreak style. Who they are, their vision, their view on over-medicalisation, what they offer, the values that guide them and the founder. Light warm white, navy and soft peach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak (matches index.html). Self-contained; replaces styles.css on this page only. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.narrow{max-width:760px}
+
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px;font-weight:600;color:var(--navy)}
+
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font:600 16px Figtree,system-ui,sans-serif;padding:13px 22px;border-radius:99px;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn-secondary{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.kicker{display:inline-block;font:600 15px Outfit,sans-serif;color:var(--coral);margin-bottom:8px}
+section{padding-block:clamp(44px,6vw,88px)}
+h2{font-size:clamp(30px,4vw,44px);color:var(--navy)}
+.lead{color:var(--soft);max-width:40em;margin:0 0 28px}
+
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+
+/* Header */
+.page-header{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(44px,7vw,96px) clamp(28px,4vw,48px)}
+.page-header h1{font-size:clamp(38px,5.2vw,58px);color:var(--navy);font-weight:700}
+.page-header p{font-size:clamp(19px,2vw,22px);color:var(--soft);max-width:34em;margin:0}
+
+/* Two-column text blocks */
+.split .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px 56px}
+.split p{margin:0 0 16px;font-size:18px}
+.split p:last-child{margin:0}
+.alt{background:var(--peach2)}
+
+/* Statement */
+.statement{background:var(--navy);color:var(--btnink);text-align:center}
+.statement blockquote{margin:0 auto;max-width:28em;font:500 clamp(24px,3vw,36px)/1.35 Outfit,sans-serif}
+
+/* Offer + values */
+.offer{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:8px}
+.offer a,.offer div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.offer a:hover{border-color:var(--navy)}
+.offer h3{font-size:20px;color:var(--navy);margin:0}
+.offer p{margin:0;color:var(--soft);font-size:16px}
+.offer .more{margin-top:auto;padding-top:6px;font-weight:600;color:var(--navy)}
+.values{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.values li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.values li:last-child{border:0}
+.values b{font:600 15px Outfit,sans-serif;color:var(--coral);padding-top:4px}
+.values h3{font-size:21px;color:var(--navy);margin:0}
+.values p{grid-column:2;margin:0;color:var(--soft)}
+
+/* People */
+.person{display:flex;flex-wrap:wrap;gap:24px 32px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.person img,.person .initials{flex:none;width:150px;height:150px;border-radius:50%;object-fit:cover;background:var(--peach)}
+.person .initials{display:grid;place-items:center;color:var(--navy);font:700 44px Outfit,sans-serif}
+.person > div{flex:1 1 320px}
+.person h3{font-size:26px;color:var(--navy);margin:0}
+.person .role{display:block;color:var(--coral);font-weight:600;margin:2px 0 10px}
+.person p{margin:0 0 10px}
+.person .links{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600}
+
+/* Closing */
+.closing{text-align:center}
+.closing p{color:var(--soft);max-width:34em;margin:0 auto 24px;font-size:18px}
+.closing .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+
+
+@media(max-width:860px){.split .container{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
 </head>
 <body>
-    <!-- NAVBAR -->
+
+<!-- NAVBAR -->
 <nav class="navbar">
     <div class="container">
         <div class="logo">Schizophrenia Support Network</div>
-
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
+            <li><a href="about.html" aria-current="page">About</a></li>
             <li><a href="understanding.html">Understanding Schizophrenia</a></li>
             <li><a href="practitioners.html">Practitioner Directory</a></li>
             <li><a href="support-community.html">Community</a></li>
@@ -23,322 +119,159 @@
         </ul>
     </div>
 </nav>
-    <main>
-        <section class="page-header">
-            <div class="container">
-                <h1>About us</h1>
-                <p>Our people, mission, values, and approach to holistic support</p>
-            </div>
-        </section>
 
-       <section class="content about-modern">
+<main>
 
-
-<div class="container">
-
-    <!-- INTRO -->
-
-<section class="founder-section">
-
-
-        <h2>Our People </h2>
-<div class="founder-card">
-
-    <img src="pankaj (2).jpg" alt="Initiator and Community Catalyst">
- 
-    <div class="founder-content">
-
-
-        <h3>Pankaj Suneja</h3>
-
-        <p>
-            Pankaj is a initiator and community catalyst at Schizophrenia Support Network. He faciliates weekly support group session for people living with schizophrenia where we look at schizophrenia through trauma informed approach. He works as psychotherapist from 
-            phenomenological perspectives in  <a href="https://www.pankajsuneja.com">
-                    private practice.
-                </a> He has deep interest in whole person apporach to schizophrenia, trauma, meaning-making, and holistic healing. He has over 10 years of experience as psychologist in working with adolescence and emerging adults in <a href="https://www.linkedin.com/in/pankaj-suneja-0294796b/">
-                    various educational schools and universities.
-                </a>  
-        </p>
-
-
+<header class="page-header">
+    <div class="container">
+        <h1>About us</h1>
+        <p>A peer-led community for people living with schizophrenia, and for the families, friends and allies who walk alongside them.</p>
     </div>
+</header>
 
-</div>
-
+<!-- WHO WE ARE -->
+<section class="split">
+    <div class="container">
+        <div><span class="kicker">Who we are</span><h2>Built on shared humanity</h2></div>
+        <div>
+            <p>Schizophrenia Support Network (SSN) is a peer-led community built on collaboration, mutual support, and shared humanity. Rather than working within rigid hierarchies, we come together as people with lived experience, family members, friends, and allies, learning from one another and supporting one another with dignity, compassion, and hope.</p>
+            <p>Schizophrenia affects approximately 24 million people worldwide and nearly 1 crore people in India. Yet many continue to face stigma, isolation, and significant gaps in care. SSN is part of a movement to reimagine what support can look like.</p>
+        </div>
+    </div>
 </section>
 
-    
-    <section class="about-intro">
-
-        <h2>Our vision</h2>
-
-        <p>
-            We envision a world where people living with schizophrenia are
-            not defined, restricted, or silenced by clinical diagnoses.
-            We believe every individual deserves recognition for their full
-            humanity, inherent potential, and profound capacity for growth
-            and self-actualization.
-        </p>
-
-        <p>
-            Our vision extends far beyond symptom management. We focus on
-            the subjective reality of person—understanding that unique
-            perceptions and experiences carry deep personal meaning.
-            We strive to create an ecosystem where holistic healing,
-            psychosocial support, and emotional wellness take precedence.
-            We are evolving right now and there is so much to explore. 
-            From present weekly support groups to hopefully, starting 
-            physical respite centers gradually and much more. 
-        </p>
-        
-            
-            
-
-    </section>
-
-    <!-- FEATURED PHILOSOPHY BLOCK -->
-
-    <section class="philosophy-highlight">
-
-        <h2>A critical perspective on over-medicalisation</h2>
-
-        <p>
-            For too long, the dominant psychiatric paradigm has relied heavily
-            on medicalization, often prioritizing the chemical suppression of
-            symptoms over true human understanding.
-        </p>
-
-        <p>
-            While we respect individual choices and recognize that some find
-            medication helpful, we strongly advocate against systems that make
-            heavy pharmaceutical intervention the only valid path.
-        </p>
-
-        <p>
-            True support means offering real alternatives: talk therapies,
-            phenomenological exploration, lifestyle adaptations,
-            community healing, and environments where people feel safe enough
-            to process their realities without fear or coercion.
-        </p>
-
-    </section>
-
-    <!-- MISSION -->
-
-    <section class="mission-section">
-
-        <h2>Our mission</h2>
-
-        <p>
-            Schizophrenia Support Network exists to bridge the gap between
-            those living with complex mental states and the compassionate,
-            dignified support they truly need. Schizophrenia Support Network (SSN), 
-            a peer-led community built on collaboration, mutual support, and shared humanity.
-            At SSN, we believe that everyone has something valuable to contribute. Rather 
-            than working within rigid hierarchies, we come together as people with lived experience, 
-            family members, friends, and allies—learning from one another and supporting one 
-            another with dignity, compassion, and hope. Together, we can become catalysts for social change.
-            Schizophrenia affects approximately 24 million people worldwide (around 2 crore) and 
-            nearly 1 crore people in India. Yet many people continue to face stigma, isolation,
-            and significant gaps in care. Too often, individuals living with schizophrenia are
-            denied the dignity, understanding, and opportunities they deserve.
-            SSN is part of a movement to reimagine what support can look like. 
-            We believe that healing is not only found in hospitals or therapy rooms, but also in 
-            relationships, belonging, and community. While professional treatment 
-            remains essential, a caring community can complement clinical care by
-            fostering connection, agency, hope, and mutual support.
-        </p>
-
-        <ul class="mission-list">
-            <li>
-                Resources that demystify schizophrenia through lived experience
-                narratives and phenomenological understanding. 
-            </li>
-
-            <li>
-                Connections to counselors, holistic practitioners,
-                and peer supporters who honor autonomy and worldview.
-            </li>
-
-            <li>
-                Community spaces fostering solidarity, emotional validation,
-                and meaning-making.
-            </li>
-
-            <li>
-                Advocacy for approaches addressing emotional, relational,
-                and spiritual well-being beyond purely biological models.
-            </li>
-        </ul>
-
-    </section>
-
-    <!-- CORE PHILOSOPHIES -->
-
-    <section class="philosophy-section">
-
-        <div class="section-heading">
-
-            <h2>Core philosophies</h2>
-
-            <p>
-                These foundational beliefs guide every initiative,
-                resource, and interaction at Schizophrenia Support Network.
-            </p>
-
-        </div>
-
-        <div class="philosophy-grid">
-
-            <div class="philosophy-item">
-
-                <div class="philosophy-number">01</div>
-
-                <div class="philosophy-content">
-                    <h3>Inherent dignity</h3>
-
-                    <p>
-                        We honor the profound worth of every individual,
-                        emphasizing compassion and deep respect over
-                        clinical detachment or pathologization.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="philosophy-item">
-
-                <div class="philosophy-number">02</div>
-
-                <div class="philosophy-content">
-                    <h3>Phenomenological understanding</h3>
-
-                    <p>
-                        We center lived experience. Subjective realities
-                        are meaningful starting points for self-discovery
-                        and healing.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="philosophy-item">
-
-                <div class="philosophy-number">03</div>
-
-                <div class="philosophy-content">
-                    <h3>Holistic autonomy</h3>
-
-                    <p>
-                        We support pathways addressing emotional,
-                        psychosocial, relational, trauma informed and spiritual well-being.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="philosophy-item">
-
-                <div class="philosophy-number">04</div>
-
-                <div class="philosophy-content">
-                    <h3>Community healing</h3>
-
-                    <p>
-                        Healing often happens in connection.
-                        We cultivate spaces where people can find
-                        solidarity, safety, and mutual understanding.
-                    </p>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-</div>
-
-       
-    </main>
-
-    <footer>
-
-
-<div class="container">
-
-    <div class="footer-col">
-
-        <h4>Schizophrenia Support Network</h4>
-
-        <p>
-            Supporting dignity, hope, and holistic understanding
-            for people navigating schizophrenia and related experiences.
-        </p>
-
-        <div class="social-links">
-
-            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">
-                Instagram
-            </a>
-
-            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">
-                Facebook
-            </a>
-
-            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">
-                Reddit
-            </a>
-
-        </div>
-
+<!-- STATEMENT -->
+<section class="statement">
+    <div class="container">
+        <blockquote>Healing is not only found in hospitals or therapy rooms, but also in relationships, belonging, and community.</blockquote>
     </div>
+</section>
 
+<!-- VISION -->
+<section class="split">
+    <div class="container">
+        <div><span class="kicker">Our vision</span><h2>More than a diagnosis</h2></div>
+        <div>
+            <p>We envision a world where people living with schizophrenia are not defined, restricted, or silenced by a diagnosis, and where every person is recognised for their full humanity and their capacity to grow.</p>
+            <p>We are still evolving, and there is so much to explore: from our weekly support groups today to, we hope, physical respite centres in time.</p>
+        </div>
+    </div>
+</section>
+
+<!-- MEDICATION -->
+<section class="split alt">
+    <div class="container">
+        <div><span class="kicker">Our perspective</span><h2>Beyond over-medicalisation</h2></div>
+        <div>
+            <p>We respect individual choices and recognise that many people find medication helpful, and that professional treatment remains essential. What we question is a system in which heavy medication becomes the only valid path.</p>
+            <p>Real support means real alternatives alongside clinical care: talk therapies, phenomenological exploration, lifestyle changes, community, and spaces where people feel safe enough to make sense of their experiences without fear or coercion.</p>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT WE OFFER -->
+<section>
+    <div class="container">
+        <span class="kicker">What we offer</span>
+        <h2>Ways we can walk together</h2>
+        <div class="offer">
+            <a href="support-community.html"><h3>A weekly support group</h3><p>A space for solidarity, being heard, and making meaning together.</p><span class="more">Join the group →</span></a>
+            <a href="understanding.html"><h3>Understanding</h3><p>Lived experience stories, essays and reviews that make schizophrenia less frightening and more human.</p><span class="more">Explore resources →</span></a>
+            <a href="practitioners.html"><h3>Practitioners</h3><p>Counsellors and holistic practitioners who honour each person's autonomy and worldview.</p><span class="more">Find a practitioner →</span></a>
+            <div><h3>Advocacy</h3><p>Speaking up for care that attends to emotional, relational and spiritual well-being, not only biology.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- VALUES -->
+<section class="split alt">
+    <div class="container">
+        <div><span class="kicker">What guides us</span><h2>Our values</h2></div>
+        <ul class="values">
+            <li><b>01</b><h3>Inherent dignity</h3><p>Every person has worth. We lead with compassion and respect, not clinical detachment.</p></li>
+            <li><b>02</b><h3>Lived experience first</h3><p>Each person's inner world carries meaning, and is a starting point for understanding and healing.</p></li>
+            <li><b>03</b><h3>Whole-person care</h3><p>We support paths that are trauma-informed and attend to emotional, relational and spiritual well-being.</p></li>
+            <li><b>04</b><h3>Healing in connection</h3><p>We create spaces where people find safety, solidarity and mutual understanding.</p></li>
+        </ul>
+    </div>
+</section>
+
+<!-- OUR PEOPLE -->
+<section>
+    <div class="container">
+        <span class="kicker">Our people</span>
+        <h2>Who holds the space</h2>
+        <div class="person">
+            <img src="pankaj (2).jpg" alt="Pankaj Suneja">
+            <div>
+                <h3>Pankaj Suneja</h3>
+                <span class="role">Initiator and community catalyst</span>
+                <p>Pankaj facilitates our weekly support group, where we look at schizophrenia through a trauma-informed lens. He is a psychotherapist in private practice, working from a phenomenological perspective, with a deep interest in whole-person approaches to schizophrenia, trauma, meaning-making and holistic healing.</p>
+                <p>He has over 10 years of experience as a psychologist working with adolescents and young adults in schools and universities.</p>
+                <div class="links"><a href="https://www.pankajsuneja.com" target="_blank" rel="noopener">Private practice ↗</a><a href="https://www.linkedin.com/in/pankaj-suneja-0294796b/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing alt">
+    <div class="container">
+        <h2>You are welcome here</h2>
+        <p>Whether you live with schizophrenia, love someone who does, or simply want to understand, there is a place for you in this community.</p>
+        <div class="row">
+            <a class="btn" href="support-community.html">Join our weekly support group →</a>
+            <a class="btn btn-secondary" href="contact.html">Get in touch</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
     <div class="footer-col">
-
+        <h4>Schizophrenia Support Network</h4>
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
+        </div>
+    </div>
+    <div class="footer-col">
         <h4>Quick Links</h4>
-
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="understanding.html">Resources</a></li>
             <li><a href="practitioners.html">Practitioners</a></li>
             <li><a href="support-community.html">Community</a></li>
+            <li><a href="support-us.html">Support Us</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Contact</h4>
-
-        <p>
-            📧
-       <a href="mailto:support@schizophreniasupport.org.in">
-                support@schizophreniasupport.org.in
-            </a>
-        </p>
-
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
     </div>
-
 </div>
 <div class="visitor-counter">
-
-    <img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" />
-
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
 </div>
 <div class="footer-bottom">
-
-    <p>
-        © 2026 Schizophrenia Support Network.
-        All rights reserved.
-    </p>
-
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
 </div>
-
 </footer>
 
-    
+<script>
+{
+  // If the photo is missing, show initials instead
+  const img = document.querySelector('.person img');
+  const swap = () => { const d = document.createElement('div'); d.className = 'initials'; d.setAttribute('aria-hidden', 'true'); d.textContent = 'PS'; img.replaceWith(d); };
+  if (img.complete && img.naturalWidth === 0) swap(); else img.addEventListener('error', swap);
+}
+</script>
 </body>
 </html>
