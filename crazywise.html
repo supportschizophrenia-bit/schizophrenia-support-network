@@ -1,649 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Crazywise: Is There Wisdom in Madness? | Schizophrenia Support Network</title>
+<meta name="claude:search" content="Review page from a peer-led support community, in a calm minimal reading layout. A reflective review of a documentary on psychosis, trauma, spirituality and healing, with a small film info card at the top and a note at the end. Light warm white with navy headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak article (matches index.html). Self-contained; replaces styles.css on this page only. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.12;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.read{max-width:680px;margin:0 auto;padding:0 max(5vw,16px)}
 
-<link rel="stylesheet" href="styles.css">
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px;line-height:1.6}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 
+/* Article header */
+.article-header{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,40px)}
+.crumb{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:28px}
+.crumb:hover{text-decoration:underline}
+.article-tag{display:inline-block;font:600 14px Figtree,sans-serif;color:var(--coral);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.article-header h1{font-size:clamp(34px,5vw,52px);color:var(--navy);font-weight:700}
+.article-subtitle{font-size:clamp(19px,2.2vw,22px);line-height:1.45;color:var(--soft);margin:0 0 22px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--soft);margin:0}
+.byline b{color:var(--ink);font-weight:600}
+
+/* Body */
+.article-content{padding-block:clamp(20px,3vw,32px) clamp(40px,6vw,72px)}
+.article-content p{margin:0 0 1.2em}
+.article-content p.ask{font:500 clamp(21px,2.4vw,24px)/1.45 Outfit,sans-serif;color:var(--navy);margin:1.6em 0}
+.work-note{margin-top:2.4em;padding:24px 28px;border-radius:20px;background:var(--peach2)}
+.work-note span{display:block;font-size:14px;font-weight:600;color:var(--coral);margin-bottom:6px}
+.work-note p{margin:0;font-size:17px}
+.review-info{margin:0 0 2.2em;padding:22px 26px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.review-info span{display:block;font-size:14px;font-weight:600;color:var(--coral);margin-bottom:4px}
+.review-info h2{font-size:22px!important;margin:0 0 8px!important;color:var(--navy)}
+.review-info p{margin:0 0 12px!important;font-size:17px!important;color:var(--soft)}
+.review-info a{font-weight:600;color:var(--navy)}
+.stanza{margin:1.8em 0;padding:24px 28px;border-radius:20px;background:var(--peach2);font:500 19px/1.7 Outfit,sans-serif;color:var(--navy)}
+.stanza p{margin:0}
+.article-content p:last-child{margin-bottom:0}
+.end{display:block;width:40px;height:4px;border-radius:4px;background:var(--coral);margin:40px auto 0}
+
+/* Author + next */
+.author{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:28px}
+.author img,.author .initials{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--peach)}
+.author .initials{display:grid;place-items:center;color:var(--navy);font:700 28px Outfit,sans-serif}
+.author div{flex:1 1 260px}
+.author span{font-size:14px;font-weight:600;color:var(--coral)}
+.author h3{font-size:22px;color:var(--navy);margin:2px 0 6px}
+.author p{margin:0;font-size:16px;line-height:1.6;color:var(--soft)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-bottom:clamp(48px,7vw,88px)}
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font:600 16px Figtree,sans-serif;padding:13px 22px;border-radius:99px}
+.btn:hover{filter:brightness(1.1)}
+.btn-secondary{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px;line-height:1.6}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+</style>
 </head>
 
 <body>
 
-
 <!-- NAVBAR -->
-
 <nav class="navbar">
-
-<div class="container">
-
-<div class="logo">
-Schizophrenia Support Network
-</div>
-
-<ul class="nav-links">
-
-<li><a href="index.html">Home</a></li>
-
-<li><a href="about.html">About</a></li>
-
-<li><a href="understanding.html">Understanding Schizophrenia</a></li>
-
-<li><a href="practitioners.html">Practitioner Directory</a></li>
-
-<li><a href="support-community.html">Community</a></li>
-
-<li><a href="contact.html">Contact</a></li>
-
-</ul>
-
-</div>
-
+    <div class="container">
+        <div class="logo">Schizophrenia Support Network</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="understanding.html" aria-current="page">Understanding Schizophrenia</a></li>
+            <li><a href="practitioners.html">Practitioner Directory</a></li>
+            <li><a href="support-community.html">Community</a></li>
+            <li><a href="support-us.html">Support Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
 </nav>
-
-
-<!-- HEADER -->
-
-<header class="page-header">
-
-<div class="container narrow">
-
-<h1>
-Crazywise: Is There Wisdom in Madness?
-</h1>
-
-<p class="subtitle">
-
-                A reflection on psychosis, trauma, spirituality, healing,
-            disability, and finding one's own path.
-
-</p>
-
-<p class="author-line">
-
-By <strong>Pankaj Suneja</strong><br>
-
-Published on
-<time datetime="2026-09-18">18 September 2026</time>
-
-</p>
-
-</div>
-
-</header>
-
 
 <main>
 
-<section class="article-content">
+<!-- ARTICLE HEADER -->
+<header class="article-header">
+    <div class="read">
+        <a class="crumb" href="understanding.html#reviews">← All reviews</a><br>
+        <span class="article-tag">Documentary Review</span>
+        <h1>Crazywise: Is There Wisdom in Madness?</h1>
+        <p class="article-subtitle">A reflection on psychosis, trauma, spirituality, healing, disability, and finding one's own path.</p>
+        <p class="byline"><span>By <b>Pankaj Suneja</b></span><span>·</span><span>Published <time datetime="2026-09-18">18 September 2026</time></span><span>·</span><span id="mins"></span></p>
+    </div>
+</header>
 
-<div class="container narrow">
+<!-- ARTICLE TEXT -->
+<article class="read article-content" id="text">
 
+<aside class="review-info">
+    <span>Documentary Review</span>
+    <h2>Crazywise by Phil Borges</h2>
+    <p>Crazywise is a documentary by filmmaker and photographer Phil Borges that explores experiences of psychosis, spirituality, trauma, and alternative approaches to understanding extreme states.</p>
+    <a href="https://crazywisefilm.com/watch-the-film/" target="_blank" rel="noopener">Watch the documentary here →</a>
+</aside>
 
-<!-- REVIEW INFORMATION -->
+<p>Can we say that a person who is considered “crazy” can also be wise in certain traditions? A person who has suffered immense trauma in their life and, because of it, has become detached from reality or has become disabled—could they also be wise?</p>
 
-<div class="article-meta">
+<p>My sense is that they certainly can have gifts: a deeper sensitivity to life, creativity, spirituality, a feeling of oneness with all beings, and a greater capacity for moment-to-moment, “here and now” presence.</p>
 
-<strong>Documentary Review</strong>
+<p>These gifts, however, can perhaps only be nurtured when a person is grounded and is able to move through their trauma, painful struggles, and difficulties, and gradually grow through them.</p>
 
-<p>
-Crazywise by Phil Borges</p>
+<p>I find the intimacy and attunement with which Phil speaks to Adam is filled with warmth and affection. I feel that this relationship really impacts Adam, who seems able to develop a more open and respectful relationship with his father after the turmoil and detachment.</p>
 
-<p>
-    <p> Crazywise is a documentary by filmmaker and
-                photographer Phil Borges that explores experiences of
-                psychosis, spirituality, trauma, and alternative approaches to
-                understanding extreme states. </p>
+<p>Adam's journey is remarkable. He appears to have had a happy childhood, with no obvious issues, and then suddenly begins having panic attacks, hearing voices, feeling disturbed, and experiencing unusual beliefs that we call delusions. He is then put on psychiatric medication, which he experiences as overmedicating him and making him feel really numb and dead.</p>
 
-<a href="https://crazywisefilm.com/watch-the-film/"
-target="_blank">
-    
+<p>Then he stops believing that what he is experiencing is a disorder. Instead, he goes to Vipassana, where he feels really good and lighter, and he begins to continue with the practice.</p>
 
-Watch the documentary here →
+<p>Through this process, he realises that his parents sexually abused him, and he begins to distance himself from them. His traumatic memories resurface. Then, during one Vipassana course, he has another breakdown and is barred from entering the meditation programme.</p>
 
-</a>
+<p>I came away from this part of the documentary with the impression that Vipassana programmes can, in some circumstances, bypass severe trauma. It made me think about whether meditation can become a practice through which feelings are suppressed, numbed, or superficially calmed through a meditation technique. I think of my own experience with 10 day Buddhism retread in Dharakot that leftme in light and maniac state, but it was only for short while, and gradually it felt like a dissociated state.</p>
 
-</p>
+<p>If trauma opens up, there may not always be a holding space for what emerges. Instead, a person can experience retraumatisation through being abandoned, rejected, or not being allowed to remain part of the meditation community. The message can become: seek psychiatric help—we cannot help you.</p>
 
+<p>What kind of support—human, personal, or spiritual development—are these Vipassana programmes offering when they cannot see the whole person? When they cannot hold the whole person with their traumas, breakdowns, disabilities and painful experiences?</p>
+
+<p>This makes me question whether this kind of spiritual development can sometimes bypass the psychological and emotional realm of being human. It can reinforce a certain kind of positive psychology attitude in which a person is expected to move towards an idealised state of compassion, empathy, and kindness.</p>
+
+<p>A person can develop a persona of niceness and kindness, while underneath there may be deeper negative feelings, anger, grief, fear, or other difficult emotions that remain hidden.</p>
+
+<p>It does not necessarily try to work through the defences of the person that come in the way of the pain being seen. It does not meet the person where they are.</p>
+
+<p>So, for me, Vipassana may need to be combined with a psychological approach that can address the psychological and emotional needs of a person—perhaps relational psychoanalysis or Jungian-oriented depth psychotherapy.</p>
+
+<p>Or perhaps there needs to be any kind of holding and container space that can remain with breakdown and extreme states. A space that does not fear or distance itself from a person. A space that does not reject them, but allows them to be authentic.</p>
+
+<p>This is what Adam and ekhaya's narratives tell me: that both of them can, in some way, choose not to restrict themselves and instead seek a way of life that allows them to be themselves, without forcing anything upon them.</p>
+
+<div class="stanza">
+<p>If they are sick, it allows them to be sick.</p>
+<p>If they are having a breakdown, then it allows them to have a breakdown.</p>
+<p>If they are feeling hopeful, then it allows them to be hopeful.</p>
 </div>
 
+<p>There are a few moments when Adam is hopeful. One is when he comes back from a meditation experience and realises that he has somehow sorted something out. Another is when he shares his desire to learn to become a music therapist.</p>
 
-<!-- ARTICLE -->
+<p>There is something beautiful about the gifts he has to express himself through music and, slowly and gradually, to facilitate another person's deep feelings and learn how to hold them.</p>
 
-<article>
+<p>This made me think about how, often in psychosis or schizophrenia, there can be a fragile self. A person can struggle to feel collected and grounded. It is as if the soul has been punctured so heavily that it has deep holes in it and is hanging together by just a thread.</p>
 
+<p>And yet, within this vulnerable fragility, there can also be a particular sensitivity.</p>
 
-        <p>
-            Can we say that a person who is considered “crazy” can also be
-            wise in certain traditions? A person who has suffered immense
-            trauma in their life and, because of it, has become detached from
-            reality or has become disabled—could they also be wise?
-        </p>
+<p>A person may not be able to carry too much. They may not be able to hold a nine-to-five, full-time job, a marriage, or parenthood. The conventional, socially accepted way of life may simply not be possible for them.</p>
 
-        <p>
-            My sense is that they certainly can have gifts: a deeper
-            sensitivity to life, creativity, spirituality, a feeling of
-            oneness with all beings, and a greater capacity for
-            moment-to-moment, “here and now” presence.
-        
-            These gifts, however, can perhaps only be nurtured when a person
-            is grounded and is able to move through their trauma, painful
-            struggles, and difficulties, and gradually grow through them.
-        </p>
+<p class="ask">But perhaps there can be a different kind of life.</p>
 
-        <p>
-            I find the intimacy and attunement with which Phil speaks to Adam
-            is filled with warmth and affection. I feel that this
-            relationship really impacts Adam, who seems able to develop a more
-            open and respectful relationship with his father after the turmoil and detachment.
-             Adam's journey is remarkable. He appears to have had a happy
-            childhood, with no obvious issues, and then suddenly begins having
-            panic attacks, hearing voices, feeling disturbed, and experiencing
-            unusual beliefs that we call delusions. He is then put on
-            psychiatric medication, which he experiences as overmedicating him
-            and making him feel really numb and dead.
-            Then he stops believing that what he is experiencing is a disorder.
-            Instead, he goes to Vipassana, where he feels really good and
-            lighter, and he begins to continue with the practice.
-            Through this process, he realises that his parents sexually abused
-            him, and he begins to distance himself from them. His traumatic
-            memories resurface. Then, during one Vipassana course, he has
-            another breakdown and is barred from entering the meditation
-            programme.
-        </p>
+<p>A different route that a person can take in this life.</p>
 
-        <p>
-            I came away from this part of the documentary with the impression
-            that Vipassana programmes can, in some circumstances, bypass severe
-            trauma. It made me think about whether meditation can become a
-            practice through which feelings are suppressed, numbed, or
-            superficially calmed through a meditation technique. I think of my own experience with 10 day Buddhism retread in Dharakot that leftme in light and maniac state,
-          but it was only for short while, and gradually it felt like a dissociated state.
-        </p>
+<p>Does our society allow for spaces or communities where people with disabilities can live in the way they are, with their fragility? Something like what R. D. Laing developed and built at Kingsley Hall, where people could live with their disability and be respected for who they are, with affection and kindness.</p>
 
-        <p>
-            If trauma opens up, there may not always be a holding space for
-            what emerges. Instead, a person can experience retraumatisation
-            through being abandoned, rejected, or not being allowed to remain
-            part of the meditation community. The message can become: seek
-            psychiatric help—we cannot help you.
-            What kind of support—human, personal, or spiritual development—
-            are these Vipassana programmes offering when they cannot see the
-            whole person? When they cannot hold the whole person with their
-            traumas, breakdowns, disabilities and painful experiences?
-        
-            This makes me question whether this kind of spiritual development
-            can sometimes bypass the psychological and emotional realm of
-            being human. It can reinforce a certain kind of positive
-            psychology attitude in which a person is expected to move towards
-            an idealised state of compassion, empathy, and kindness.
-        </p>
+<p>I am sure there are not many spaces where a person going through breakdowns and the resurfacing of painful traumatic experiences can truly be themselves as they are.</p>
 
-        <p>
-            A person can develop a persona of niceness and kindness, while
-            underneath there may be deeper negative feelings, anger, grief,
-            fear, or other difficult emotions that remain hidden.
-        
-            It does not necessarily try to work through the defences of the
-            person that come in the way of the pain being seen. It does not
-            meet the person where they are.
-        
-            So, for me, Vipassana may need to be combined with a psychological
-            approach that can address the psychological and emotional needs of
-            a person—perhaps relational psychoanalysis or Jungian-oriented depth
-            psychotherapy.
-         Or perhaps there needs to be any kind of holding and container
-            space that can remain with breakdown and extreme states. A space
-            that does not fear or distance itself from a person. A space that
-            does not reject them, but allows them to be authentic.
-        </p>
+<p>Adam finds something like this in a community with friends, including sharing a room with his schoolmate.</p>
 
-        <p>
-            This is what Adam and ekhaya's narratives tell me: that both of them
-            can, in some way, choose not to restrict themselves and instead
-            seek a way of life that allows them to be themselves, without
-            forcing anything upon them.
-        </p>
+<p>ekhaya finds this community within her shamanic tradition, which gives her a new identity: an identity of a wise person, a person with gifts that bring hope, respect, and connection.</p>
 
-        <p>
-            If they are sick, it allows them to be sick.
-        
-            If they are having a breakdown, then it allows them to have a
-            breakdown.
-       
-            If they are feeling hopeful, then it allows them to be hopeful.
-            There are a few moments when Adam is hopeful. One is when he comes
-            back from a meditation experience and realises that he has somehow
-            sorted something out. Another is when he shares his desire to
-            learn to become a music therapist.
-        
-            There is something beautiful about the gifts he has to express
-            himself through music and, slowly and gradually, to facilitate
-            another person's deep feelings and learn how to hold them.
-        
-            This made me think about how, often in psychosis or schizophrenia,
-            there can be a fragile self. A person can struggle to feel
-            collected and grounded. It is as if the soul has been punctured so
-            heavily that it has deep holes in it and is hanging together by
-            just a thread.
-    
-            And yet, within this vulnerable fragility, there can also be a
-            particular sensitivity.
-        </p>
+<div class="stanza">
+<p>Someone who has something to offer the world.</p>
+<p>Someone who can contribute to the world.</p>
+<p>Someone who is not a waste or a useless piece of shit to be discarded and thrown away.</p>
+</div>
 
-        <p>
-            A person may not be able to carry too much. They may not be able to
-            hold a nine-to-five, full-time job, a marriage, or parenthood. The
-            conventional, socially accepted way of life may simply not be
-            possible for them.
-       
-            But perhaps there can be a different kind of life.
-      
-            A different route that a person can take in this life.
-        
-            Does our society allow for spaces or communities where people with
-            disabilities can live in the way they are, with their fragility?
-            Something like what R. D. Laing developed and built at Kingsley
-            Hall, where people could live with their disability and be
-            respected for who they are, with affection and kindness.
-        
-            I am sure there are not many spaces where a person going through
-            breakdowns and the resurfacing of painful traumatic experiences can
-            truly be themselves as they are.
-        </p>
+<p>This is such a different identity from the one that can sometimes be given to a person through psychiatric systems.</p>
 
-        <p>
-            Adam finds something like this in a community with friends,
-            including sharing a room with his schoolmate.
-        
-            ekhaya finds this community within her shamanic tradition, which
-            gives her a new identity: an identity of a wise person, a person
-            with gifts that bring hope, respect, and connection.
-      
-            Someone who has something to offer the world.
-       
-            Someone who can contribute to the world.
-       
-            Someone who is not a waste or a useless piece of shit to be
-            discarded and thrown away.
-        
-            This is such a different identity from the one that can sometimes
-            be given to a person through psychiatric systems.
-        </p>
+<p>The psychiatric system does not always give hope when it objectively and with detachment announces that you have a mental illness and then tries to find a way to fix you, sometimes through overmedication. It can create more fear and despair than respect, autonomy, and choice.</p>
 
-        <p>
-            The psychiatric system does not always give hope when it
-            objectively and with detachment announces that you have a mental
-            illness and then tries to find a way to fix you, sometimes through
-            overmedication.
-                   It can create more fear and despair than respect, autonomy, and
-            choice.
-       
-            So the question becomes:
-            <strong>How can people with disabilities live their lives?</strong>
-        
-            Of course, there is scope for healing.
-       
-     
-            But to what extent can a person really heal?
-        
-            Can they undo their disability?
-        
-            Is it possible?
-        
-            Can one undo a pathological structure of personality that has been
-            built because of traumatic past experiences? Can it break? And
-            then can a person slowly move into the here and now, find
-            themselves again, feel as if they have been born again, and build a
-            new life?
-        </p>
+<p>So the question becomes:</p>
 
-        <p>
-            Gandhiji wrote about his life through books that were published by
-            Navjivan Trust. <em>Navjivan</em> means “new life.” I find something
-            meaningful in this idea of entering into a new life.
-       
-            It is our journey to enter into this new life.
-     
-            I believe that the writings Gandhiji shared were written with the
-            hope that they could guide us towards seeing life with newness,
-            moving away from our conditioning and our old ways of seeing life.
-        </p>
+<p class="ask">How can people with disabilities live their lives?</p>
 
-        <p>
-            In a recent podcast conversation that I had with Sripriya Chari, a
-            clinical psychologist who works with people with psychosis, she
-            shared a technique of bringing clients back to the here and now
-            from the alternate reality in which they live.
-      
-            This can be an alternate reality of hearing voices and experiencing
-            other kinds of hallucinations, feeling paranoid, and experiencing
-            delusions—for example, believing that somebody is going to kill
-            them in the present.
-       
-            At one point in a person's life, all of this may have been a
-            reality.
-       
-            It was truth.
-        
-            Somebody was actually coming to kill them.
-        
-            But this dynamic can sometimes outlive what it was originally meant
-            to respond to.
-      
-            Sometimes the impressions that an experience leaves on us can be
-            incredibly deep and long-lasting. The painful experience has
-            stopped taking place, but its effect is still continuing.
-       
-            The danger is no longer there, but something inside the person is
-            still living as though it is.
-        
-            Upon knowing this, all of us have a choice about whether to continue
-            living like this or to leave it behind and let go of the delusion.
-        </p>
+<p>Of course, there is scope for healing.</p>
 
-        <p>
-            Bret Femini writes in his book <em>Psychosis and Extreme States</em>
-            about this choice—whether to let go of the delusion or not. Letting
-            go of it can enable a person to live more freely and deeply, with
-            greater authenticity and choice.
-       
-            And perhaps this is also where the question of healing becomes more
-            complicated.
-        </p>
+<div class="stanza">
+<p>But to what extent can a person really heal?</p>
+<p>Can they undo their disability?</p>
+<p>Is it possible?</p>
+</div>
 
-        <p>
-            Healing does not necessarily mean that everything that has happened
-            to a person disappears. It may mean that the person develops a
-            different relationship with what happened to them.
-       
-            Perhaps the traumatic experience remains part of their history,
-            but it does not have to determine every aspect of their present.
-       
-            Perhaps a person can slowly come back to the here and now.
-      
-            Perhaps they can find a way of living that is not based entirely
-            on the expectations of what a “normal” life should look like.
-       
-            Perhaps they can find another way.
-       
-            I am thankful to Phil Borges for this documentary and for how he
-            opens up a conversation about looking at more possibilities than
-            psychiatric treatment alone.
-       
-            It is a search, and also a journey, of these two characters who are
-            finding hope, value, and respect, and believing in their capacity
-            to contribute to the world.
-        
-            They are not nobody.
-        
-            They are somebody who can live a life with dignity.
-        
-            It is a search for that.
-        
-            It is about choice.
-        
-            It is about finding one's own path.
-        
-            Whether that path is successful or unsuccessful, it does not
-            necessarily lend itself to judgement.
-        </p>
+<p>Can one undo a pathological structure of personality that has been built because of traumatic past experiences? Can it break? And then can a person slowly move into the here and now, find themselves again, feel as if they have been born again, and build a new life?</p>
 
-        <p>
-            The documentary does not simply say that “crazy people are wise.”
-            Rather, it presents this as a hypothesis that is open to
-            exploration.
-        
-            And I think this is important.
-       
-            The hypothesis that madness can contain wisdom can create hope and
-            open up a meaning-making process. A person in the midst of
-            disability and suffering, without denying their difficulties, can
-            discover that they can still care deeply for people, create,
-            contribute, and have something meaningful to offer the world.
-        </p>
+<p>Gandhiji wrote about his life through books that were published by Navjivan Trust. <em>Navjivan</em> means “new life.” I find something meaningful in this idea of entering into a new life.</p>
 
-        <p>
-            At the same time, such a hypothesis can also lead to denial and
-            further dissociation.
-       
-            If we romanticise madness and assume that every psychotic
-            experience is automatically a form of spiritual wisdom, we may
-            fail to see the suffering, trauma, disability, and need for
-            support that can accompany it.
-        </p>
+<p>It is our journey to enter into this new life.</p>
 
-        <p>
-            So perhaps the question is not simply whether crazy people are
-            wise.
-       
-            Perhaps the more important question is whether we can create spaces
-            in which a person does not have to choose between being “sick” and
-            being “wise.”
-       
-            Can they be both vulnerable and gifted?
-        
-            Can they be disabled and still have something to contribute?
-       
-            Can they experience breakdown and still be treated with dignity?
-       
-            Can they be in pain and still have a meaningful life?
-        
-            For me, this is what <em>Crazywise</em> opens up.
-       
-            It explores possibilities without necessarily requiring us to
-            arrive at a single answer. It asks us to look beyond the
-            conventional categories of illness and wellness and to consider
-            the human being as a whole—with their trauma, breakdowns,
-            spirituality, creativity, relationships, disability, sensitivity,
-            and capacity for growth.
-        </p>
+<p>I believe that the writings Gandhiji shared were written with the hope that they could guide us towards seeing life with newness, moving away from our conditioning and our old ways of seeing life.</p>
 
-        <p>
-            What I value most is that it brings the values of
-            <strong>respect, choice, dignity, autonomy, and hope</strong>
-            into the conversation.
-       
-            Perhaps a person does not need to become completely “normal” in
-            order to have a life worth living.
-       
-            Perhaps healing can also mean finding a way of living that is
-            one's own.
-        
-            And perhaps, sometimes, what society calls “crazy” may contain
-            something that deserves to be listened to.
-        
-            Not necessarily because every experience of madness is wise.
-        
-            But because there may be wisdom worth discovering within a
-            person's struggle, suffering, survival, creativity, spirituality,
-            and search for a new life.
-        </p>
+<p>In a recent podcast conversation that I had with Sripriya Chari, a clinical psychologist who works with people with psychosis, she shared a technique of bringing clients back to the here and now from the alternate reality in which they live.</p>
 
+<p>This can be an alternate reality of hearing voices and experiencing other kinds of hallucinations, feeling paranoid, and experiencing delusions—for example, believing that somebody is going to kill them in the present.</p>
 
+<div class="stanza">
+<p>At one point in a person's life, all of this may have been a reality.</p>
+<p>It was truth.</p>
+<p>Somebody was actually coming to kill them.</p>
+</div>
 
+<p>But this dynamic can sometimes outlive what it was originally meant to respond to.</p>
+
+<p>Sometimes the impressions that an experience leaves on us can be incredibly deep and long-lasting. The painful experience has stopped taking place, but its effect is still continuing.</p>
+
+<p class="ask">The danger is no longer there, but something inside the person is still living as though it is.</p>
+
+<p>Upon knowing this, all of us have a choice about whether to continue living like this or to leave it behind and let go of the delusion.</p>
+
+<p>Bret Femini writes in his book <em>Psychosis and Extreme States</em> about this choice—whether to let go of the delusion or not. Letting go of it can enable a person to live more freely and deeply, with greater authenticity and choice.</p>
+
+<p>And perhaps this is also where the question of healing becomes more complicated.</p>
+
+<p>Healing does not necessarily mean that everything that has happened to a person disappears. It may mean that the person develops a different relationship with what happened to them.</p>
+
+<div class="stanza">
+<p>Perhaps the traumatic experience remains part of their history, but it does not have to determine every aspect of their present.</p>
+<p>Perhaps a person can slowly come back to the here and now.</p>
+<p>Perhaps they can find a way of living that is not based entirely on the expectations of what a “normal” life should look like.</p>
+<p>Perhaps they can find another way.</p>
+</div>
+
+<p>I am thankful to Phil Borges for this documentary and for how he opens up a conversation about looking at more possibilities than psychiatric treatment alone.</p>
+
+<p>It is a search, and also a journey, of these two characters who are finding hope, value, and respect, and believing in their capacity to contribute to the world.</p>
+
+<div class="stanza">
+<p>They are not nobody.</p>
+<p>They are somebody who can live a life with dignity.</p>
+<p>It is a search for that.</p>
+<p>It is about choice.</p>
+<p>It is about finding one's own path.</p>
+</div>
+
+<p>Whether that path is successful or unsuccessful, it does not necessarily lend itself to judgement.</p>
+
+<p>The documentary does not simply say that “crazy people are wise.” Rather, it presents this as a hypothesis that is open to exploration.</p>
+
+<p>And I think this is important.</p>
+
+<p>The hypothesis that madness can contain wisdom can create hope and open up a meaning-making process. A person in the midst of disability and suffering, without denying their difficulties, can discover that they can still care deeply for people, create, contribute, and have something meaningful to offer the world.</p>
+
+<p>At the same time, such a hypothesis can also lead to denial and further dissociation.</p>
+
+<p>If we romanticise madness and assume that every psychotic experience is automatically a form of spiritual wisdom, we may fail to see the suffering, trauma, disability, and need for support that can accompany it.</p>
+
+<p>So perhaps the question is not simply whether crazy people are wise.</p>
+
+<p>Perhaps the more important question is whether we can create spaces in which a person does not have to choose between being “sick” and being “wise.”</p>
+
+<div class="stanza">
+<p>Can they be both vulnerable and gifted?</p>
+<p>Can they be disabled and still have something to contribute?</p>
+<p>Can they experience breakdown and still be treated with dignity?</p>
+<p>Can they be in pain and still have a meaningful life?</p>
+</div>
+
+<p>For me, this is what <em>Crazywise</em> opens up.</p>
+
+<p>It explores possibilities without necessarily requiring us to arrive at a single answer. It asks us to look beyond the conventional categories of illness and wellness and to consider the human being as a whole—with their trauma, breakdowns, spirituality, creativity, relationships, disability, sensitivity, and capacity for growth.</p>
+
+<p>What I value most is that it brings the values of <strong>respect, choice, dignity, autonomy, and hope</strong> into the conversation.</p>
+
+<p>Perhaps a person does not need to become completely “normal” in order to have a life worth living.</p>
+
+<p>Perhaps healing can also mean finding a way of living that is one's own.</p>
+
+<p>And perhaps, sometimes, what society calls “crazy” may contain something that deserves to be listened to.</p>
+
+<p>Not necessarily because every experience of madness is wise.</p>
+
+<p>But because there may be wisdom worth discovering within a person's struggle, suffering, survival, creativity, spirituality, and search for a new life.</p>
+
+<aside class="work-note">
+    <span>About this review</span>
+    <p>This is a personal reflection on a documentary. It reflects what stood out to the author while listening to the conversation and how it connected with questions about schizophrenia, psychosis, extreme states, and human experience.</p>
+</aside>
+
+<span class="end" aria-hidden="true"></span>
 </article>
 
-
-<!-- CLOSING NOTE -->
-
-<div class="reflection-note">
-
-<h3>
-About this review
-</h3>
-
-<p>
-
-This is a personal reflection on a documentary. It reflects what stood out to the author while
-listening to the conversation and how it connected with questions
-about schizophrenia, psychosis, extreme states, and human experience.
-
-</p>
-
-</div>
-
-
-<!-- BACK -->
-
-<p style="text-align:center; margin-top:40px;">
-
-<a href="reviews.html" class="btn">
-
-← Back to Reviews
-
-</a>
-
-</p>
-
-
-</div>
-
+<!-- NEXT -->
+<section class="read">
+    <div class="next">
+        <a href="understanding.html#reviews" class="btn btn-secondary">← Back to Reviews</a>
+        <a href="support-community.html" class="btn">Join our weekly support group →</a>
+    </div>
 </section>
 
 </main>
 
-
 <!-- FOOTER -->
-
 <footer>
-
-
 <div class="container">
-
-
-<div class="footer-col">
-
-<h4>
-Schizophrenia Support Network
-</h4>
-
-<p>
-Supporting dignity, hope, and holistic understanding
-for people navigating schizophrenia and related experiences.
-</p>
-
-
-<div class="social-links">
-
-<a href="https://www.instagram.com/schizo.phreniasupport/"
-target="_blank">
-
-Instagram
-
-</a>
-
-<a href="https://www.facebook.com/groups/1286272952478708"
-target="_blank">
-
-Facebook
-
-</a>
-
-<a href="https://www.reddit.com/r/Schizophrenia_support/"
-target="_blank">
-
-Reddit
-
-</a>
-
+    <div class="footer-col">
+        <h4>Schizophrenia Support Network</h4>
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
+        </div>
+    </div>
+    <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="understanding.html">Resources</a></li>
+            <li><a href="practitioners.html">Practitioners</a></li>
+            <li><a href="support-community.html">Community</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+    <div class="footer-col">
+        <h4>Contact</h4>
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
+    </div>
 </div>
-
-</div>
-
-
-<div class="footer-col">
-
-<h4>
-Quick Links
-</h4>
-
-<ul>
-
-<li>
-<a href="index.html">Home</a>
-</li>
-
-<li>
-<a href="about.html">About</a>
-</li>
-
-<li>
-<a href="understanding.html">Resources</a>
-</li>
-
-<li>
-<a href="practitioners.html">Practitioners</a>
-</li>
-
-<li>
-<a href="support-community.html">Community</a>
-</li>
-
-<li>
-<a href="contact.html">Contact</a>
-</li>
-
-</ul>
-
-</div>
-
-
-<div class="footer-col">
-
-<h4>
-Contact
-</h4>
-
-<p>
-
-📧
-<a href="mailto:support@schizophreniasupport.org.in">
-
-support@schizophreniasupport.org.in
-
-</a>
-
-</p>
-
-</div>
-
-
-</div>
-
-
-<!-- VISITOR COUNTER -->
-
 <div class="visitor-counter">
-
-<img
-src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759"
->
-
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
 </div>
-
-
-<!-- FOOTER BOTTOM -->
-
 <div class="footer-bottom">
-
-<p>
-
-© 2026 Schizophrenia Support Network.
-All rights reserved.
-
-</p>
-
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
 </div>
-
-
 </footer>
 
+<script>
+{
+  // Reading time, worked out from the article text
+  const words = document.getElementById('text').textContent.trim().split(/\s+/).length;
+  document.getElementById('mins').textContent = Math.max(1, Math.round(words / 200)) + ' min read';
 
+}
+</script>
 </body>
-
 </html>

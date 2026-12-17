@@ -1,445 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Physics, Dreaming and Extreme States: Arnold Mindell | Schizophrenia Support Network</title>
+<meta name="claude:search" content="Review page from a peer-led support community, in a calm minimal reading layout. A reflective review of a podcast episode on Process Work, dreaming and extreme states, with a small podcast info card at the top and a note at the end. Light warm white with navy headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak article (matches index.html). Self-contained; replaces styles.css on this page only. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.12;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.read{max-width:680px;margin:0 auto;padding:0 max(5vw,16px)}
 
-<link rel="stylesheet" href="styles.css">
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px;line-height:1.6}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 
+/* Article header */
+.article-header{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,40px)}
+.crumb{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:28px}
+.crumb:hover{text-decoration:underline}
+.article-tag{display:inline-block;font:600 14px Figtree,sans-serif;color:var(--coral);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.article-header h1{font-size:clamp(34px,5vw,52px);color:var(--navy);font-weight:700}
+.article-subtitle{font-size:clamp(19px,2.2vw,22px);line-height:1.45;color:var(--soft);margin:0 0 22px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--soft);margin:0}
+.byline b{color:var(--ink);font-weight:600}
+
+/* Body */
+.article-content{padding-block:clamp(20px,3vw,32px) clamp(40px,6vw,72px)}
+.article-content p{margin:0 0 1.2em}
+.article-content p.ask{font:500 clamp(21px,2.4vw,24px)/1.45 Outfit,sans-serif;color:var(--navy);margin:1.6em 0}
+.work-note{margin-top:2.4em;padding:24px 28px;border-radius:20px;background:var(--peach2)}
+.work-note span{display:block;font-size:14px;font-weight:600;color:var(--coral);margin-bottom:6px}
+.work-note p{margin:0;font-size:17px}
+.review-info{margin:0 0 2.2em;padding:22px 26px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.review-info span{display:block;font-size:14px;font-weight:600;color:var(--coral);margin-bottom:4px}
+.review-info h2{font-size:22px!important;margin:0 0 8px!important;color:var(--navy)}
+.review-info p{margin:0 0 12px!important;font-size:17px!important;color:var(--soft)}
+.review-info a{font-weight:600;color:var(--navy)}
+.stanza{margin:1.8em 0;padding:24px 28px;border-radius:20px;background:var(--peach2);font:500 19px/1.7 Outfit,sans-serif;color:var(--navy)}
+.stanza p{margin:0}
+.article-content p:last-child{margin-bottom:0}
+.end{display:block;width:40px;height:4px;border-radius:4px;background:var(--coral);margin:40px auto 0}
+
+/* Author + next */
+.author{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:28px}
+.author img,.author .initials{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--peach)}
+.author .initials{display:grid;place-items:center;color:var(--navy);font:700 28px Outfit,sans-serif}
+.author div{flex:1 1 260px}
+.author span{font-size:14px;font-weight:600;color:var(--coral)}
+.author h3{font-size:22px;color:var(--navy);margin:2px 0 6px}
+.author p{margin:0;font-size:16px;line-height:1.6;color:var(--soft)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-bottom:clamp(48px,7vw,88px)}
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font:600 16px Figtree,sans-serif;padding:13px 22px;border-radius:99px}
+.btn:hover{filter:brightness(1.1)}
+.btn-secondary{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px;line-height:1.6}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+</style>
 </head>
 
 <body>
 
-
 <!-- NAVBAR -->
-
 <nav class="navbar">
-
-<div class="container">
-
-<div class="logo">
-Schizophrenia Support Network
-</div>
-
-<ul class="nav-links">
-
-<li><a href="index.html">Home</a></li>
-
-<li><a href="about.html">About</a></li>
-
-<li><a href="understanding.html">Understanding Schizophrenia</a></li>
-
-<li><a href="practitioners.html">Practitioner Directory</a></li>
-
-<li><a href="support-community.html">Community</a></li>
-
-<li><a href="contact.html">Contact</a></li>
-
-</ul>
-
-</div>
-
+    <div class="container">
+        <div class="logo">Schizophrenia Support Network</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="understanding.html" aria-current="page">Understanding Schizophrenia</a></li>
+            <li><a href="practitioners.html">Practitioner Directory</a></li>
+            <li><a href="support-community.html">Community</a></li>
+            <li><a href="support-us.html">Support Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
 </nav>
-
-
-<!-- HEADER -->
-
-<header class="page-header">
-
-<div class="container narrow">
-
-<h1>
-Physics, Dreaming and Extreme States:
-Arnold Mindell
-</h1>
-
-<p class="subtitle">
-A personal reflection on Process Work, dreaming reality,
-and meeting extreme states.
-</p>
-
-<p class="author-line">
-
-By <strong>Pankaj Suneja</strong><br>
-
-Published on
-<time datetime="2026-08-10">10 August 2026</time>
-
-</p>
-
-</div>
-
-</header>
-
 
 <main>
 
-<section class="article-content">
+<!-- ARTICLE HEADER -->
+<header class="article-header">
+    <div class="read">
+        <a class="crumb" href="understanding.html#reviews">← All reviews</a><br>
+        <span class="article-tag">Podcast Review</span>
+        <h1>Physics, Dreaming and Extreme States: Arnold Mindell</h1>
+        <p class="article-subtitle">A personal reflection on Process Work, dreaming reality, and meeting extreme states.</p>
+        <p class="byline"><span>By <b>Pankaj Suneja</b></span><span>·</span><span>Published <time datetime="2026-08-10">10 August 2026</time></span><span>·</span><span id="mins"></span></p>
+    </div>
+</header>
 
-<div class="container narrow">
+<!-- ARTICLE TEXT -->
+<article class="read article-content" id="text">
 
+<aside class="review-info">
+    <span>Podcast Review</span>
+    <h2>Madness Radio with Will Hall and Arnold Mindell.</h2>
+    <a href="https://www.madnessradio.net/madness-radio-physics-dreaming-and-extreme-states-arnold-mindell/" target="_blank" rel="noopener">Listen to the original podcast →</a>
+</aside>
 
-<!-- REVIEW INFORMATION -->
+<p>I just listened to the podcast on Madness Radio hosted by Will Hall, who invited Arnold Mindell. It was my first time listening to Arnold Mindell, and I found him to be a really fascinating and enlivening person who meets you with such excitement, openness, and wideness of life.</p>
 
-<div class="article-meta">
+<p>The podcast was about understanding his journey from physics to Jungian work, and eventually to developing Process Work.</p>
 
-<strong>Podcast Review</strong>
+<p>He was, from early on, fond of nature and interested in how things work in nature, and this led him deeply into physics. He soon realised that he was having lots of dreams and did not know how to make sense of them. He also became more interested in the scientist's mind—the mind of the observer—which was missing in the scientific objective world.</p>
 
-<p>
-Madness Radio with Will Hall and Arnold Mindell.
-</p>
+<p>He started going to Jungian analysts with his dreams and became more and more open about his dream life.</p>
 
-<p>
+<p>Later, he wanted to be not just an armchair dream therapist, but to work with people where they were, in movement and in different settings, including war areas and other difficult environments. This is how he started with Process Work.</p>
 
-<a href="https://www.madnessradio.net/madness-radio-physics-dreaming-and-extreme-states-arnold-mindell/"
-target="_blank">
+<p>What I found most interesting was the three layers of reality he works with. And how he sees that the question of what is reality is a central question in understanding human experience. This is where he makes sense of extreme states.</p>
 
-Listen to the original podcast →
+<p>There are three layers. The first layer is the consensus world—the practical and objective world that we actually see, hear, and feel. And then there is dreaming reality, where personal experience begins to come up and lots of extreme states are also expressed in this way.</p>
 
-</a>
+<p>For example, a person saying, "You oppress me," and then another person saying, "You oppress me." So who is the oppressor is actually in the dreaming reality and in the air.</p>
 
-</p>
+<p class="ask">Can we go deeper into it? Can we understand the emotional reality beneath this?</p>
 
-</div>
+<p>Both have a need to be really understood and valued, to be cared for, to love each other, to have needs and desires, to feel their pain, and to be themselves. So we can actually enter through the dreaming landscape and meet them where they are, and really connect deeply beneath the surface and understand where they are coming from.</p>
 
+<p>This can be a wonderful way to open up human subjectivity. It also gives a way to be with extreme states that are called schizophrenia, anxiety, bipolar, or psychosis.</p>
 
-<!-- ARTICLE -->
+<p>Where we actually listen to voices or tactile hallucinations, or so-called delusions or so-called paranoia, we don't just diagnose them or label them, but listen to them and meet people where they are. They are in dreaming reality, and through that we can go beneath and understand the emotional experience of a person and bring them to subjectivity from the realm of dreaming.</p>
 
-<article>
+<p>For example, someone might say, "I hear a monster coming to hurt me." And then we can dream with them together and see a monster coming to hurt them. How do they feel? Where is it coming from? What do they like to do when the monster is coming?</p>
 
+<p>Can we listen to them and be with them and slowly let the layers open up, slowly and slowly, instead of coming to so many conclusions about what a person is going through, and allowing it to unfold and become aware of it?</p>
 
-<p>
-I just listened to the podcast on Madness Radio hosted by Will Hall,
-who invited Arnold Mindell. It was my first time listening to Arnold
-Mindell, and I found him to be a really fascinating and enlivening
-person who meets you with such excitement, openness, and wideness of
-life.
-</p>
+<p>This is what I understand from what Process Work is. And I became deeply interested in how Process Work can be an amazing approach to working with people with schizophrenia, psychosis, bipolar disorder, and other severe mental health experiences.</p>
 
+<p>For example, Arnold mentions a patient in hospital who is lying down inside the bed, hidden, and she is scared. Arnold really sits with her where she is. And then slowly she opens up about a memory or childhood experience that can help him understand the inner life of the person.</p>
 
-<p>
-The podcast was about understanding his journey from physics to
-Jungian work, and eventually to developing Process Work.
-</p>
+<p>I wish I could meet or interview Arnold for our podcast and spend time with him. Knowing that he passed away makes me sad, but I feel honoured to really listen to and read the work he has done. I am grateful to Arnold's partner Amy Mindell who in her warmth and kindness shared about this podcast to nurture the interest in Arny's work in extreme states. I am grateful for this nourishment.</p>
 
+<p>I found Will Hall to be a deeply insightful and eloquent host, though I felt he was a bit detached at times. But he could articulate and understand Arnold really well.</p>
 
-<p>
-He was, from early on, fond of nature and interested in how things
-work in nature, and this led him deeply into physics. He soon realised
-that he was having lots of dreams and did not know how to make sense
-of them. He also became more interested in the scientist's mind—the
-mind of the observer—which was missing in the scientific objective
-world.
-</p>
+<p>In Arnold, I could feel a sense of charming personality in the manner he spoke and engaged. There was something enlivening about the way he approached human experience, and I found myself wanting to know more. I hope to read his book <em>City shadows</em> next.</p>
 
+<aside class="work-note">
+    <span>About this review</span>
+    <p>This is a personal reflection on a podcast episode. It reflects what stood out to the author while listening to the conversation and how it connected with questions about schizophrenia, psychosis, extreme states, and human experience.</p>
+</aside>
 
-<p>
-He started going to Jungian analysts with his dreams and became more
-and more open about his dream life.
-</p>
-
-
-<p>
-Later, he wanted to be not just an armchair dream therapist, but to
-work with people where they were, in movement and in different
-settings, including war areas and other difficult environments.
-This is how he started with Process Work.
-</p>
-
-
-<p>
-What I found most interesting was the three layers of reality he works
-with. And how he sees that the question of what is reality is a central
-question in understanding human experience. This is where he makes
-sense of extreme states.
-</p>
-
-
-<p>
-There are three layers. The first layer is the consensus world—the
-practical and objective world that we actually see, hear, and feel.
-And then there is dreaming reality, where personal experience begins
-to come up and lots of extreme states are also expressed in this way.
-</p>
-
-
-<p>
-For example, a person saying, "You oppress me," and then another
-person saying, "You oppress me." So who is the oppressor is actually
-in the dreaming reality and in the air.
-</p>
-
-
-<p>
-Can we go deeper into it? Can we understand the emotional reality
-beneath this?
-</p>
-
-
-<p>
-Both have a need to be really understood and valued, to be cared for,
-to love each other, to have needs and desires, to feel their pain, and
-to be themselves. So we can actually enter through the dreaming
-landscape and meet them where they are, and really connect deeply
-beneath the surface and understand where they are coming from.
-</p>
-
-
-<p>
-This can be a wonderful way to open up human subjectivity. It also
-gives a way to be with extreme states that are called schizophrenia,
-anxiety, bipolar, or psychosis.
-</p>
-
-
-<p>
-Where we actually listen to voices or tactile hallucinations, or
-so-called delusions or so-called paranoia, we don't just diagnose
-them or label them, but listen to them and meet people where they are.
-They are in dreaming reality, and through that we can go beneath and
-understand the emotional experience of a person and bring them to
-subjectivity from the realm of dreaming.
-</p>
-
-
-<p>
-For example, someone might say, "I hear a monster coming to hurt me."
-And then we can dream with them together and see a monster coming to
-hurt them. How do they feel? Where is it coming from? What do they
-like to do when the monster is coming?
-</p>
-
-
-<p>
-Can we listen to them and be with them and slowly let the layers open
-up, slowly and slowly, instead of coming to so many conclusions about
-what a person is going through, and allowing it to unfold and become
-aware of it?
-</p>
-
-
-<p>
-This is what I understand from what Process Work is. And I became
-deeply interested in how Process Work can be an amazing approach to
-working with people with schizophrenia, psychosis, bipolar disorder,
-and other severe mental health experiences.
-</p>
-
-
-<p>
-For example, Arnold mentions a patient in hospital who is lying down
-inside the bed, hidden, and she is scared. Arnold really sits with her
-where she is. And then slowly she opens up about a memory or
-childhood experience that can help him understand the inner life of
-the person.
-</p>
-
-
-<p>
-I wish I could meet or interview Arnold for our podcast and spend time
-with him. Knowing that he passed away makes me sad, but I feel
-honoured to really listen to and read the work he has done. I am grateful to Arnold's partner Amy Mindell who in her warmth and kindness shared about
-  this podcast to nurture the interest in Arny's work in extreme states. I am grateful for this nourishment. 
-</p>
-
-
-<p>
-I found Will Hall to be a deeply insightful and eloquent host, though
-I felt he was a bit detached at times. But he could articulate and
-understand Arnold really well.
-</p>
-
-
-<p>
-In Arnold, I could feel a sense of charming personality in the manner
-he spoke and engaged. There was something enlivening about the way
-he approached human experience, and I found myself wanting to know
-more. I hope to read his book City shadows next. 
-</p>
-
-
+<span class="end" aria-hidden="true"></span>
 </article>
 
-
-<!-- CLOSING NOTE -->
-
-<div class="reflection-note">
-
-<h3>
-About this review
-</h3>
-
-<p>
-
-This is a personal reflection on a podcast episode. It reflects what stood out to the author while
-listening to the conversation and how it connected with questions
-about schizophrenia, psychosis, extreme states, and human experience.
-
-</p>
-
-</div>
-
-
-<!-- BACK -->
-
-<p style="text-align:center; margin-top:40px;">
-
-<a href="reviews.html" class="btn">
-
-← Back to Reviews
-
-</a>
-
-</p>
-
-
-</div>
-
+<!-- NEXT -->
+<section class="read">
+    <div class="next">
+        <a href="understanding.html#reviews" class="btn btn-secondary">← Back to Reviews</a>
+        <a href="support-community.html" class="btn">Join our weekly support group →</a>
+    </div>
 </section>
 
 </main>
 
-
 <!-- FOOTER -->
-
 <footer>
-
-
 <div class="container">
-
-
-<div class="footer-col">
-
-<h4>
-Schizophrenia Support Network
-</h4>
-
-<p>
-Supporting dignity, hope, and holistic understanding
-for people navigating schizophrenia and related experiences.
-</p>
-
-
-<div class="social-links">
-
-<a href="https://www.instagram.com/schizo.phreniasupport/"
-target="_blank">
-
-Instagram
-
-</a>
-
-<a href="https://www.facebook.com/groups/1286272952478708"
-target="_blank">
-
-Facebook
-
-</a>
-
-<a href="https://www.reddit.com/r/Schizophrenia_support/"
-target="_blank">
-
-Reddit
-
-</a>
-
+    <div class="footer-col">
+        <h4>Schizophrenia Support Network</h4>
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
+        </div>
+    </div>
+    <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="understanding.html">Resources</a></li>
+            <li><a href="practitioners.html">Practitioners</a></li>
+            <li><a href="support-community.html">Community</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+    <div class="footer-col">
+        <h4>Contact</h4>
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
+    </div>
 </div>
-
-</div>
-
-
-<div class="footer-col">
-
-<h4>
-Quick Links
-</h4>
-
-<ul>
-
-<li>
-<a href="index.html">Home</a>
-</li>
-
-<li>
-<a href="about.html">About</a>
-</li>
-
-<li>
-<a href="understanding.html">Resources</a>
-</li>
-
-<li>
-<a href="practitioners.html">Practitioners</a>
-</li>
-
-<li>
-<a href="support-community.html">Community</a>
-</li>
-
-<li>
-<a href="contact.html">Contact</a>
-</li>
-
-</ul>
-
-</div>
-
-
-<div class="footer-col">
-
-<h4>
-Contact
-</h4>
-
-<p>
-
-📧
-<a href="mailto:support@schizophreniasupport.org.in">
-
-support@schizophreniasupport.org.in
-
-</a>
-
-</p>
-
-</div>
-
-
-</div>
-
-
-<!-- VISITOR COUNTER -->
-
 <div class="visitor-counter">
-
-<img
-src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759"
->
-
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
 </div>
-
-
-<!-- FOOTER BOTTOM -->
-
 <div class="footer-bottom">
-
-<p>
-
-© 2026 Schizophrenia Support Network.
-All rights reserved.
-
-</p>
-
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
 </div>
-
-
 </footer>
 
+<script>
+{
+  // Reading time, worked out from the article text
+  const words = document.getElementById('text').textContent.trim().split(/\s+/).length;
+  document.getElementById('mins').textContent = Math.max(1, Math.round(words / 200)) + ' min read';
 
+}
+</script>
 </body>
-
 </html>
