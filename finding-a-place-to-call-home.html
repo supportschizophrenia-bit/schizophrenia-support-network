@@ -1,230 +1,239 @@
-
-
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finding a Place to Call Home | Schizophrenia Support Network</title>
+<meta name="claude:search" content="Reflection page from a peer-led schizophrenia support group, in a calm minimal reading layout. A facilitator's reflection on one weekly meeting, with links to the previous and next meetings. Light warm white with navy headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak article (matches index.html). Self-contained; replaces styles.css on this page only. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.12;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.read{max-width:680px;margin:0 auto;padding:0 max(5vw,16px)}
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px;line-height:1.6}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 
-    <title> Finding a Place to Call Home </title> | Schizophrenia Support Network</title>
+/* Article header */
+.article-header{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,40px)}
+.crumb{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:28px}
+.crumb:hover{text-decoration:underline}
+.article-tag{display:inline-block;font:600 14px Figtree,sans-serif;color:var(--coral);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.article-header h1{font-size:clamp(34px,5vw,52px);color:var(--navy);font-weight:700}
+.article-subtitle{font-size:clamp(19px,2.2vw,22px);line-height:1.45;color:var(--soft);margin:0 0 22px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--soft);margin:0}
+.byline b{color:var(--ink);font-weight:600}
 
-    <link rel="stylesheet" href="styles.css">
+/* Body */
+.article-content{padding-block:clamp(20px,3vw,32px) clamp(40px,6vw,72px)}
+.article-content p{margin:0 0 1.2em}
+.article-content p.ask{font:500 clamp(21px,2.4vw,24px)/1.45 Outfit,sans-serif;color:var(--navy);margin:1.6em 0}
+.work-note{margin-top:2.4em;padding:24px 28px;border-radius:20px;background:var(--peach2)}
+.work-note span{display:block;font-size:14px;font-weight:600;color:var(--coral);margin-bottom:6px}
+.work-note p{margin:0;font-size:17px}
+.video{position:relative;aspect-ratio:16/9;margin:1.6em 0;border-radius:18px;overflow:hidden;background:var(--peach2)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.article-content ul,.article-content ol{padding-left:1.3em;margin:0 0 1.2em}
+.article-content li{margin-bottom:.4em}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;text-decoration:none;color:var(--navy)}
+.pager a:hover{border-color:var(--navy)}
+.pager small{display:block;color:var(--soft);font-size:14px}
+.pager b{font:600 17px/1.3 Outfit,sans-serif}
+.pager .nx{text-align:right;grid-column:2}
+@media(max-width:560px){.pager{grid-template-columns:1fr}.pager .nx{grid-column:auto}}
+.stanza{margin:1.8em 0;padding:24px 28px;border-radius:20px;background:var(--peach2);font:500 19px/1.7 Outfit,sans-serif;color:var(--navy)}
+.stanza p{margin:0}
+.article-content p:last-child{margin-bottom:0}
+.end{display:block;width:40px;height:4px;border-radius:4px;background:var(--coral);margin:40px auto 0}
 
+/* Author + next */
+.author{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:28px}
+.author img,.author .initials{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--peach)}
+.author .initials{display:grid;place-items:center;color:var(--navy);font:700 28px Outfit,sans-serif}
+.author div{flex:1 1 260px}
+.author span{font-size:14px;font-weight:600;color:var(--coral)}
+.author h3{font-size:22px;color:var(--navy);margin:2px 0 6px}
+.author p{margin:0;font-size:16px;line-height:1.6;color:var(--soft)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-bottom:clamp(48px,7vw,88px)}
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font:600 16px Figtree,sans-serif;padding:13px 22px;border-radius:99px}
+.btn:hover{filter:brightness(1.1)}
+.btn-secondary{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px;line-height:1.6}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+</style>
 </head>
 
 <body>
 
 <!-- NAVBAR -->
-
 <nav class="navbar">
-
     <div class="container">
-
-        <div class="logo">
-            Schizophrenia Support Network
-        </div>
-
+        <div class="logo">Schizophrenia Support Network</div>
         <ul class="nav-links">
-
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="understanding.html">Understanding Schizophrenia</a></li>
             <li><a href="practitioners.html">Practitioner Directory</a></li>
-            <li><a href="support-community.html">Community</a></li>
+            <li><a href="support-community.html" aria-current="page">Community</a></li>
+            <li><a href="support-us.html">Support Us</a></li>
             <li><a href="contact.html">Contact</a></li>
-
         </ul>
-
     </div>
-
 </nav>
 
 <main>
 
-    <!-- HERO -->
+<!-- ARTICLE HEADER -->
+<header class="article-header">
+    <div class="read">
+        <a class="crumb" href="support-community.html#reflections">← All reflections</a><br>
+        <span class="article-tag">Meeting 10 · Support group reflection</span>
+        <h1>Finding a Place to Call Home</h1>
+        <p class="article-subtitle">Reflection from the Tenth Schizophrenia Support Network Meeting</p>
+        <p class="byline"><span>1 August 2026</span><span>·</span><span id="mins"></span></p>
+    </div>
+</header>
 
-    <section class="page-header">
+<!-- ARTICLE TEXT -->
+<article class="read article-content" id="text">
 
-        <div class="container">
+<p>Our tenth support group meeting brought together seven of us from different parts of the world. It was one of our longest and most reflective conversations so far, moving through questions of identity, spirituality, love, belonging, and the longing to find a place that truly feels like home.</p>
 
-            <h1>Finding a Place to Call Home</h1>
+<p>The meeting began with one member sharing that they had experienced a difficult week. They described a frightening moment of feeling detached from their own body, almost as though they were watching themselves from outside. Having believed they had fully recovered, this experience shook their confidence and left them wondering whether they were slipping back into psychosis.</p>
 
-            <p>
-                Reflection from the Tenth Schizophrenia Support Network Meeting
-            </p>
+<p>As they spoke, I found myself wishing they had not gone through those moments alone. It reminded me why community matters—not because we always have answers, but because sometimes another person simply knowing what we are going through can make an unbearable experience feel a little less isolating.</p>
 
-            <p class="reflection-date-page">
-1 August 2026       </p>
+<p>Another member reflected on living symptom-free for several years. Rather than focusing on past experiences, they spoke about building a life through daily routines—sleep, food, water, work, and caring for their dog. Recovery, for them, had become less about searching for dramatic breakthroughs and more about returning, each day, to ordinary acts of living.</p>
 
-        </div>
+<p>This led naturally to a conversation about sleep.</p>
 
-    </section>
+<p>One participant shared how insomnia often became the beginning of everything unravelling. Nights were filled with thoughts that no longer felt private, as though everyone could somehow hear them. They described feeling pulled into a black hole—a powerful image of isolation and despair.</p>
 
-    <!-- REFLECTION -->
+<p>As we stayed with that image together, I wondered what it might be like not to run from that emptiness, but to gently approach it with another person beside us. Sometimes our first instinct is to close every door and keep others away. Yet perhaps healing also begins when we slowly allow someone to sit with us in those places we have always carried alone.</p>
 
-    <section class="reflection-content">
+<p>Throughout the meeting, we returned again and again to the question of identity.</p>
 
-        <div class="container narrow">
+<p>One member quietly asked, "Who am I?"</p>
 
-            <p>
-             Our tenth support group meeting brought together seven of us from different parts of the world. It was one of our longest and most reflective conversations so far, moving through questions of identity, spirituality, love, belonging, and the longing to find a place that truly feels like home.
+<p>They spoke about feeling as though there was no stable sense of self inside them. Other people's emotions, expectations, and personalities seemed to enter so easily that it became difficult to know where they ended and where they themselves began.</p>
 
-The meeting began with one member sharing that they had experienced a difficult week. They described a frightening moment of feeling detached from their own body, almost as though they were watching themselves from outside. Having believed they had fully recovered, this experience shook their confidence and left them wondering whether they were slipping back into psychosis.
+<p>Listening to this, I realised how often schizophrenia is described in terms of symptoms, while the deeper struggle—the search for one's own identity—is rarely spoken about.</p>
 
-As they spoke, I found myself wishing they had not gone through those moments alone. It reminded me why community matters—not because we always have answers, but because sometimes another person simply knowing what we are going through can make an unbearable experience feel a little less isolating.
+<p>Another participant reflected on childhood experiences of abuse and how, growing up, violence had become confused with love. If love has never been experienced safely, how do we learn what love truly is?</p>
 
-Another member reflected on living symptom-free for several years. Rather than focusing on past experiences, they spoke about building a life through daily routines—sleep, food, water, work, and caring for their dog. Recovery, for them, had become less about searching for dramatic breakthroughs and more about returning, each day, to ordinary acts of living.
+<p>That question stayed with me.</p>
 
-This led naturally to a conversation about sleep.
+<p>I found myself thinking of Erich Fromm's The Art of Loving, where he suggests that love is not simply a feeling but something we learn and practise throughout our lives. Perhaps many of us were never taught that language. Perhaps learning to love—and to receive love—is itself part of recovery.</p>
 
-One participant shared how insomnia often became the beginning of everything unravelling. Nights were filled with thoughts that no longer felt private, as though everyone could somehow hear them. They described feeling pulled into a black hole—a powerful image of isolation and despair.
+<p>The conversation gradually turned towards spirituality.</p>
 
-As we stayed with that image together, I wondered what it might be like not to run from that emptiness, but to gently approach it with another person beside us. Sometimes our first instinct is to close every door and keep others away. Yet perhaps healing also begins when we slowly allow someone to sit with us in those places we have always carried alone.
+<p>Several members spoke openly about spiritual experiences that had accompanied psychosis. Some described visions, others moments of profound connection, while another reflected on choosing "the stairs instead of the lift to heaven"—a deeply moving metaphor for choosing the slow, difficult work of living rather than escaping reality.</p>
 
-Throughout the meeting, we returned again and again to the question of identity.
+<p>What touched me most was not whether these experiences were interpreted as spiritual or psychological.</p>
 
-One member quietly asked, "Who am I?"
+<p>It was that everyone felt free to speak about them without fear of ridicule.</p>
 
-They spoke about feeling as though there was no stable sense of self inside them. Other people's emotions, expectations, and personalities seemed to enter so easily that it became difficult to know where they ended and where they themselves began.
+<p>One participant remarked that they had never experienced another schizophrenia support group where conversations about spirituality could unfold so naturally.</p>
 
-Listening to this, I realised how often schizophrenia is described in terms of symptoms, while the deeper struggle—the search for one's own identity—is rarely spoken about.
+<p>Perhaps healing requires spaces where every part of our experience can be explored with curiosity rather than immediately judged or explained away.</p>
 
-Another participant reflected on childhood experiences of abuse and how, growing up, violence had become confused with love. If love has never been experienced safely, how do we learn what love truly is?
+<p>Towards the end of the meeting, another theme quietly emerged.</p>
 
-That question stayed with me.
+<p>Many of us spoke about wanting to run away.</p>
 
-I found myself thinking of Erich Fromm's The Art of Loving, where he suggests that love is not simply a feeling but something we learn and practise throughout our lives. Perhaps many of us were never taught that language. Perhaps learning to love—and to receive love—is itself part of recovery.
+<p>To disappear into the mountains.</p>
 
-The conversation gradually turned towards spirituality.
+<p>To leave everything behind.</p>
 
-Several members spoke openly about spiritual experiences that had accompanied psychosis. Some described visions, others moments of profound connection, while another reflected on choosing "the stairs instead of the lift to heaven"—a deeply moving metaphor for choosing the slow, difficult work of living rather than escaping reality.
+<p>To find another world where we could finally rest.</p>
 
-What touched me most was not whether these experiences were interpreted as spiritual or psychological.
+<p>Others remembered finding that sense of home only in the companionship of a dog or another animal—relationships where love did not depend upon performance, diagnosis, or explanation.</p>
 
-It was that everyone felt free to speak about them without fear of ridicule.
+<p>As I listened, I realised that perhaps none of us truly wanted to escape life itself.</p>
 
-One participant remarked that they had never experienced another schizophrenia support group where conversations about spirituality could unfold so naturally.
+<p>We were searching for somewhere we could finally belong.</p>
 
-Perhaps healing requires spaces where every part of our experience can be explored with curiosity rather than immediately judged or explained away.
+<p>Somewhere we could be loved without pretending.</p>
 
-Towards the end of the meeting, another theme quietly emerged.
+<p>Somewhere we did not have to hide.</p>
 
-Many of us spoke about wanting to run away.
+<p>Leading this group has slowly changed something in me too.</p>
 
-To disappear into the mountains.
+<p>Therapy helped me understand myself, but community has helped me recognise myself in relationship with others. It has taught me to notice when something hurts, to value my own boundaries, and to discover that healing does not happen only inside the consulting room. It also happens when people gather, listen deeply, and remind one another that vulnerability does not have to be carried alone.</p>
 
-To leave everything behind.
+<p>As we closed the meeting, I found myself wondering whether this is what we have been building together all along.</p>
 
-To find another world where we could finally rest.
+<p>Not simply a support group.</p>
 
-Others remembered finding that sense of home only in the companionship of a dog or another animal—relationships where love did not depend upon performance, diagnosis, or explanation.
+<p>But a home.</p>
 
-As I listened, I realised that perhaps none of us truly wanted to escape life itself.
+<p>A place where people living with schizophrenia can arrive exactly as they are, carrying their fears, their voices, their grief, their spirituality, and their longing—and discover that there is still room for all of it.</p>
 
-We were searching for somewhere we could finally belong.
+<p>Perhaps belonging is not something we find.</p>
 
-Somewhere we could be loved without pretending.
+<p>Perhaps it is something we create together.</p>
 
-Somewhere we did not have to hide.
+<aside class="work-note">
+    <span>About these reflections</span>
+    <p>These reflections are written after each weekly Schizophrenia Support Network support group meeting. They are not transcripts, but thoughtful reflections on the themes that emerged during our conversations. Personal details have been removed or changed to protect confidentiality while preserving the humanity of what was shared.</p>
+</aside>
 
-Leading this group has slowly changed something in me too.
+<span class="end" aria-hidden="true"></span>
+</article>
 
-Therapy helped me understand myself, but community has helped me recognise myself in relationship with others. It has taught me to notice when something hurts, to value my own boundaries, and to discover that healing does not happen only inside the consulting room. It also happens when people gather, listen deeply, and remind one another that vulnerability does not have to be carried alone.
-
-As we closed the meeting, I found myself wondering whether this is what we have been building together all along.
-
-Not simply a support group.
-
-But a home.
-
-A place where people living with schizophrenia can arrive exactly as they are, carrying their fears, their voices, their grief, their spirituality, and their longing—and discover that there is still room for all of it.
-
-Perhaps belonging is not something we find.
-
-Perhaps it is something we create together.
-
-
-            </p>
-
-            <!-- Continue the full reflection here -->
-
-            <hr>
-
-            <div class="reflection-note">
-
-                <h3>About these reflections</h3>
-
-                <p>
-
-                    These reflections are written after each weekly
-                    Schizophrenia Support Network support group meeting.
-                    They are not transcripts, but thoughtful reflections
-                    on the themes that emerged during our conversations.
-                    Personal details have been removed or changed to
-                    protect confidentiality while preserving the humanity
-                    of what was shared.
-
-                </p>
-
-            </div>
-
-            <p style="text-align:center; margin-top:40px;">
-
-                <a href="support-community.html" class="btn">
-
-                    ← Back to Community
-
-                </a>
-
-            </p>
-
-        </div>
-
-    </section>
+<!-- MORE REFLECTIONS -->
+<section class="read">
+    <nav class="pager" aria-label="More reflections"><a href="finding-our-way-in-the-world.html"><small>← Meeting 9</small><b>Finding Our Way in the World</b></a><a class="nx" href="born-in-a-riot.html"><small>Meeting 11 →</small><b>Born in a Riot</b></a></nav>
+    <div class="next">
+        <a href="support-community.html#reflections" class="btn btn-secondary">← Back to Community</a>
+        <a href="support-community.html" class="btn">Join our weekly support group →</a>
+    </div>
+</section>
 
 </main>
 
 <!-- FOOTER -->
-
 <footer>
-
-
 <div class="container">
-
     <div class="footer-col">
-
         <h4>Schizophrenia Support Network</h4>
-
-        <p>
-            Supporting dignity, hope, and holistic understanding
-            for people navigating schizophrenia and related experiences.
-        </p>
-
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
         <div class="social-links">
-
-            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">
-                Instagram
-            </a>
-
-            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">
-                Facebook
-            </a>
-
-            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">
-                Reddit
-            </a>
-
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
         </div>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Quick Links</h4>
-
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -233,38 +242,27 @@ Perhaps it is something we create together.
             <li><a href="support-community.html">Community</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Contact</h4>
-
-        <p>
-            
-          <a href="mailto:support@schizophreniasupport.org.in">
-                support@schizophreniasupport.org.in
-            </a>
-        </p>
-
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
     </div>
-
 </div>
-    <div class="visitor-counter">
-<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" />
-        </div>
+<div class="visitor-counter">
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
+</div>
 <div class="footer-bottom">
-
-    <p>
-        © 2026 Schizophrenia Support Network.
-        All rights reserved.
-    </p>
-
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
 </div>
-
 </footer>
 
+<script>
+{
+  // Reading time, worked out from the article text
+  const words = document.getElementById('text').textContent.trim().split(/\s+/).length;
+  document.getElementById('mins').textContent = Math.max(1, Math.round(words / 200)) + ' min read';
 
+}
+</script>
 </body>
-
 </html>

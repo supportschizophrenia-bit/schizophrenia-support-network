@@ -1,194 +1,211 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Together in the Darkness | Schizophrenia Support Network</title>
+<meta name="claude:search" content="Reflection page from a peer-led schizophrenia support group, in a calm minimal reading layout. A facilitator's reflection on one weekly meeting, with links to the previous and next meetings. Light warm white with navy headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak article (matches index.html). Self-contained; replaces styles.css on this page only. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.12;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.read{max-width:680px;margin:0 auto;padding:0 max(5vw,16px)}
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px;line-height:1.6}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 
-    <title> Together in the Darkness </title> | Schizophrenia Support Network</title>
+/* Article header */
+.article-header{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,40px)}
+.crumb{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:28px}
+.crumb:hover{text-decoration:underline}
+.article-tag{display:inline-block;font:600 14px Figtree,sans-serif;color:var(--coral);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.article-header h1{font-size:clamp(34px,5vw,52px);color:var(--navy);font-weight:700}
+.article-subtitle{font-size:clamp(19px,2.2vw,22px);line-height:1.45;color:var(--soft);margin:0 0 22px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--soft);margin:0}
+.byline b{color:var(--ink);font-weight:600}
 
-    <link rel="stylesheet" href="styles.css">
+/* Body */
+.article-content{padding-block:clamp(20px,3vw,32px) clamp(40px,6vw,72px)}
+.article-content p{margin:0 0 1.2em}
+.article-content p.ask{font:500 clamp(21px,2.4vw,24px)/1.45 Outfit,sans-serif;color:var(--navy);margin:1.6em 0}
+.work-note{margin-top:2.4em;padding:24px 28px;border-radius:20px;background:var(--peach2)}
+.work-note span{display:block;font-size:14px;font-weight:600;color:var(--coral);margin-bottom:6px}
+.work-note p{margin:0;font-size:17px}
+.video{position:relative;aspect-ratio:16/9;margin:1.6em 0;border-radius:18px;overflow:hidden;background:var(--peach2)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.article-content ul,.article-content ol{padding-left:1.3em;margin:0 0 1.2em}
+.article-content li{margin-bottom:.4em}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;text-decoration:none;color:var(--navy)}
+.pager a:hover{border-color:var(--navy)}
+.pager small{display:block;color:var(--soft);font-size:14px}
+.pager b{font:600 17px/1.3 Outfit,sans-serif}
+.pager .nx{text-align:right;grid-column:2}
+@media(max-width:560px){.pager{grid-template-columns:1fr}.pager .nx{grid-column:auto}}
+.stanza{margin:1.8em 0;padding:24px 28px;border-radius:20px;background:var(--peach2);font:500 19px/1.7 Outfit,sans-serif;color:var(--navy)}
+.stanza p{margin:0}
+.article-content p:last-child{margin-bottom:0}
+.end{display:block;width:40px;height:4px;border-radius:4px;background:var(--coral);margin:40px auto 0}
 
+/* Author + next */
+.author{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:28px}
+.author img,.author .initials{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--peach)}
+.author .initials{display:grid;place-items:center;color:var(--navy);font:700 28px Outfit,sans-serif}
+.author div{flex:1 1 260px}
+.author span{font-size:14px;font-weight:600;color:var(--coral)}
+.author h3{font-size:22px;color:var(--navy);margin:2px 0 6px}
+.author p{margin:0;font-size:16px;line-height:1.6;color:var(--soft)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-bottom:clamp(48px,7vw,88px)}
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font:600 16px Figtree,sans-serif;padding:13px 22px;border-radius:99px}
+.btn:hover{filter:brightness(1.1)}
+.btn-secondary{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px;line-height:1.6}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+</style>
 </head>
 
 <body>
 
 <!-- NAVBAR -->
-
 <nav class="navbar">
-
     <div class="container">
-
-        <div class="logo">
-            Schizophrenia Support Network
-        </div>
-
+        <div class="logo">Schizophrenia Support Network</div>
         <ul class="nav-links">
-
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="understanding.html">Understanding Schizophrenia</a></li>
             <li><a href="practitioners.html">Practitioner Directory</a></li>
-            <li><a href="support-community.html">Community</a></li>
+            <li><a href="support-community.html" aria-current="page">Community</a></li>
+            <li><a href="support-us.html">Support Us</a></li>
             <li><a href="contact.html">Contact</a></li>
-
         </ul>
-
     </div>
-
 </nav>
 
 <main>
 
-    <!-- HERO -->
+<!-- ARTICLE HEADER -->
+<header class="article-header">
+    <div class="read">
+        <a class="crumb" href="support-community.html#reflections">← All reflections</a><br>
+        <span class="article-tag">Meeting 15 · Support group reflection</span>
+        <h1>Together in the Darkness</h1>
+        <p class="article-subtitle">Reflection from the fifteenth Schizophrenia Support Group Meeting</p>
+        <p class="byline"><span>5 September 2026</span><span>·</span><span id="mins"></span></p>
+    </div>
+</header>
 
-    <section class="page-header">
+<!-- ARTICLE TEXT -->
+<article class="read article-content" id="text">
 
-        <div class="container">
+<p>We had our fifteenth support group meeting today, and five of us came together. There was something particularly joyful and refreshing about today's meeting. We felt more collective, more connected, and there was a sense that we could genuinely support and care for one another. In this walk of life, where we each carry our own struggles and challenges related to schizophrenia, being able to come together and simply be with each other feels like a beautiful gift. As the support group continues to unfold, I can increasingly feel our original vision becoming something real on the ground—a community where people can belong, be respected, and care for each other.</p>
 
-            <h1> Together in the Darkness </h1>
+<p>One member shared that they had been living with schizophrenia since 2020 and had been doing well. What touched me was not only what they shared, but how they held the space for others. They spoke briefly, making sure there was room for everyone, and also allowed themselves to say that they could return later and share more when they felt ready. I could see something changing in them. They were learning to hold space for another person while also learning that their own experience deserved space too. Their voice sometimes broke with vulnerability, but they did not hide it. For me, this was a beautiful sign of growth, and it also gave me a sense of support and care as I facilitated the meeting.</p>
 
-            <p>
-                Reflection from the fifteenth Schizophrenia Support Group Meeting
-            </p>
+<p>Another member shared about having lived with immense suffering for almost forty years. They spoke about a decade of their life that felt like hell, where they felt nobody really cared or listened to what they were going through. There was so much anger towards their family and so much grief about the ways they had been neglected. They had experienced self-harm and suicide attempts, and later entered a marriage that became abusive and deeply traumatic. Now they are trying to find their way towards a more authentic life, while carrying the sorrow of how their life has unfolded.</p>
 
-            <p class="reflection-date-page">
-5 September 2026            </p>
+<p>They spoke about being told as a child that they were not beautiful, that they were ugly, and being bullied about their appearance. Over time, these messages became part of how they saw themselves. They began to feel unworthy and unlovable. Yet today they are trying to tell themselves something different: I am lovable. They repeat these affirmations to themselves, trying to build a different relationship with the self that has been hurt for so many years.</p>
 
-        </div>
+<p>They also spoke about their belief that there may be an evil spirit behind schizophrenia. I appreciated that they could bring this belief into the group without being ridiculed or immediately dismissed. It reminded me again that people's experiences of schizophrenia can also be deeply connected with their spiritual and cultural worlds. We need spaces where people can speak about these meanings openly, while also having room to explore them with curiosity.</p>
 
-    </section>
+<p>Another member joined us from Singapore and shared about a recent solo trip to London. During the journey, they began hearing voices and eventually returned home and experienced another psychotic episode only a couple of weeks ago. Their first experience of psychosis had happened two years earlier, when they felt completely out of control and disconnected from their own body and consciousness. They became dependent on their family to care for them.</p>
 
-    <!-- REFLECTION -->
+<p>Coming from a Muslim family, their parents had tried to make sense of what was happening through their own spiritual beliefs and brought a religious figure to perform an exorcism. They understood where their parents were coming from, but during the experience they themselves could not make sense of what was happening. What they wanted most was support, care and safety, and there remained a painful gap between what they needed and what their family knew how to provide.</p>
 
-    <section class="reflection-content">
+<p>Since then, they have been trying to find their own way of making sense of psychosis through a combination of medication, therapy and spirituality. I found this particularly meaningful because recovery does not always happen through one single pathway. Sometimes we need several ways of understanding ourselves at the same time. We may need medicine, therapy, relationships, faith, spirituality and community. Perhaps the important thing is that we are given the freedom to discover what helps us feel grounded and safe.</p>
 
-        <div class="container narrow">
+<p>We then spoke about the importance of love and connection. One member shared that if they had someone who could truly love and care for them, perhaps they would not need some of the medication they currently take for depression. They felt comfortable with their antipsychotic medication but struggled with the effects of antidepressants and the difficult thoughts that sometimes came with them. Beneath the conversation about medication was a much deeper longing—to be connected, to be loved, and to feel that someone genuinely cares.</p>
 
-            <p> We had our fifteenth support group meeting today, and five of us came together. There was something particularly joyful and refreshing about today's meeting. We felt more collective, more connected, and there was a sense that we could genuinely support and care for one another. In this walk of life, where we each carry our own struggles and challenges related to schizophrenia, being able to come together and simply be with each other feels like a beautiful gift. As the support group continues to unfold, I can increasingly feel our original vision becoming something real on the ground—a community where people can belong, be respected, and care for each other. </p>
+<p>Another member spoke about how social situations can sometimes make their symptoms stronger, particularly when the environment feels unkind or rude. They may not necessarily hear voices, but they experience fear and mistrust and begin to contract into themselves and withdraw. It can feel overwhelming to remain present in an environment where they do not feel safe.</p>
 
-<p> One member shared that they had been living with schizophrenia since 2020 and had been doing well. What touched me was not only what they shared, but how they held the space for others. They spoke briefly, making sure there was room for everyone, and also allowed themselves to say that they could return later and share more when they felt ready. I could see something changing in them. They were learning to hold space for another person while also learning that their own experience deserved space too. Their voice sometimes broke with vulnerability, but they did not hide it. For me, this was a beautiful sign of growth, and it also gave me a sense of support and care as I facilitated the meeting. </p>
+<p>We then returned to the experience of feeling watched. One member spoke about the fear that somebody might be watching them and how difficult it can be to escape that feeling. Yet alongside the fear, there was also an extraordinary determination. They described pushing themselves to remember that they have autonomy, that they are more than the voices and paranoia, and that they can fight their way back towards reality. There was something powerful in hearing this—not as a denial of the fear, but as a declaration that the fear does not define the whole person.</p>
 
-<p> Another member shared about having lived with immense suffering for almost forty years. They spoke about a decade of their life that felt like hell, where they felt nobody really cared or listened to what they were going through. There was so much anger towards their family and so much grief about the ways they had been neglected. They had experienced self-harm and suicide attempts, and later entered a marriage that became abusive and deeply traumatic. Now they are trying to find their way towards a more authentic life, while carrying the sorrow of how their life has unfolded. </p>
+<p>Another member shared that even taking a shower can sometimes bring up the feeling that somebody is watching and could hurt them. Another person immediately recognised this experience. The bathroom, which should be one of the most private spaces, can suddenly feel unsafe. There is no privacy, no boundary, and nowhere to hide. Beneath the paranoia is often a very painful loneliness—the feeling that nobody is there to protect us, love us, or care for us.</p>
 
-<p> They spoke about being told as a child that they were not beautiful, that they were ugly, and being bullied about their appearance. Over time, these messages became part of how they saw themselves. They began to feel unworthy and unlovable. Yet today they are trying to tell themselves something different: I am lovable. They repeat these affirmations to themselves, trying to build a different relationship with the self that has been hurt for so many years. </p>
+<p>I found myself thinking about the persecutory figure that can become so powerful in psychosis. Sometimes the terror we carry from childhood or from experiences of being hurt becomes so difficult to contain that it seems to move outside of us. The boundary between the self and the outside world becomes fragile, and the terror can feel as though it is everywhere. What we carry inside can begin to feel as though it is coming towards us from outside.</p>
 
-<p> They also spoke about their belief that there may be an evil spirit behind schizophrenia. I appreciated that they could bring this belief into the group without being ridiculed or immediately dismissed. It reminded me again that people's experiences of schizophrenia can also be deeply connected with their spiritual and cultural worlds. We need spaces where people can speak about these meanings openly, while also having room to explore them with curiosity. </p>
+<p>Something similar can happen with thought broadcasting. The feeling that our thoughts are no longer private, that other people can hear everything happening inside us, can be terrifying. It is as though the boundary between ourselves and the world has disappeared.</p>
 
-<p> Another member joined us from Singapore and shared about a recent solo trip to London. During the journey, they began hearing voices and eventually returned home and experienced another psychotic episode only a couple of weeks ago. Their first experience of psychosis had happened two years earlier, when they felt completely out of control and disconnected from their own body and consciousness. They became dependent on their family to care for them. </p>
+<p>Another member spoke about trying to live more authentically and move away from the layers of pretence they had built throughout their life. They had grown up feeling that they had to be perfect, and now they were beginning to discover the feelings underneath that perfection. There was sadness and sorrow about having lived differently from others, about having a different adolescence and a life that did not follow the path they imagined. Yet there was also a determination to discover what their real self might feel like.</p>
 
-<p> Coming from a Muslim family, their parents had tried to make sense of what was happening through their own spiritual beliefs and brought a religious figure to perform an exorcism. They understood where their parents were coming from, but during the experience they themselves could not make sense of what was happening. What they wanted most was support, care and safety, and there remained a painful gap between what they needed and what their family knew how to provide. </p>
+<p>We spoke about anhedonia too—the feeling of having no desire to do anything, of becoming low and empty, sometimes wondering whether there is any point in continuing to live. One member spoke about not wanting to respond to these feelings only through positive affirmations, but instead wanting to acknowledge the reality of the feelings themselves. Another described depression as being inside a dark tunnel, walking without knowing where the exit is or when the light will return.</p>
 
-<p> Since then, they have been trying to find their own way of making sense of psychosis through a combination of medication, therapy and spirituality. I found this particularly meaningful because recovery does not always happen through one single pathway. Sometimes we need several ways of understanding ourselves at the same time. We may need medicine, therapy, relationships, faith, spirituality and community. Perhaps the important thing is that we are given the freedom to discover what helps us feel grounded and safe. </p>
+<p>And yet, sitting together, there was light.</p>
 
-<p> We then spoke about the importance of love and connection. One member shared that if they had someone who could truly love and care for them, perhaps they would not need some of the medication they currently take for depression. They felt comfortable with their antipsychotic medication but struggled with the effects of antidepressants and the difficult thoughts that sometimes came with them. Beneath the conversation about medication was a much deeper longing—to be connected, to be loved, and to feel that someone genuinely cares. </p>
+<p>There was connection.</p>
 
-<p> Another member spoke about how social situations can sometimes make their symptoms stronger, particularly when the environment feels unkind or rude. They may not necessarily hear voices, but they experience fear and mistrust and begin to contract into themselves and withdraw. It can feel overwhelming to remain present in an environment where they do not feel safe. </p>
+<p>There was a sense of coherence in today's meeting that felt different from some of our recent gatherings. We listened to each other patiently. We allowed people to speak. We did not have to rush towards an answer. There was a sense that we could hold difficult experiences while still laughing, learning, and caring for one another.</p>
 
-<p> We then returned to the experience of feeling watched. One member spoke about the fear that somebody might be watching them and how difficult it can be to escape that feeling. Yet alongside the fear, there was also an extraordinary determination. They described pushing themselves to remember that they have autonomy, that they are more than the voices and paranoia, and that they can fight their way back towards reality. There was something powerful in hearing this—not as a denial of the fear, but as a declaration that the fear does not define the whole person.
-Another member shared that even taking a shower can sometimes bring up the feeling that somebody is watching and could hurt them. Another person immediately recognised this experience. The bathroom, which should be one of the most private spaces, can suddenly feel unsafe. There is no privacy, no boundary, and nowhere to hide. Beneath the paranoia is often a very painful loneliness—the feeling that nobody is there to protect us, love us, or care for us.
-I found myself thinking about the persecutory figure that can become so powerful in psychosis. Sometimes the terror we carry from childhood or from experiences of being hurt becomes so difficult to contain that it seems to move outside of us. The boundary between the self and the outside world becomes fragile, and the terror can feel as though it is everywhere. What we carry inside can begin to feel as though it is coming towards us from outside.
-Something similar can happen with thought broadcasting. The feeling that our thoughts are no longer private, that other people can hear everything happening inside us, can be terrifying. It is as though the boundary between ourselves and the world has disappeared.
-</p>
-<p> Another member spoke about trying to live more authentically and move away from the layers of pretence they had built throughout their life. They had grown up feeling that they had to be perfect, and now they were beginning to discover the feelings underneath that perfection. There was sadness and sorrow about having lived differently from others, about having a different adolescence and a life that did not follow the path they imagined. Yet there was also a determination to discover what their real self might feel like.
+<p>This, to me, is one of the greatest gifts of the support group.</p>
 
-We spoke about anhedonia too—the feeling of having no desire to do anything, of becoming low and empty, sometimes wondering whether there is any point in continuing to live. One member spoke about not wanting to respond to these feelings only through positive affirmations, but instead wanting to acknowledge the reality of the feelings themselves. Another described depression as being inside a dark tunnel, walking without knowing where the exit is or when the light will return.
+<p>Belonging. Respect. Connection.</p>
 
-And yet, sitting together, there was light.
+<p>We do not always need to make the darkness disappear. Sometimes we simply need someone to sit beside us while we are inside it.</p>
 
-There was connection.
+<p>And perhaps that is how a community begins to become a home—not because everyone is well all the time, but because even when someone is struggling, they know that they still belong.</p>
 
-There was a sense of coherence in today's meeting that felt different from some of our recent gatherings. We listened to each other patiently. We allowed people to speak. We did not have to rush towards an answer. There was a sense that we could hold difficult experiences while still laughing, learning, and caring for one another.
+<p>I left today's meeting feeling grateful for this community and for the people who continue to show up for one another. There is something beautiful happening here. We are slowly learning that we do not have to walk through this life alone.</p>
 
-This, to me, is one of the greatest gifts of the support group.
+<aside class="work-note">
+    <span>About these reflections</span>
+    <p>These reflections are written after each weekly Schizophrenia Support Network support group meeting. They are not transcripts, but thoughtful reflections on the themes that emerged during our conversations. Personal details have been removed or changed to protect confidentiality while preserving the humanity of what was shared.</p>
+</aside>
 
-Belonging. Respect. Connection.
+<span class="end" aria-hidden="true"></span>
+</article>
 
-We do not always need to make the darkness disappear. Sometimes we simply need someone to sit beside us while we are inside it.
-
-And perhaps that is how a community begins to become a home—not because everyone is well all the time, but because even when someone is struggling, they know that they still belong.
-
-I left today's meeting feeling grateful for this community and for the people who continue to show up for one another. There is something beautiful happening here. We are slowly learning that we do not have to walk through this life alone.</p>
-
-            <!-- Continue the full reflection here -->
-
-            <hr>
-
-            <div class="reflection-note">
-
-                <h3>About these reflections</h3>
-
-                <p>
-
-                    These reflections are written after each weekly
-                    Schizophrenia Support Network support group meeting.
-                    They are not transcripts, but thoughtful reflections
-                    on the themes that emerged during our conversations.
-                    Personal details have been removed or changed to
-                    protect confidentiality while preserving the humanity
-                    of what was shared.
-
-                </p>
-
-            </div>
-
-            <p style="text-align:center; margin-top:40px;">
-
-                <a href="support-community.html" class="btn">
-
-                    ← Back to Community
-
-                </a>
-
-            </p>
-
-        </div>
-
-    </section>
+<!-- MORE REFLECTIONS -->
+<section class="read">
+    <nav class="pager" aria-label="More reflections"><a href="when-fear-fills-the-room.html"><small>← Meeting 14</small><b>When Fear fills the room</b></a><a class="nx" href="learning-to-feel-safe-again.html"><small>Meeting 16 →</small><b>Learning to feel safe again</b></a></nav>
+    <div class="next">
+        <a href="support-community.html#reflections" class="btn btn-secondary">← Back to Community</a>
+        <a href="support-community.html" class="btn">Join our weekly support group →</a>
+    </div>
+</section>
 
 </main>
 
 <!-- FOOTER -->
-
 <footer>
-
-
 <div class="container">
-
     <div class="footer-col">
-
         <h4>Schizophrenia Support Network</h4>
-
-        <p>
-            Supporting dignity, hope, and holistic understanding
-            for people navigating schizophrenia and related experiences.
-        </p>
-
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
         <div class="social-links">
-
-            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">
-                Instagram
-            </a>
-
-            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">
-                Facebook
-            </a>
-
-            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">
-                Reddit
-            </a>
-
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
         </div>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Quick Links</h4>
-
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -197,38 +214,27 @@ I left today's meeting feeling grateful for this community and for the people wh
             <li><a href="support-community.html">Community</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Contact</h4>
-
-        <p>
-            
-          <a href="mailto:support@schizophreniasupport.org.in">
-                support@schizophreniasupport.org.in
-            </a>
-        </p>
-
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
     </div>
-
 </div>
-    <div class="visitor-counter">
-<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" />
-        </div>
+<div class="visitor-counter">
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
+</div>
 <div class="footer-bottom">
-
-    <p>
-        © 2026 Schizophrenia Support Network.
-        All rights reserved.
-    </p>
-
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
 </div>
-
 </footer>
 
+<script>
+{
+  // Reading time, worked out from the article text
+  const words = document.getElementById('text').textContent.trim().split(/\s+/).length;
+  document.getElementById('mins').textContent = Math.max(1, Math.round(words / 200)) + ' min read';
 
+}
+</script>
 </body>
-
 </html>

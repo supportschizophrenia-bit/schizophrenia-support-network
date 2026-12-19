@@ -1,177 +1,207 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giving Pain a Place to Speak | Schizophrenia Support Network</title>
+<meta name="claude:search" content="Reflection page from a peer-led schizophrenia support group, in a calm minimal reading layout. A facilitator's reflection on one weekly meeting, with links to the previous and next meetings. Light warm white with navy headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak article (matches index.html). Self-contained; replaces styles.css on this page only. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.12;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.read{max-width:680px;margin:0 auto;padding:0 max(5vw,16px)}
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px;line-height:1.6}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 
-    <title> Giving Pain a Place to Speak </title> | Schizophrenia Support Network</title>
+/* Article header */
+.article-header{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,40px)}
+.crumb{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:28px}
+.crumb:hover{text-decoration:underline}
+.article-tag{display:inline-block;font:600 14px Figtree,sans-serif;color:var(--coral);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.article-header h1{font-size:clamp(34px,5vw,52px);color:var(--navy);font-weight:700}
+.article-subtitle{font-size:clamp(19px,2.2vw,22px);line-height:1.45;color:var(--soft);margin:0 0 22px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--soft);margin:0}
+.byline b{color:var(--ink);font-weight:600}
 
-    <link rel="stylesheet" href="styles.css">
+/* Body */
+.article-content{padding-block:clamp(20px,3vw,32px) clamp(40px,6vw,72px)}
+.article-content p{margin:0 0 1.2em}
+.article-content p.ask{font:500 clamp(21px,2.4vw,24px)/1.45 Outfit,sans-serif;color:var(--navy);margin:1.6em 0}
+.work-note{margin-top:2.4em;padding:24px 28px;border-radius:20px;background:var(--peach2)}
+.work-note span{display:block;font-size:14px;font-weight:600;color:var(--coral);margin-bottom:6px}
+.work-note p{margin:0;font-size:17px}
+.video{position:relative;aspect-ratio:16/9;margin:1.6em 0;border-radius:18px;overflow:hidden;background:var(--peach2)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.article-content ul,.article-content ol{padding-left:1.3em;margin:0 0 1.2em}
+.article-content li{margin-bottom:.4em}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;text-decoration:none;color:var(--navy)}
+.pager a:hover{border-color:var(--navy)}
+.pager small{display:block;color:var(--soft);font-size:14px}
+.pager b{font:600 17px/1.3 Outfit,sans-serif}
+.pager .nx{text-align:right;grid-column:2}
+@media(max-width:560px){.pager{grid-template-columns:1fr}.pager .nx{grid-column:auto}}
+.stanza{margin:1.8em 0;padding:24px 28px;border-radius:20px;background:var(--peach2);font:500 19px/1.7 Outfit,sans-serif;color:var(--navy)}
+.stanza p{margin:0}
+.article-content p:last-child{margin-bottom:0}
+.end{display:block;width:40px;height:4px;border-radius:4px;background:var(--coral);margin:40px auto 0}
 
+/* Author + next */
+.author{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:28px}
+.author img,.author .initials{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--peach)}
+.author .initials{display:grid;place-items:center;color:var(--navy);font:700 28px Outfit,sans-serif}
+.author div{flex:1 1 260px}
+.author span{font-size:14px;font-weight:600;color:var(--coral)}
+.author h3{font-size:22px;color:var(--navy);margin:2px 0 6px}
+.author p{margin:0;font-size:16px;line-height:1.6;color:var(--soft)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-bottom:clamp(48px,7vw,88px)}
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font:600 16px Figtree,sans-serif;padding:13px 22px;border-radius:99px}
+.btn:hover{filter:brightness(1.1)}
+.btn-secondary{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px;line-height:1.6}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+</style>
 </head>
 
 <body>
 
 <!-- NAVBAR -->
-
 <nav class="navbar">
-
     <div class="container">
-
-        <div class="logo">
-            Schizophrenia Support Network
-        </div>
-
+        <div class="logo">Schizophrenia Support Network</div>
         <ul class="nav-links">
-
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="understanding.html">Understanding Schizophrenia</a></li>
             <li><a href="practitioners.html">Practitioner Directory</a></li>
-            <li><a href="support-community.html">Community</a></li>
+            <li><a href="support-community.html" aria-current="page">Community</a></li>
+            <li><a href="support-us.html">Support Us</a></li>
             <li><a href="contact.html">Contact</a></li>
-
         </ul>
-
     </div>
-
 </nav>
 
 <main>
 
-    <!-- HERO -->
+<!-- ARTICLE HEADER -->
+<header class="article-header">
+    <div class="read">
+        <a class="crumb" href="support-community.html#reflections">← All reflections</a><br>
+        <span class="article-tag">Meeting 3 · Support group reflection</span>
+        <h1>Giving Pain a Place to Speak</h1>
+        <p class="article-subtitle">Reflection from the Third Schizophrenia Support Group Meeting</p>
+        <p class="byline"><span>13 June 2026</span><span>·</span><span id="mins"></span></p>
+    </div>
+</header>
 
-    <section class="page-header">
+<!-- ARTICLE TEXT -->
+<article class="read article-content" id="text">
 
-        <div class="container">
+<p>Our third support group brought together people from three different parts of the world. Although we came from different cultures and life experiences, we found ourselves returning to many of the same questions: What does recovery really mean? What parts of ourselves have we had to hide? And what becomes possible when we finally find a place where those hidden parts can be spoken about?</p>
 
-            <h1>Giving Pain a Place to Speak</h1>
+<p>At the beginning of the meeting, I introduced the purpose of the group: to create a space where people living with schizophrenia could speak freely, with dignity and without shame. It is not simply a place to discuss symptoms or medication, but a place where our whole humanity is welcome.</p>
 
-            <p>
-                Reflection from the Third Schizophrenia Support Group Meeting
-            </p>
+<p>One participant shared how they had built an online community encouraging people to speak openly about schizophrenia and to live confidently with their diagnosis. They described recovery as living without shame, finding freedom, and reclaiming one's life.</p>
 
-            <p class="reflection-date-page">
-                13 June 2026
-            </p>
+<p>As we listened together, another question slowly emerged.</p>
 
-        </div>
+<p>Can recovery also include our grief, our fear, and the parts of our stories that remain difficult to speak about?</p>
 
-    </section>
+<p>The conversation gently moved beneath the surface of diagnosis. We began reflecting on experiences from childhood, memories that still carried uncertainty, and the painful confusion that can arise when a person's deepest experiences have been questioned or dismissed by others. Sometimes the greatest suffering is not only what happened to us, but the loneliness of not knowing whether our own experience will be believed.</p>
 
-    <!-- REFLECTION -->
+<p>One participant shared that speaking about schizophrenia had become easier than speaking about the painful experiences that had shaped their life long before the diagnosis. The illness was acknowledged; the deeper wounds remained surrounded by silence.</p>
 
-    <section class="reflection-content">
+<p>That distinction stayed with me.</p>
 
-        <div class="container narrow">
+<p>Sometimes society is more comfortable talking about mental illness than talking about trauma, grief, neglect, or abuse. Yet for many people, those experiences remain inseparable from the way they understand their own lives.</p>
 
-            <p>
-                Our third support group brought together people from three different parts of the world. Although we came from different cultures and life experiences, we found ourselves returning to many of the same questions: What does recovery really mean? What parts of ourselves have we had to hide? And what becomes possible when we finally find a place where those hidden parts can be spoken about?
-At the beginning of the meeting, I introduced the purpose of the group: to create a space where people living with schizophrenia could speak freely, with dignity and without shame. It is not simply a place to discuss symptoms or medication, but a place where our whole humanity is welcome.
-One participant shared how they had built an online community encouraging people to speak openly about schizophrenia and to live confidently with their diagnosis. They described recovery as living without shame, finding freedom, and reclaiming one's life.
-As we listened together, another question slowly emerged.
-Can recovery also include our grief, our fear, and the parts of our stories that remain difficult to speak about?
-The conversation gently moved beneath the surface of diagnosis. We began reflecting on experiences from childhood, memories that still carried uncertainty, and the painful confusion that can arise when a person's deepest experiences have been questioned or dismissed by others. Sometimes the greatest suffering is not only what happened to us, but the loneliness of not knowing whether our own experience will be believed.
-One participant shared that speaking about schizophrenia had become easier than speaking about the painful experiences that had shaped their life long before the diagnosis. The illness was acknowledged; the deeper wounds remained surrounded by silence.
-That distinction stayed with me.
-Sometimes society is more comfortable talking about mental illness than talking about trauma, grief, neglect, or abuse. Yet for many people, those experiences remain inseparable from the way they understand their own lives.
-Another member reflected on returning home after a long period of hospitalisation. Outwardly, life had resumed. They worked, stayed busy, and rebuilt routines. Yet there remained a quiet feeling that important parts of themselves were still unseen, particularly within their own family. Art, music, and meaningful work had become ways of slowly reclaiming an identity beyond illness.
-As our conversation unfolded, we also discovered that recovery can look different across cultures.
-For some, recovery means independence—the freedom to live alone, work, and make one's own choices. For others, it means something more relational: finding the courage to stay with painful emotions, allowing grief to be felt rather than hurried away, and discovering that healing does not require us to deny our suffering.
-Neither understanding felt complete on its own.
-Perhaps recovery asks us to hold both: the practical work of rebuilding our lives and the emotional work of gently returning to experiences that have long remained hidden.
-One moment from the meeting has stayed with me ever since.
-A participant spoke about a time when they had felt completely alone and overwhelmed by despair. In that darkest moment, it was the quiet presence of their dog that gave them one reason to stay alive. It was a simple story, yet it carried extraordinary tenderness. Sometimes healing does not begin with grand interventions. Sometimes it begins because one living being reminds us that we are still needed.
-As the conversation deepened, something changed in the room.
-There was less pressure to appear strong or optimistic. Instead, people spoke with a vulnerability that had rarely found space elsewhere. One participant shared that they had never spoken about these experiences so openly before, nor felt so listened to while doing so.
-I found myself thinking that perhaps many experiences we call mental illness are also stories that have remained hidden for too long. Stories carried silently, often for years, because they felt too painful, too confusing, or too difficult to share.
-Healing may not always begin by finding answers.
-Sometimes it begins by discovering that our story can be spoken aloud without being dismissed, hurried, or explained away.
-Perhaps that is one of the quiet gifts of community: giving pain a place to speak, and discovering that, when it does, we do not have to carry it alone.
+<p>Another member reflected on returning home after a long period of hospitalisation. Outwardly, life had resumed. They worked, stayed busy, and rebuilt routines. Yet there remained a quiet feeling that important parts of themselves were still unseen, particularly within their own family. Art, music, and meaningful work had become ways of slowly reclaiming an identity beyond illness.</p>
 
+<p>As our conversation unfolded, we also discovered that recovery can look different across cultures.</p>
 
-            </p>
+<p>For some, recovery means independence—the freedom to live alone, work, and make one's own choices. For others, it means something more relational: finding the courage to stay with painful emotions, allowing grief to be felt rather than hurried away, and discovering that healing does not require us to deny our suffering.</p>
 
-            <!-- Continue the full reflection here -->
+<p>Neither understanding felt complete on its own.</p>
 
-            <hr>
+<p>Perhaps recovery asks us to hold both: the practical work of rebuilding our lives and the emotional work of gently returning to experiences that have long remained hidden.</p>
 
-            <div class="reflection-note">
+<p>One moment from the meeting has stayed with me ever since.</p>
 
-                <h3>About these reflections</h3>
+<p>A participant spoke about a time when they had felt completely alone and overwhelmed by despair. In that darkest moment, it was the quiet presence of their dog that gave them one reason to stay alive. It was a simple story, yet it carried extraordinary tenderness. Sometimes healing does not begin with grand interventions. Sometimes it begins because one living being reminds us that we are still needed.</p>
 
-                <p>
+<p>As the conversation deepened, something changed in the room.</p>
 
-                    These reflections are written after each weekly
-                    Schizophrenia Support Network support group meeting.
-                    They are not transcripts, but thoughtful reflections
-                    on the themes that emerged during our conversations.
-                    Personal details have been removed or changed to
-                    protect confidentiality while preserving the humanity
-                    of what was shared.
+<p>There was less pressure to appear strong or optimistic. Instead, people spoke with a vulnerability that had rarely found space elsewhere. One participant shared that they had never spoken about these experiences so openly before, nor felt so listened to while doing so.</p>
 
-                </p>
+<p>I found myself thinking that perhaps many experiences we call mental illness are also stories that have remained hidden for too long. Stories carried silently, often for years, because they felt too painful, too confusing, or too difficult to share.</p>
 
-            </div>
+<p>Healing may not always begin by finding answers.</p>
 
-            <p style="text-align:center; margin-top:40px;">
+<p>Sometimes it begins by discovering that our story can be spoken aloud without being dismissed, hurried, or explained away.</p>
 
-                <a href="support-community.html" class="btn">
+<p>Perhaps that is one of the quiet gifts of community: giving pain a place to speak, and discovering that, when it does, we do not have to carry it alone.</p>
 
-                    ← Back to Community
+<aside class="work-note">
+    <span>About these reflections</span>
+    <p>These reflections are written after each weekly Schizophrenia Support Network support group meeting. They are not transcripts, but thoughtful reflections on the themes that emerged during our conversations. Personal details have been removed or changed to protect confidentiality while preserving the humanity of what was shared.</p>
+</aside>
 
-                </a>
+<span class="end" aria-hidden="true"></span>
+</article>
 
-            </p>
-
-        </div>
-
-    </section>
+<!-- MORE REFLECTIONS -->
+<section class="read">
+    <nav class="pager" aria-label="More reflections"><a href="learning-to-step-back-into-life.html"><small>← Meeting 2</small><b>Learning to Step Back into Life</b></a><a class="nx" href="feeling-unlovable.html"><small>Meeting 4 →</small><b>Feeling Unlovable</b></a></nav>
+    <div class="next">
+        <a href="support-community.html#reflections" class="btn btn-secondary">← Back to Community</a>
+        <a href="support-community.html" class="btn">Join our weekly support group →</a>
+    </div>
+</section>
 
 </main>
 
 <!-- FOOTER -->
-
 <footer>
-
-
 <div class="container">
-
     <div class="footer-col">
-
         <h4>Schizophrenia Support Network</h4>
-
-        <p>
-            Supporting dignity, hope, and holistic understanding
-            for people navigating schizophrenia and related experiences.
-        </p>
-
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
         <div class="social-links">
-
-            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">
-                Instagram
-            </a>
-
-            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">
-                Facebook
-            </a>
-
-            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">
-                Reddit
-            </a>
-
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
         </div>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Quick Links</h4>
-
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -180,38 +210,27 @@ Perhaps that is one of the quiet gifts of community: giving pain a place to spea
             <li><a href="support-community.html">Community</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Contact</h4>
-
-        <p>
-            
-          <a href="mailto:support@schizophreniasupport.org.in">
-                support@schizophreniasupport.org.in
-            </a>
-        </p>
-
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
     </div>
-
 </div>
-    <div class="visitor-counter">
-<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" />
-        </div>
+<div class="visitor-counter">
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
+</div>
 <div class="footer-bottom">
-
-    <p>
-        © 2026 Schizophrenia Support Network.
-        All rights reserved.
-    </p>
-
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
 </div>
-
 </footer>
 
+<script>
+{
+  // Reading time, worked out from the article text
+  const words = document.getElementById('text').textContent.trim().split(/\s+/).length;
+  document.getElementById('mins').textContent = Math.max(1, Math.round(words / 200)) + ' min read';
 
+}
+</script>
 </body>
-
 </html>

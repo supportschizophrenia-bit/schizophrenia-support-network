@@ -1,176 +1,187 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From being lost to alive together | Schizophrenia Support Network</title>
+<meta name="claude:search" content="Reflection page from a peer-led schizophrenia support group, in a calm minimal reading layout. A facilitator's reflection on one weekly meeting, with links to the previous and next meetings. Light warm white with navy headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak article (matches index.html). Self-contained; replaces styles.css on this page only. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.12;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.read{max-width:680px;margin:0 auto;padding:0 max(5vw,16px)}
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px;line-height:1.6}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 
-    <title> From Being Lost to Alive Together </title> | Schizophrenia Support Network</title>
+/* Article header */
+.article-header{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,40px)}
+.crumb{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:28px}
+.crumb:hover{text-decoration:underline}
+.article-tag{display:inline-block;font:600 14px Figtree,sans-serif;color:var(--coral);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.article-header h1{font-size:clamp(34px,5vw,52px);color:var(--navy);font-weight:700}
+.article-subtitle{font-size:clamp(19px,2.2vw,22px);line-height:1.45;color:var(--soft);margin:0 0 22px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--soft);margin:0}
+.byline b{color:var(--ink);font-weight:600}
 
-    <link rel="stylesheet" href="styles.css">
+/* Body */
+.article-content{padding-block:clamp(20px,3vw,32px) clamp(40px,6vw,72px)}
+.article-content p{margin:0 0 1.2em}
+.article-content p.ask{font:500 clamp(21px,2.4vw,24px)/1.45 Outfit,sans-serif;color:var(--navy);margin:1.6em 0}
+.work-note{margin-top:2.4em;padding:24px 28px;border-radius:20px;background:var(--peach2)}
+.work-note span{display:block;font-size:14px;font-weight:600;color:var(--coral);margin-bottom:6px}
+.work-note p{margin:0;font-size:17px}
+.video{position:relative;aspect-ratio:16/9;margin:1.6em 0;border-radius:18px;overflow:hidden;background:var(--peach2)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.article-content ul,.article-content ol{padding-left:1.3em;margin:0 0 1.2em}
+.article-content li{margin-bottom:.4em}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;text-decoration:none;color:var(--navy)}
+.pager a:hover{border-color:var(--navy)}
+.pager small{display:block;color:var(--soft);font-size:14px}
+.pager b{font:600 17px/1.3 Outfit,sans-serif}
+.pager .nx{text-align:right;grid-column:2}
+@media(max-width:560px){.pager{grid-template-columns:1fr}.pager .nx{grid-column:auto}}
+.stanza{margin:1.8em 0;padding:24px 28px;border-radius:20px;background:var(--peach2);font:500 19px/1.7 Outfit,sans-serif;color:var(--navy)}
+.stanza p{margin:0}
+.article-content p:last-child{margin-bottom:0}
+.end{display:block;width:40px;height:4px;border-radius:4px;background:var(--coral);margin:40px auto 0}
 
+/* Author + next */
+.author{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:28px}
+.author img,.author .initials{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--peach)}
+.author .initials{display:grid;place-items:center;color:var(--navy);font:700 28px Outfit,sans-serif}
+.author div{flex:1 1 260px}
+.author span{font-size:14px;font-weight:600;color:var(--coral)}
+.author h3{font-size:22px;color:var(--navy);margin:2px 0 6px}
+.author p{margin:0;font-size:16px;line-height:1.6;color:var(--soft)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-bottom:clamp(48px,7vw,88px)}
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font:600 16px Figtree,sans-serif;padding:13px 22px;border-radius:99px}
+.btn:hover{filter:brightness(1.1)}
+.btn-secondary{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px;line-height:1.6}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+</style>
 </head>
 
 <body>
 
 <!-- NAVBAR -->
-
 <nav class="navbar">
-
     <div class="container">
-
-        <div class="logo">
-            Schizophrenia Support Network
-        </div>
-
+        <div class="logo">Schizophrenia Support Network</div>
         <ul class="nav-links">
-
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="understanding.html">Understanding Schizophrenia</a></li>
             <li><a href="practitioners.html">Practitioner Directory</a></li>
-            <li><a href="support-community.html">Community</a></li>
+            <li><a href="support-community.html" aria-current="page">Community</a></li>
+            <li><a href="support-us.html">Support Us</a></li>
             <li><a href="contact.html">Contact</a></li>
-
         </ul>
-
     </div>
-
 </nav>
 
 <main>
 
-    <!-- HERO -->
+<!-- ARTICLE HEADER -->
+<header class="article-header">
+    <div class="read">
+        <a class="crumb" href="support-community.html#reflections">← All reflections</a><br>
+        <span class="article-tag">Meeting 18 · Support group reflection</span>
+        <h1>From being lost to alive together</h1>
+        <p class="article-subtitle">Reflection from the 18th Schizophrenia Support Group Meeting</p>
+        <p class="byline"><span>26 September 2026</span><span>·</span><span id="mins"></span></p>
+    </div>
+</header>
 
-    <section class="page-header">
+<!-- ARTICLE TEXT -->
+<article class="read article-content" id="text">
 
-        <div class="container">
+<p>Five of us joined today, and we started by sharing about our week and how we were feeling. I shared how I have been preoccupied with the feeling of disability. I watched a documentary about the life of a person with disability, and it brought up questions for me: why me? Why did this mental disability happen to me? There was grief around it, and sadness about living with it from day to day. I could feel the sadness. I could also feel the invisibility that I live with, and how it is not always understood by the family members around me. One member tried to find a silver lining, sharing that we can use our lived experiences and contribute something to the world. But I realised that sometimes I do not want to move so quickly towards a solution or a positive meaning. Sometimes, in the support group, I would like to just be with our feelings and sit with them, instead of turning away from them or finding a solution so quickly. I was feeling sad, and I wanted to stay with that sadness.</p>
 
-            <h1> From Being Lost to Alive Together </h1>
+<p>Another member shared that he too feels very lonely and detached sometimes. He feels overwhelmed with so much pain all the time, with so many voices and visions, and he does not know how to handle or be with all of it. He distracts himself a lot and tries to find calmness all the time. When it becomes too overwhelming, he switches off, detaches and withdraws, and becomes less connected. He would turn himself off. Otherwise, he would find ways to remain calm and collected and not think or feel about his past experiences and memories that continue to haunt him. He feels that he has no space to be with such a storm. He may say that after the storm passes, there is calmness, but he does not know how to be with his emotions or allow himself to freely associate and feel. This is what he really likes about this group: that he can liberate himself and freely express his thoughts and feelings, something he feels he gets nowhere else.</p>
 
-            <p>
-                Reflection from the 18th Schizophrenia Support Group Meeting
-            </p>
+<p>Another member shared that she had been feeling really painful a few days ago and was feeling better now for the last few days. She has been going through many challenges and sometimes the painful feelings return. She also shared her loneliness and how difficult it is for her to express what she is going through. She struggles with putting her experience into words and often carries it within herself. It is difficult for her to communicate what is really happening inside.</p>
 
-            <p class="reflection-date-page">
-26th September 2026            </p>
+<p>Another member shared that last week was really heavy for her. She went to the office and hallucinated while she was alone. Her colleagues saw her talking to herself and began making fun of her by mimicking her. This disturbed her deeply. She felt scared and went to the washroom and cried. She came back with a headache and continued struggling with what had happened. Afterwards, she did not return to the office and started working from home. We appreciated that she had at least gone to the office and taken that step outside her comfort zone. She shared that there is nobody at her workplace with whom she can talk about these feelings and experiences. She also shared that her workplace has a declaration around mental illness, and she fears that if they know about her condition, she could be asked to leave and get into trouble. She had been taking medication but has stopped it because she feels it makes her like a vegetable and that she also experiences hair loss. She then asked another member about the sound healing session he had spoken about previously.</p>
 
-        </div>
+<p>He shared that the sound healing had helped him calm down. He can also listen to music himself and use it to settle his mind. He would still experience voices, thoughts and hallucinations, but music can sometimes make him stop thinking and feeling for a short while, allowing him to relax. He can now do this at home as well, watching videos with instrumental or calming music and enjoying them. He also shared that he sometimes uses headphones or his mobile phone and talks to himself or responds to his voices so that other people do not realise what is happening. There is something interesting about this, because sometimes these strategies help him remain functional and connected to the outside world, while at the same time they also hide what is happening internally.</p>
 
-    </section>
+<p>I shared that music can really be helpful. I sometimes try Ayurvedic practices, and when I have a headache, I have tried shirodhara, where warm oil is gently poured on the forehead. They would sometimes play music in the background, but I would ask them to stop the music because I just wanted to feel the warmth of the oil on my forehead. That sensation itself would relax me. Another member shared that he had also tried acupuncture and found it very helpful. There was something nice about this part of the conversation, because we were sharing small things that help us regulate ourselves and feel more settled in our bodies.</p>
 
-    <!-- REFLECTION -->
+<p>Then one member asked a question about another member having stopped medication. She wondered whether she had tried speaking with a psychiatrist, checking why she stopped it, or exploring other alternatives. The member said that she did not want to walk that path at the moment and wanted to take things at her own pace. I found myself thinking about how medication has two sides. On one side, it can allow for some stability and functionality. At the same time, it can also feel like it numbs us, makes us feel disconnected from ourselves, or even makes us feel almost catatonic, without access to our emotions. There is a complexity here that cannot easily be reduced to whether medication is good or bad. It can help us survive and function, while sometimes also creating its own experience of loss.</p>
 
-    <section class="reflection-content">
+<p>This brought me to the here and now. One of the things I said was that we all have so much loneliness. We feel so much sadness together, and that sadness is actually present between us. I realised that perhaps we can become more present and here and now, rather than always speaking from memory. We can feel the moment and the togetherness, and then speak from there. We can share with each other not only what happened to us, but what we are feeling right now, in this very moment, while we are sitting together.</p>
 
-        <div class="container narrow">
+<p>One member asked me whether I also feel detached sometimes. I shared that sometimes, yes, I do. But I can also feel the loneliness of decades very acutely, and that loneliness does not simply disappear. I feel less detached than I used to. I am more able to face life and remain present to the world, and I do not dissociate, withdraw or detach as much as I once did. But I still feel it sometimes. Perhaps being more present does not mean that the loneliness disappears. It means that I can remain with it without having to completely leave myself. It seems that another member detaches a lot, and he is relieved to have a space where he can freely speak. Perhaps the possibility of speaking freely is itself a way of coming back into relationship.</p>
 
-            <p> Five of us joined today, and we started by sharing about our week and how we were feeling. I shared how I have been preoccupied with the feeling of disability. I watched a documentary about the life of a person with disability, and it brought up questions for me: why me? Why did this mental disability happen to me? There was grief around it, and sadness about living with it from day to day. I could feel the sadness. I could also feel the invisibility that I live with, and how it is not always understood by the family members around me. One member tried to find a silver lining, sharing that we can use our lived experiences and contribute something to the world. But I realised that sometimes I do not want to move so quickly towards a solution or a positive meaning. Sometimes, in the support group, I would like to just be with our feelings and sit with them, instead of turning away from them or finding a solution so quickly. I was feeling sad, and I wanted to stay with that sadness. </p>
+<p>I shared that in the short term, it can be helpful to find ways of managing hallucinations when we are at work or in situations where we need to function. Going to the washroom, distracting ourselves for a while, using a phone, pretending to be talking to someone, listening to music—these things can all help us get through difficult moments. But in the long term, when we come home or have free time, perhaps we also need a space where we can actually be with our hallucinations and our inner experiences, where we can feel held and loved and allow ourselves to feel the terror, loneliness and rage underneath them. We need a space where we can feel safe enough to experience these feelings instead of constantly running away from them. I suggested that this space could be found in therapy, but it can also sometimes be brought into the support group, not only as a memory of what happened in the past, but in a more immediate way—bringing the experience as it is being lived, bringing the crisis itself into the room, and allowing others to be there with us.</p>
 
-<p> Another member shared that he too feels very lonely and detached sometimes. He feels overwhelmed with so much pain all the time, with so many voices and visions, and he does not know how to handle or be with all of it. He distracts himself a lot and tries to find calmness all the time. When it becomes too overwhelming, he switches off, detaches and withdraws, and becomes less connected. He would turn himself off. Otherwise, he would find ways to remain calm and collected and not think or feel about his past experiences and memories that continue to haunt him. He feels that he has no space to be with such a storm. He may say that after the storm passes, there is calmness, but he does not know how to be with his emotions or allow himself to freely associate and feel. This is what he really likes about this group: that he can liberate himself and freely express his thoughts and feelings, something he feels he gets nowhere else. </p>
+<p>Another member shared that she was experiencing menstrual pain and was feeling physically unwell. She was not initially comfortable speaking about it in the group, but eventually shared that she was feeling better and recovering. When we asked more about how she was doing, she said that her appetite had gone down and she was not eating much. We asked about her favourite food, and she mentioned broccoli and mushroom. We joked about how healthy that was and asked whether she ever craved junk food. She said she orders food regularly. I shared that my expenses had become too much, so I had stopped ordering as much and, when I craved pizza, I would buy the ingredients and make it at home with healthier ingredients. Another member shared that she also prepares food at home but does not like cooking very much, so she makes things that can be prepared quickly, within ten minutes. She suggested sabudana khichdi, and I suggested sabudana tikki. It was a very ordinary conversation, but perhaps there was something meaningful in it too. We were talking about food, bodies, cravings and everyday life. We were not only talking about schizophrenia.</p>
 
-<p> Another member shared that she had been feeling really painful a few days ago and was feeling better now for the last few days. She has been going through many challenges and sometimes the painful feelings return. She also shared her loneliness and how difficult it is for her to express what she is going through. She struggles with putting her experience into words and often carries it within herself. It is difficult for her to communicate what is really happening inside. </p>
+<p>And then we stopped there for today. In the reflection at the end, one member shared that she had felt lost at the beginning of the session, wondering what was going on, and now she felt more alive. Another member expressed gratitude to everyone and to me for initiating this space and bringing us together. Another person said she was thankful to everyone because she was feeling better, and another member also expressed gratitude to the group. I shared that I had been feeling sadness when we started the session, and I still felt sad. But I was comfortable with it. The sadness was not bothering me, and I was not fighting it or trying to get rid of it. I could simply feel it and remain here. And perhaps this is what I am slowly learning through this community: that I can be sad and still feel alive, I can feel lonely and still belong, and I do not always have to escape my feelings in order to continue living. Perhaps from being lost, we are slowly learning how to become alive together.</p>
 
-<p> Another member shared that last week was really heavy for her. She went to the office and hallucinated while she was alone. Her colleagues saw her talking to herself and began making fun of her by mimicking her. This disturbed her deeply. She felt scared and went to the washroom and cried. She came back with a headache and continued struggling with what had happened. Afterwards, she did not return to the office and started working from home. We appreciated that she had at least gone to the office and taken that step outside her comfort zone. She shared that there is nobody at her workplace with whom she can talk about these feelings and experiences. She also shared that her workplace has a declaration around mental illness, and she fears that if they know about her condition, she could be asked to leave and get into trouble. She had been taking medication but has stopped it because she feels it makes her like a vegetable and that she also experiences hair loss. She then asked another member about the sound healing session he had spoken about previously. </p>
+<aside class="work-note">
+    <span>About these reflections</span>
+    <p>These reflections are written after each weekly Schizophrenia Support Network support group meeting. They are not transcripts, but thoughtful reflections on the themes that emerged during our conversations. Personal details have been removed or changed to protect confidentiality while preserving the humanity of what was shared.</p>
+</aside>
 
-<p> He shared that the sound healing had helped him calm down. He can also listen to music himself and use it to settle his mind. He would still experience voices, thoughts and hallucinations, but music can sometimes make him stop thinking and feeling for a short while, allowing him to relax. He can now do this at home as well, watching videos with instrumental or calming music and enjoying them. He also shared that he sometimes uses headphones or his mobile phone and talks to himself or responds to his voices so that other people do not realise what is happening. There is something interesting about this, because sometimes these strategies help him remain functional and connected to the outside world, while at the same time they also hide what is happening internally. </p>
+<span class="end" aria-hidden="true"></span>
+</article>
 
-<p> I shared that music can really be helpful. I sometimes try Ayurvedic practices, and when I have a headache, I have tried shirodhara, where warm oil is gently poured on the forehead. They would sometimes play music in the background, but I would ask them to stop the music because I just wanted to feel the warmth of the oil on my forehead. That sensation itself would relax me. Another member shared that he had also tried acupuncture and found it very helpful. There was something nice about this part of the conversation, because we were sharing small things that help us regulate ourselves and feel more settled in our bodies. </p>
-
-<p> Then one member asked a question about another member having stopped medication. She wondered whether she had tried speaking with a psychiatrist, checking why she stopped it, or exploring other alternatives. The member said that she did not want to walk that path at the moment and wanted to take things at her own pace. I found myself thinking about how medication has two sides. On one side, it can allow for some stability and functionality. At the same time, it can also feel like it numbs us, makes us feel disconnected from ourselves, or even makes us feel almost catatonic, without access to our emotions. There is a complexity here that cannot easily be reduced to whether medication is good or bad. It can help us survive and function, while sometimes also creating its own experience of loss. </p>
-
-<p> This brought me to the here and now. One of the things I said was that we all have so much loneliness. We feel so much sadness together, and that sadness is actually present between us. I realised that perhaps we can become more present and here and now, rather than always speaking from memory. We can feel the moment and the togetherness, and then speak from there. We can share with each other not only what happened to us, but what we are feeling right now, in this very moment, while we are sitting together. </p>
-
-<p> One member asked me whether I also feel detached sometimes. I shared that sometimes, yes, I do. But I can also feel the loneliness of decades very acutely, and that loneliness does not simply disappear. I feel less detached than I used to. I am more able to face life and remain present to the world, and I do not dissociate, withdraw or detach as much as I once did. But I still feel it sometimes. Perhaps being more present does not mean that the loneliness disappears. It means that I can remain with it without having to completely leave myself. It seems that another member detaches a lot, and he is relieved to have a space where he can freely speak. Perhaps the possibility of speaking freely is itself a way of coming back into relationship. </p>
-
-<p> I shared that in the short term, it can be helpful to find ways of managing hallucinations when we are at work or in situations where we need to function. Going to the washroom, distracting ourselves for a while, using a phone, pretending to be talking to someone, listening to music—these things can all help us get through difficult moments. But in the long term, when we come home or have free time, perhaps we also need a space where we can actually be with our hallucinations and our inner experiences, where we can feel held and loved and allow ourselves to feel the terror, loneliness and rage underneath them. We need a space where we can feel safe enough to experience these feelings instead of constantly running away from them. I suggested that this space could be found in therapy, but it can also sometimes be brought into the support group, not only as a memory of what happened in the past, but in a more immediate way—bringing the experience as it is being lived, bringing the crisis itself into the room, and allowing others to be there with us. </p>
-
-<p> Another member shared that she was experiencing menstrual pain and was feeling physically unwell. She was not initially comfortable speaking about it in the group, but eventually shared that she was feeling better and recovering. When we asked more about how she was doing, she said that her appetite had gone down and she was not eating much. We asked about her favourite food, and she mentioned broccoli and mushroom. We joked about how healthy that was and asked whether she ever craved junk food. She said she orders food regularly. I shared that my expenses had become too much, so I had stopped ordering as much and, when I craved pizza, I would buy the ingredients and make it at home with healthier ingredients. Another member shared that she also prepares food at home but does not like cooking very much, so she makes things that can be prepared quickly, within ten minutes. She suggested sabudana khichdi, and I suggested sabudana tikki. It was a very ordinary conversation, but perhaps there was something meaningful in it too. We were talking about food, bodies, cravings and everyday life. We were not only talking about schizophrenia. </p>
-
-<p> And then we stopped there for today. In the reflection at the end, one member shared that she had felt lost at the beginning of the session, wondering what was going on, and now she felt more alive. Another member expressed gratitude to everyone and to me for initiating this space and bringing us together. Another person said she was thankful to everyone because she was feeling better, and another member also expressed gratitude to the group. I shared that I had been feeling sadness when we started the session, and I still felt sad. But I was comfortable with it. The sadness was not bothering me, and I was not fighting it or trying to get rid of it. I could simply feel it and remain here. And perhaps this is what I am slowly learning through this community: that I can be sad and still feel alive, I can feel lonely and still belong, and I do not always have to escape my feelings in order to continue living. Perhaps from being lost, we are slowly learning how to become alive together.
- </p>
-
-
-
-            <!-- Continue the full reflection here -->
-
-            <hr>
-
-            <div class="reflection-note">
-
-                <h3>About these reflections</h3>
-
-                <p>
-
-                    These reflections are written after each weekly
-                    Schizophrenia Support Network support group meeting.
-                    They are not transcripts, but thoughtful reflections
-                    on the themes that emerged during our conversations.
-                    Personal details have been removed or changed to
-                    protect confidentiality while preserving the humanity
-                    of what was shared.
-
-                </p>
-
-            </div>
-
-            <p style="text-align:center; margin-top:40px;">
-
-                <a href="support-community.html" class="btn">
-
-                    ← Back to Community
-
-                </a>
-
-            </p>
-
-        </div>
-
-    </section>
+<!-- MORE REFLECTIONS -->
+<section class="read">
+    <nav class="pager" aria-label="More reflections"><a href="when-we-stay-with-each-other.html"><small>← Meeting 17</small><b>When we stay with each other</b></a><a class="nx" href="can-we-imagine-living-together.html"><small>Meeting 19 →</small><b>Can We Imagine Living Together?</b></a></nav>
+    <div class="next">
+        <a href="support-community.html#reflections" class="btn btn-secondary">← Back to Community</a>
+        <a href="support-community.html" class="btn">Join our weekly support group →</a>
+    </div>
+</section>
 
 </main>
 
 <!-- FOOTER -->
-
 <footer>
-
-
 <div class="container">
-
     <div class="footer-col">
-
         <h4>Schizophrenia Support Network</h4>
-
-        <p>
-            Supporting dignity, hope, and holistic understanding
-            for people navigating schizophrenia and related experiences.
-        </p>
-
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
         <div class="social-links">
-
-            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">
-                Instagram
-            </a>
-
-            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">
-                Facebook
-            </a>
-
-            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">
-                Reddit
-            </a>
-
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
         </div>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Quick Links</h4>
-
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -179,38 +190,27 @@
             <li><a href="support-community.html">Community</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Contact</h4>
-
-        <p>
-            
-          <a href="mailto:support@schizophreniasupport.org.in">
-                support@schizophreniasupport.org.in
-            </a>
-        </p>
-
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
     </div>
-
 </div>
-    <div class="visitor-counter">
-<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" />
-        </div>
+<div class="visitor-counter">
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
+</div>
 <div class="footer-bottom">
-
-    <p>
-        © 2026 Schizophrenia Support Network.
-        All rights reserved.
-    </p>
-
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
 </div>
-
 </footer>
 
+<script>
+{
+  // Reading time, worked out from the article text
+  const words = document.getElementById('text').textContent.trim().split(/\s+/).length;
+  document.getElementById('mins').textContent = Math.max(1, Math.round(words / 200)) + ' min read';
 
+}
+</script>
 </body>
-
 </html>

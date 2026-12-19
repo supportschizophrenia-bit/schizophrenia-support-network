@@ -1,185 +1,195 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning to feel safe again | Schizophrenia Support Network</title>
+<meta name="claude:search" content="Reflection page from a peer-led schizophrenia support group, in a calm minimal reading layout. A facilitator's reflection on one weekly meeting, with links to the previous and next meetings. Light warm white with navy headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design: Daybreak article (matches index.html). Self-contained; replaces styles.css on this page only. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdfb,#141c2e);--ink:light-dark(#1f2a40,#eef1f8);--soft:light-dark(#5a6478,#b6bfd2);
+--navy:light-dark(#263759,#9fb4e6);--peach:light-dark(#fbe9dc,#3a2f3a);--peach2:light-dark(#fdf7f2,#1c2539);
+--card:light-dark(#ffffff,#1d2740);--line:light-dark(#f1e8df,#2c3854);--coral:light-dark(#d9644a,#ff9a7f);--btnink:light-dark(#fff,#141c2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,system-ui,sans-serif;line-height:1.12;margin:0 0 .4em}
+a{color:var(--navy)}
+img{max-width:100%}
+.container{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+.read{max-width:680px;margin:0 auto;padding:0 max(5vw,16px)}
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+.navbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:14px}
+.logo{font:600 19px Outfit,sans-serif;color:var(--navy)}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px;line-height:1.6}
+.nav-links a{text-decoration:none;color:var(--ink);padding:6px 0}
+.nav-links a:hover{color:var(--coral)}
+.nav-links a[aria-current]{color:var(--coral);font-weight:600}
+.nav-links a[href="support-us.html"]{background:var(--peach);padding:6px 14px;border-radius:99px}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 
-    <title>Learning to feel Safe again | Schizophrenia Support Network</title>
+/* Article header */
+.article-header{background:linear-gradient(180deg,var(--peach2),var(--bg));padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,40px)}
+.crumb{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:28px}
+.crumb:hover{text-decoration:underline}
+.article-tag{display:inline-block;font:600 14px Figtree,sans-serif;color:var(--coral);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.article-header h1{font-size:clamp(34px,5vw,52px);color:var(--navy);font-weight:700}
+.article-subtitle{font-size:clamp(19px,2.2vw,22px);line-height:1.45;color:var(--soft);margin:0 0 22px}
+.byline{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--soft);margin:0}
+.byline b{color:var(--ink);font-weight:600}
 
-    <link rel="stylesheet" href="styles.css">
+/* Body */
+.article-content{padding-block:clamp(20px,3vw,32px) clamp(40px,6vw,72px)}
+.article-content p{margin:0 0 1.2em}
+.article-content p.ask{font:500 clamp(21px,2.4vw,24px)/1.45 Outfit,sans-serif;color:var(--navy);margin:1.6em 0}
+.work-note{margin-top:2.4em;padding:24px 28px;border-radius:20px;background:var(--peach2)}
+.work-note span{display:block;font-size:14px;font-weight:600;color:var(--coral);margin-bottom:6px}
+.work-note p{margin:0;font-size:17px}
+.video{position:relative;aspect-ratio:16/9;margin:1.6em 0;border-radius:18px;overflow:hidden;background:var(--peach2)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.article-content ul,.article-content ol{padding-left:1.3em;margin:0 0 1.2em}
+.article-content li{margin-bottom:.4em}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;text-decoration:none;color:var(--navy)}
+.pager a:hover{border-color:var(--navy)}
+.pager small{display:block;color:var(--soft);font-size:14px}
+.pager b{font:600 17px/1.3 Outfit,sans-serif}
+.pager .nx{text-align:right;grid-column:2}
+@media(max-width:560px){.pager{grid-template-columns:1fr}.pager .nx{grid-column:auto}}
+.stanza{margin:1.8em 0;padding:24px 28px;border-radius:20px;background:var(--peach2);font:500 19px/1.7 Outfit,sans-serif;color:var(--navy)}
+.stanza p{margin:0}
+.article-content p:last-child{margin-bottom:0}
+.end{display:block;width:40px;height:4px;border-radius:4px;background:var(--coral);margin:40px auto 0}
 
+/* Author + next */
+.author{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:28px}
+.author img,.author .initials{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--peach)}
+.author .initials{display:grid;place-items:center;color:var(--navy);font:700 28px Outfit,sans-serif}
+.author div{flex:1 1 260px}
+.author span{font-size:14px;font-weight:600;color:var(--coral)}
+.author h3{font-size:22px;color:var(--navy);margin:2px 0 6px}
+.author p{margin:0;font-size:16px;line-height:1.6;color:var(--soft)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-bottom:clamp(48px,7vw,88px)}
+.btn{display:inline-block;background:var(--navy);color:var(--btnink);text-decoration:none;font:600 16px Figtree,sans-serif;padding:13px 22px;border-radius:99px}
+.btn:hover{filter:brightness(1.1)}
+.btn-secondary{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+/* Footer */
+footer{background:var(--peach2);border-top:1px solid var(--line);padding-top:56px;font-size:16px;line-height:1.6}
+footer > .container:first-child{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h4{font-size:18px;color:var(--navy)}
+footer p{color:var(--soft);margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.social-links{display:flex;flex-wrap:wrap;gap:14px}
+.visitor-counter{text-align:center;padding:24px 0 8px}
+.footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
+</style>
 </head>
 
 <body>
 
 <!-- NAVBAR -->
-
 <nav class="navbar">
-
     <div class="container">
-
-        <div class="logo">
-            Schizophrenia Support Network
-        </div>
-
+        <div class="logo">Schizophrenia Support Network</div>
         <ul class="nav-links">
-
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="understanding.html">Understanding Schizophrenia</a></li>
             <li><a href="practitioners.html">Practitioner Directory</a></li>
-            <li><a href="support-community.html">Community</a></li>
+            <li><a href="support-community.html" aria-current="page">Community</a></li>
+            <li><a href="support-us.html">Support Us</a></li>
             <li><a href="contact.html">Contact</a></li>
-
         </ul>
-
     </div>
-
 </nav>
 
 <main>
 
-    <!-- HERO -->
+<!-- ARTICLE HEADER -->
+<header class="article-header">
+    <div class="read">
+        <a class="crumb" href="support-community.html#reflections">← All reflections</a><br>
+        <span class="article-tag">Meeting 16 · Support group reflection</span>
+        <h1>Learning to feel safe again</h1>
+        <p class="article-subtitle">Reflection from the sixteenth Schizophrenia Support Group Meeting</p>
+        <p class="byline"><span>12 September 2026</span><span>·</span><span id="mins"></span></p>
+    </div>
+</header>
 
-    <section class="page-header">
+<!-- ARTICLE TEXT -->
+<article class="read article-content" id="text">
 
-        <div class="container">
+<p>Seven of us came together for our support group meeting today, and we were joined by a couple of new people. The meeting moved through many different experiences—art and creativity, uncertainty about diagnosis, anger, loneliness, psychosis, trauma, fear, and the difficult question of how we find our way back into life after experiences that have changed us deeply.</p>
 
-            <h1>Learning to feel Safe Again</h1>
+<p>We began with a conversation about art. One member shared how, after going through several episodes of psychosis, they had gradually found something that had been missing from their life for a long time: expression through art. Art had become a way of finding themselves again. They spoke about how they now encourage creativity within their family as well, wanting art to be something that is not only practised but also felt and lived. What struck me was how little they were thinking about psychosis itself. Their attention had moved towards life—towards creating, making, helping, and being present in the things that mattered to them.</p>
 
-            <p>
-                Reflection from the sixteenth Schizophrenia Support Group Meeting
-            </p>
+<p>For another member, this relationship with creativity felt very different. They spoke about feeling like a fraud and being uncertain about their diagnosis and where they really belonged. Over the years, they had been given different diagnoses, moving from anxiety to borderline personality disorder, then bipolar disorder, and eventually schizoaffective disorder. They remembered being academically brilliant as a child, until a collapse in their academic abilities and a severe panic attack during their school years changed the course of their life. They now struggled to find meaningful work and a sense of direction. What seemed especially painful was the feeling that their creativity and imagination had also disappeared. Medication had helped contain some of the more frightening experiences, but they felt it had also numbed something deeply important within them.</p>
 
-            <p class="reflection-date-page">
-                12 september 2026
-            </p>
+<p>They spoke about having had an imaginative inner world as a child, with invisible friends and visions, while at the same time feeling unseen and isolated. It seemed that people only began to recognise that something was wrong when their academic abilities began to decline. I found myself thinking about how often suffering can remain invisible when a person is still performing well. Sometimes the gifts remain unseen because nobody is looking closely enough, and sometimes the person themselves does not yet know how to find a way to bring those gifts into the world.</p>
 
-        </div>
+<p>We also spoke about anger. One member described being frightened by their own anger and worried that they might hurt someone, even though they had never wanted to harm others during their experiences of psychosis. Instead, they had learned to turn anger inward. When the anger could not find a place to go, it became depression, despair, and thoughts of suicide. Medication became a way of making the rage quieter, but they also felt that this quietness came at a cost—the loss of creativity, imagination, and some of their deeper emotions. I found this tension difficult and important: sometimes the things that protect us from unbearable feelings can also make it harder to feel fully alive.</p>
 
-    </section>
+<p>Another member spoke about living with voices so frequently that they had almost become part of everyday life. They described being encouraged to imagine themselves in a busy public place, even when they were alone, as a way of coping with the voices. But I found myself wondering about the other side of this—if one is always imagining being in a market, a shopping mall, or surrounded by people, where does the experience of privacy begin? Where is the space where one can simply be alone with oneself and one's feelings? We often speak about safety, but perhaps safety also requires a private inner and outer space where we do not have to constantly defend ourselves or remain alert.</p>
 
-    <!-- REFLECTION -->
+<p>A new member then shared something much more painful. They had been living with intense fear, voices and paranoia, spending much of their time isolated in their room and finding it difficult even to bathe because they did not feel safe or private. They were still trying to work, but everyday life had become extremely difficult. They spoke about having reached what felt like a dead end and about having been suicidal for several weeks. What they shared about their earlier experiences of sexual violence and the terror that followed was deeply painful to hear. The memories continued to return through images, sounds and bodily sensations, leaving them frightened of the outside world and unable to trust other people.</p>
 
-    <section class="reflection-content">
+<p>They also spoke about how long it had taken for their experiences to be understood as psychological distress. Before receiving psychiatric help, their family had interpreted what was happening through spiritual or supernatural explanations. By the time appropriate help came, a great deal of suffering had already accumulated. I could hear in their words not only the trauma of what had happened to them, but also the loneliness of having had to live with that terror without being properly understood.</p>
 
-        <div class="container narrow">
+<p>What moved me most was when another member began to recognise parts of their own experience in what was being shared. They had also experienced sexual violence in the past and had carried the memory silently for a long time. They were joining the meeting from a place that held many personal memories for them, and the conversation brought some of those memories very close again. They spoke about having once felt that they did not want to live, and about slowly learning to reclaim public space after what had happened to them—first for a short period, and then gradually for longer.</p>
 
-            <p>
-                Seven of us came together for our support group meeting today, and we were joined by a couple of new people. The meeting moved through many different experiences—art and creativity, uncertainty about diagnosis, anger, loneliness, psychosis, trauma, fear, and the difficult question of how we find our way back into life after experiences that have changed us deeply.  </p>
+<p>I remembered hearing this story before, and it was striking to see how differently it could be held now. There was still fear, but there was also a sense of movement. I have always felt something powerful in the courage with which this member fought to survive what happened to them, and it was moving to see them now helping someone else feel less alone. Perhaps sometimes our own experiences become a source of connection—not because the pain becomes less painful, but because we can say to another person, I know something about what it feels like to be here.</p>
 
-  <p> We began with a conversation about art. One member shared how, after going through several episodes of psychosis, they had gradually found something that had been missing from their life for a long time: expression through art. Art had become a way of finding themselves again. They spoke about how they now encourage creativity within their family as well, wanting art to be something that is not only practised but also felt and lived. What struck me was how little they were thinking about psychosis itself. Their attention had moved towards life—towards creating, making, helping, and being present in the things that mattered to them.   </p>
-  
-          <p> For another member, this relationship with creativity felt very different. They spoke about feeling like a fraud and being uncertain about their diagnosis and where they really belonged. Over the years, they had been given different diagnoses, moving from anxiety to borderline personality disorder, then bipolar disorder, and eventually schizoaffective disorder. They remembered being academically brilliant as a child, until a collapse in their academic abilities and a severe panic attack during their school years changed the course of their life. They now struggled to find meaningful work and a sense of direction. What seemed especially painful was the feeling that their creativity and imagination had also disappeared. Medication had helped contain some of the more frightening experiences, but they felt it had also numbed something deeply important within them.   </p>
-  
-  <p> They spoke about having had an imaginative inner world as a child, with invisible friends and visions, while at the same time feeling unseen and isolated. It seemed that people only began to recognise that something was wrong when their academic abilities began to decline. I found myself thinking about how often suffering can remain invisible when a person is still performing well. Sometimes the gifts remain unseen because nobody is looking closely enough, and sometimes the person themselves does not yet know how to find a way to bring those gifts into the world.  </p>
+<p>The conversation brought to mind the way profound trauma can disturb our most basic sense of trust. When the body has experienced violation, it can become difficult to feel safe anywhere. The outside world can begin to feel threatening, and even one's own body can stop feeling like a private place. Psychosis can sometimes intensify this experience, making the boundaries between what is inside and what is outside feel even less certain. I found myself thinking about how important it is, then, to rebuild safety slowly—not by forcing ourselves to forget what happened, but by gradually experiencing moments in which we are safe enough to remain present.</p>
 
-  <p> We also spoke about anger. One member described being frightened by their own anger and worried that they might hurt someone, even though they had never wanted to harm others during their experiences of psychosis. Instead, they had learned to turn anger inward. When the anger could not find a place to go, it became depression, despair, and thoughts of suicide. Medication became a way of making the rage quieter, but they also felt that this quietness came at a cost—the loss of creativity, imagination, and some of their deeper emotions. I found this tension difficult and important: sometimes the things that protect us from unbearable feelings can also make it harder to feel fully alive.  </p>
+<p>Later, another member shared a very different kind of experience: a small but significant return to ordinary life. After many years of regularly travelling by train, they had stopped doing so. Last week, they took the train again. It may seem like a small thing, but for them it represented movement, autonomy and the possibility of going out into the world again. I found this deeply encouraging. Recovery is sometimes spoken about in terms of large milestones, but perhaps it can also be found in these quiet moments when something that once felt impossible becomes possible again.</p>
 
-  <p> Another member spoke about living with voices so frequently that they had almost become part of everyday life. They described being encouraged to imagine themselves in a busy public place, even when they were alone, as a way of coping with the voices. But I found myself wondering about the other side of this—if one is always imagining being in a market, a shopping mall, or surrounded by people, where does the experience of privacy begin? Where is the space where one can simply be alone with oneself and one's feelings? We often speak about safety, but perhaps safety also requires a private inner and outer space where we do not have to constantly defend ourselves or remain alert.   </p>
+<p>Towards the end of the meeting, one member described the session as light and said that they felt able to be real without having to maintain appearances. Another expressed gratitude simply for having been listened to. Someone else said that the meeting had helped them remember their own feelings. And one member reflected with amazement on how much intelligence, sensitivity, empathy and depth they encountered among people living with schizophrenia.</p>
 
-  <p> A new member then shared something much more painful. They had been living with intense fear, voices and paranoia, spending much of their time isolated in their room and finding it difficult even to bathe because they did not feel safe or private. They were still trying to work, but everyday life had become extremely difficult. They spoke about having reached what felt like a dead end and about having been suicidal for several weeks. What they shared about their earlier experiences of sexual violence and the terror that followed was deeply painful to hear. The memories continued to return through images, sounds and bodily sensations, leaving them frightened of the outside world and unable to trust other people.   </p>
+<p>I left the meeting thinking about the different ways people find their way back to themselves. For one person it may be through art. For another, through learning how to live with anger without turning it against themselves. For someone else, it may be taking a train again after years of avoiding it, or stepping outside for thirty minutes, or finding a place where they can finally speak about something they have carried in silence.</p>
 
-  <p> They also spoke about how long it had taken for their experiences to be understood as psychological distress. Before receiving psychiatric help, their family had interpreted what was happening through spiritual or supernatural explanations. By the time appropriate help came, a great deal of suffering had already accumulated. I could hear in their words not only the trauma of what had happened to them, but also the loneliness of having had to live with that terror without being properly understood.   </p>
+<p>Perhaps there is no single path back. Maybe healing is not about erasing what has happened to us, or becoming the person we were before. Maybe it is about slowly reclaiming parts of ourselves that became hidden behind fear, trauma, illness and survival.</p>
 
-  <p> What moved me most was when another member began to recognise parts of their own experience in what was being shared. They had also experienced sexual violence in the past and had carried the memory silently for a long time. They were joining the meeting from a place that held many personal memories for them, and the conversation brought some of those memories very close again. They spoke about having once felt that they did not want to live, and about slowly learning to reclaim public space after what had happened to them—first for a short period, and then gradually for longer.  </p>
+<p>And perhaps a support group can become one of those places where this becomes possible—not because we have all found the answers, but because for a little while, we do not have to search for them alone.</p>
 
-  <p> I remembered hearing this story before, and it was striking to see how differently it could be held now. There was still fear, but there was also a sense of movement. I have always felt something powerful in the courage with which this member fought to survive what happened to them, and it was moving to see them now helping someone else feel less alone. Perhaps sometimes our own experiences become a source of connection—not because the pain becomes less painful, but because we can say to another person, I know something about what it feels like to be here.  </p>
+<aside class="work-note">
+    <span>About these reflections</span>
+    <p>These reflections are written after each weekly Schizophrenia Support Network support group meeting. They are not transcripts, but thoughtful reflections on the themes that emerged during our conversations. Personal details have been removed or changed to protect confidentiality while preserving the humanity of what was shared.</p>
+</aside>
 
-  <p> The conversation brought to mind the way profound trauma can disturb our most basic sense of trust. When the body has experienced violation, it can become difficult to feel safe anywhere. The outside world can begin to feel threatening, and even one's own body can stop feeling like a private place. Psychosis can sometimes intensify this experience, making the boundaries between what is inside and what is outside feel even less certain. I found myself thinking about how important it is, then, to rebuild safety slowly—not by forcing ourselves to forget what happened, but by gradually experiencing moments in which we are safe enough to remain present.  </p>
+<span class="end" aria-hidden="true"></span>
+</article>
 
-  <p> Later, another member shared a very different kind of experience: a small but significant return to ordinary life. After many years of regularly travelling by train, they had stopped doing so. Last week, they took the train again. It may seem like a small thing, but for them it represented movement, autonomy and the possibility of going out into the world again. I found this deeply encouraging. Recovery is sometimes spoken about in terms of large milestones, but perhaps it can also be found in these quiet moments when something that once felt impossible becomes possible again.  </p>
-
-   <p> Towards the end of the meeting, one member described the session as light and said that they felt able to be real without having to maintain appearances. Another expressed gratitude simply for having been listened to. Someone else said that the meeting had helped them remember their own feelings. And one member reflected with amazement on how much intelligence, sensitivity, empathy and depth they encountered among people living with schizophrenia.  <p>/
-
-  <p> I left the meeting thinking about the different ways people find their way back to themselves. For one person it may be through art. For another, through learning how to live with anger without turning it against themselves. For someone else, it may be taking a train again after years of avoiding it, or stepping outside for thirty minutes, or finding a place where they can finally speak about something they have carried in silence.
-
-  <p> Perhaps there is no single path back. Maybe healing is not about erasing what has happened to us, or becoming the person we were before. Maybe it is about slowly reclaiming parts of ourselves that became hidden behind fear, trauma, illness and survival.
-
-  <p> And perhaps a support group can become one of those places where this becomes possible—not because we have all found the answers, but because for a little while, we do not have to search for them alone.
-
-            </p>
-
-            <!-- Continue the full reflection here -->
-
-            <hr>
-
-            <div class="reflection-note">
-
-                <h3>About these reflections</h3>
-
-                <p>
-
-                    These reflections are written after each weekly
-                    Schizophrenia Support Network support group meeting.
-                    They are not transcripts, but thoughtful reflections
-                    on the themes that emerged during our conversations.
-                    Personal details have been removed or changed to
-                    protect confidentiality while preserving the humanity
-                    of what was shared.
-
-                </p>
-
-            </div>
-
-            <p style="text-align:center; margin-top:40px;">
-
-                <a href="support-community.html" class="btn">
-
-                    ← Back to Community
-
-                </a>
-
-            </p>
-
-        </div>
-
-    </section>
+<!-- MORE REFLECTIONS -->
+<section class="read">
+    <nav class="pager" aria-label="More reflections"><a href="together-in-the-darkness.html"><small>← Meeting 15</small><b>Together in the Darkness</b></a><a class="nx" href="when-we-stay-with-each-other.html"><small>Meeting 17 →</small><b>When we stay with each other</b></a></nav>
+    <div class="next">
+        <a href="support-community.html#reflections" class="btn btn-secondary">← Back to Community</a>
+        <a href="support-community.html" class="btn">Join our weekly support group →</a>
+    </div>
+</section>
 
 </main>
 
 <!-- FOOTER -->
-
 <footer>
-
-
 <div class="container">
-
     <div class="footer-col">
-
         <h4>Schizophrenia Support Network</h4>
-
-        <p>
-            Supporting dignity, hope, and holistic understanding
-            for people navigating schizophrenia and related experiences.
-        </p>
-
+        <p>Supporting dignity, hope, and holistic understanding for people navigating schizophrenia and related experiences.</p>
         <div class="social-links">
-
-            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">
-                Instagram
-            </a>
-
-            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">
-                Facebook
-            </a>
-
-            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">
-                Reddit
-            </a>
-
+            <a href="https://www.instagram.com/schizo.phreniasupport/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/groups/1286272952478708" target="_blank">Facebook</a>
+            <a href="https://www.reddit.com/r/Schizophrenia_support/" target="_blank">Reddit</a>
         </div>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Quick Links</h4>
-
         <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -188,38 +198,27 @@
             <li><a href="support-community.html">Community</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-
     </div>
-
     <div class="footer-col">
-
         <h4>Contact</h4>
-
-        <p>
-            
-          <a href="mailto:support@schizophreniasupport.org.in">
-                support@schizophreniasupport.org.in
-            </a>
-        </p>
-
+        <p>📧 <a href="mailto:support@schizophreniasupport.org.in">support@schizophreniasupport.org.in</a></p>
     </div>
-
 </div>
-    <div class="visitor-counter">
-<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" />
-        </div>
+<div class="visitor-counter">
+<img src="https://api.visitorbadge.io/api/visitors?path=www.schizophreniasupport.org.in&label=Visitors&countColor=%23263759" alt="Visitor count">
+</div>
 <div class="footer-bottom">
-
-    <p>
-        © 2026 Schizophrenia Support Network.
-        All rights reserved.
-    </p>
-
+    <p>© 2026 Schizophrenia Support Network. All rights reserved.</p>
 </div>
-
 </footer>
 
+<script>
+{
+  // Reading time, worked out from the article text
+  const words = document.getElementById('text').textContent.trim().split(/\s+/).length;
+  document.getElementById('mins').textContent = Math.max(1, Math.round(words / 200)) + ' min read';
 
+}
+</script>
 </body>
-
 </html>
