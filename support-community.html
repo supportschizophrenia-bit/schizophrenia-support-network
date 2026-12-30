@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Community - Schizophrenia Support Network</title>
-<meta name="claude:search" content="Community page for a weekly online peer support group, in a warm daybreak style. Shows the next Saturday meeting in the visitor's own time with a register button, who can join and what to expect, a searchable archive of meeting reflections grouped by month, a crisis buddy programme and community values.">
+<meta name="claude:search" content="Community page for a weekly online peer support group, in a warm daybreak style. Shows the next Saturday meeting in the visitor's own time with a register button, who can join and what to expect, a searchable archive of meeting reflections grouped by month and community values.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -78,12 +78,19 @@ section{padding-block:clamp(48px,7vw,96px)}
 .months{display:flex;gap:8px;overflow-x:auto;padding:2px}
 .months a{flex:none;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:9px 16px;border-radius:99px}
 .months a:hover{border-color:var(--navy)}
+.featured{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:40px}
+.featured .side{background:var(--peach);padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.featured .side .num{font:700 clamp(64px,8vw,96px)/1 Outfit,sans-serif;color:var(--navy)}
+.featured .side span{color:var(--navy);font-weight:600}
+.featured .body{padding:32px;display:flex;flex-direction:column;gap:12px}
+.featured h3{font-size:clamp(26px,3vw,34px);color:var(--navy);margin:0}
+.featured p{margin:0;color:var(--soft)}
 .month{margin-bottom:36px}
 .month h3.mh{font-size:22px;color:var(--navy);display:flex;align-items:center;gap:14px;margin-bottom:16px}
 .month h3.mh::after{content:"";flex:1;height:1px;background:var(--line)}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 .reflection-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px}
-.reflection-card[hidden],.month[hidden]{display:none}
+.reflection-card[hidden],.month[hidden],.featured[hidden]{display:none}
 .reflection-date{font-size:14px;color:var(--coral);font-weight:600}
 .reflection-card h4{font-size:21px;color:var(--navy);margin:0}
 .reflection-card .text{color:var(--soft);font-size:16px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
@@ -122,7 +129,7 @@ footer a{color:var(--ink)}
 .visitor-counter{text-align:center;padding:24px 0 8px}
 .footer-bottom{text-align:center;padding:12px 16px 28px;color:var(--soft);font-size:14px}
 
-@media(max-width:860px){.hero .container,.buddy .container{grid-template-columns:minmax(0,1fr)}.buddy svg{max-width:360px}}
+@media(max-width:860px){.hero .container,.buddy .container,.featured{grid-template-columns:minmax(0,1fr)}.buddy svg{max-width:360px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -159,7 +166,7 @@ footer a{color:var(--ink)}
                 <a href="https://forms.gle/Do6TVFCaHCETLRui8" class="btn" target="_blank" rel="noopener noreferrer">Register for the support group →</a>
                 <a href="#reflections" class="btn btn-secondary">Read our reflections</a>
             </div>
-            <p class="stat"><b id="meetCount">28</b> meetings held since 30 May 2026</p>
+            <p class="stat"><b id="meetCount">30</b> meetings held since 30 May 2026</p>
         </div>
 
         <!-- NEXT MEETING: the date and the visitor's local time are filled in automatically -->
@@ -219,6 +226,22 @@ footer a{color:var(--ink)}
         <div class="month" id="december">
             <h3 class="mh">December 2026</h3>
             <div class="grid">
+                <article class="reflection-card">
+                    <span class="reflection-date">26 December 2026 · 30th meeting</span>
+                    <h4>The Stories We Carry</h4>
+                    <div class="text">
+                        <p>In the last meeting of the year, three of us went into a deeper conversation about school days, books, Christmas, and the friends who held us when family could not. We spoke about dreams of those we have lost, how the body stores old pain, and how psychosis may be years of buried experience. We wondered what aliveness is, and how to nurture a life lived with depth and intensity.</p>
+                    </div>
+                    <a class="more" href="the-stories-we-carry.html">Read reflection →</a>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-date">19 December 2026 · 29th meeting</span>
+                    <h4>Staying with Conflict, Finding Peace</h4>
+                    <div class="text">
+                        <p>Six of us gathered in a session filled with peace, and with conflict. We spoke about feeling invisible at family gatherings, facing life alone, overwork and sleepless nights, and feeling less than others in the group. We talked about the invisibility of disability, the stigma around schizophrenia, and why a support group needs room for pain and not only positivity. We ended with a sense of belonging, and an understanding that conflict is part of being together, held with respect and care.</p>
+                    </div>
+                    <a class="more" href="staying-with-conflict-finding-peace.html">Read reflection →</a>
+                </article>
                 <article class="reflection-card">
                     <span class="reflection-date">12 December 2026 · 28th meeting</span>
                     <h4>Making Room for Our Tears</h4>
@@ -506,35 +529,6 @@ footer a{color:var(--ink)}
     </div>
 </section>
 
-<!-- CRISIS BUDDY PROGRAM -->
-<section class="buddy">
-    <div class="container">
-        <div>
-            <span class="kicker">Peer Support</span>
-            <h2>Crisis Buddy Program</h2>
-            <h3>No one should have to face a difficult moment alone.</h3>
-            <p>The Crisis Buddy Program is a peer-support initiative of the Schizophrenia Support Network that connects people with trained peers who can offer companionship, listening, and practical support during difficult moments, emotional distress, or the early signs of a crisis.</p>
-            <p>Crisis Buddies are peers who choose to walk alongside another person with empathy, patience, respect, and hope.</p>
-            <a href="crisis-buddy.html" class="btn">Explore the Crisis Buddy Program →</a>
-        </div>
-        <!-- Illustration: two people walking side by side under a warm light -->
-        <svg viewBox="0 0 400 320" role="img" aria-label="Two people walking side by side">
-            <circle cx="290" cy="90" r="70" fill="#f7a47c" opacity=".35"/>
-            <circle cx="290" cy="90" r="38" fill="#f7a47c"/>
-            <path d="M0 250 C100 225 220 240 400 222 V320 H0Z" fill="#33497a"/>
-            <path d="M0 280 C120 262 260 275 400 262 V320 H0Z" fill="#1b2742"/>
-            <ellipse cx="190" cy="268" rx="90" ry="7" fill="#16203a"/>
-            <g fill="#fbe9dc">
-                <circle cx="160" cy="140" r="16"/>
-                <path d="M144 160 q16-8 32 0 l6 52 h-12 l-4 50 h-10 l-2-44 l-6 44 h-10 l2-56 h-6z"/>
-                <circle cx="222" cy="134" r="16"/>
-                <path d="M206 154 q16-8 32 0 l6 58 h-12 l-2 50 h-10 l-2-44 l-6 44 h-10 l2-56 h-6z"/>
-            </g>
-            <path d="M176 176 q14 10 30 0" stroke="#fbe9dc" stroke-width="8" fill="none" stroke-linecap="round"/>
-        </svg>
-    </div>
-</section>
-
 <!-- VALUES -->
 <section>
     <div class="container">
@@ -619,7 +613,7 @@ footer a{color:var(--ink)}
     : `In ${Math.max(1, Math.floor(ms / 36e5)) } hour${Math.floor(ms / 36e5) > 1 ? 's' : ''} · online via Zoom · free`;
 
   // ---- Meeting count from the reflections on this page ----
-  const cards = [...document.querySelectorAll('.reflection-card')];
+  const cards = [...document.querySelectorAll('.reflection-card, .featured')];
   document.getElementById('meetCount').textContent = cards.length;
 
   // ---- Search reflections ----
